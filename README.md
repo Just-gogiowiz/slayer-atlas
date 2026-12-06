@@ -34,3 +34,10 @@ Unlock requirements and the primary Slayer crafting materials are based on the [
 ---
 
 Unofficial community project. Not affiliated with Hypixel.
+
+
+## The Big Hypixel SkyBlock Guide Atlas
+
+The GitHub Pages site currently features six detailed Slayer field guides with tier-by-tier boss information, beginner explanations, and recommended armor, weapons, and support items. The guide hub also lists Mining, Foraging, Hunting, Farming, Dungeons, Combat, and Fishing as upcoming sections.
+
+Slayer loadout recommendations live in `slayer-loadouts.json`; boss statistics and mechanics live in `slayer-data.json`. These community-guide recommendations can change with game updates, so verify important requirements in-game before committing to a long Ironman grind.
