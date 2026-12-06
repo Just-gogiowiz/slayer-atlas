@@ -395,3 +395,134 @@ function initComingSoon(){
   document.title=category+" · Coming Soon · The Big Hypixel SkyBlock Guide Atlas";
 }
 initComingSoon();
+
+function formatApiNumber(value){
+  const n=Number(value)||0;
+  return new Intl.NumberFormat("en-US",{maximumFractionDigits:0}).format(n);
+}
+function profileModeLabel(profile){
+  const mode=String(profile.gameMode||"normal").replace(/[_-]/g," ");
+  return mode.toUpperCase();
+}
+function renderProfileLookup(data){
+  const result=document.getElementById("profile-result");
+  if(!result)return;
+  const profiles=Array.isArray(data.profiles)?data.profiles:[];
+  if(!profiles.length){
+    result.innerHTML='<div class="profile-empty"><strong>No SkyBlock profiles found.</strong><span>This username has no returned SkyBlock profiles. They may not have played SkyBlock yet, or Hypixel may not currently return profile data.</span></div>';
+    return;
+  }
+  let activeIndex=Math.max(0,profiles.findIndex(p=>p.selected));
+  function paint(){
+    const profile=profiles[activeIndex]||profiles[0];
+    const slayers=Array.isArray(profile.slayers)?profile.slayers:[];
+    const mode=profileModeLabel(profile);
+    const cards=slayers.map(s=>{
+      const tierKills=(s.tierKills||[]).map((count,index)=>count>0?'T'+(index+1)+': '+formatApiNumber(count):null).filter(Boolean);
+      return `<article class="profile-slayer-card">
+        <div class="profile-slayer-top"><strong>${escapeHtml(s.name)}</strong><span>${formatApiNumber(s.xp)} XP</span></div>
+        <div class="profile-slayer-meta"><span>${formatApiNumber(s.totalKills)} boss kills</span><span>${tierKills.length?tierKills.join(" · "):"No tier kills returned"}</span></div>
+      </article>`;
+    }).join("");
+    const profileOptions=profiles.map((p,index)=>`<option value="${index}" ${index===activeIndex?"selected":""}>${escapeHtml(p.profileName)} · ${escapeHtml(profileModeLabel(p))}</option>`).join("");
+    result.innerHTML=`
+      <section class="live-profile-card">
+        <div class="live-profile-header">
+          <div class="live-player-avatar">${escapeHtml((data.player.username||"?").slice(0,1).toUpperCase())}</div>
+          <div class="live-player-identity"><span class="eyebrow">MINECRAFT PLAYER</span><h2>${escapeHtml(data.player.username)}</h2><code>${escapeHtml(data.player.uuid)}</code></div>
+          <span class="live-profile-badge">${escapeHtml(mode)}${profile.isIronman?" · IRONMAN":""}</span>
+        </div>
+        <div class="live-profile-controls">
+          <label for="profile-select">SKYBLOCK PROFILE</label>
+          <select id="profile-select">${profileOptions}</select>
+        </div>
+        <div class="live-profile-summary">
+          <div><small>PROFILE</small><strong>${escapeHtml(profile.profileName)}</strong></div>
+          <div><small>TOTAL SLAYER XP</small><strong>${formatApiNumber(profile.totalSlayerXp)}</strong></div>
+          <div><small>TOTAL BOSS KILLS</small><strong>${formatApiNumber(profile.totalBossKills)}</strong></div>
+          <div><small>PROFILE MODE</small><strong>${escapeHtml(mode)}</strong></div>
+        </div>
+        ${profile.memberFound&&profile.slayerDataAvailable?`
+          <div class="profile-slayer-section">
+            <div class="section-heading"><div><div class="eyebrow">SLAYER PROGRESSION</div><h2>Boss experience</h2><p>XP and kills are read from this profile's member data.</p></div><span class="section-count">06 <i>TRACKS</i></span></div>
+            <div class="profile-slayer-grid">${cards}</div>
+          </div>`
+          :'<div class="profile-empty"><strong>Slayer stats are not available in this profile response.</strong><span>Hypixel returned the profile, but did not include this player’s Slayer member data. Check API visibility settings and try again later.</span></div>'}
+        <div class="live-profile-footer">Fetched ${escapeHtml(new Date(data.fetchedAt).toLocaleString())} · Source: Hypixel Public API v2</div>
+      </section>`;
+    const select=result.querySelector("#profile-select");
+    if(select)select.addEventListener("change",e=>{activeIndex=Number(e.target.value)||0;paint();});
+  }
+  paint();
+}
+function initProfileLookup(){
+  if(document.body.dataset.page!=="profile")return;
+  const form=document.getElementById("profile-lookup-form");
+  const input=document.getElementById("profile-username");
+  const button=document.getElementById("profile-lookup-button");
+  const status=document.getElementById("profile-status");
+  const result=document.getElementById("profile-result");
+  if(!form||!input||!status||!result)return;
+  const endpoint=String(window.ATLAS_PROFILE_API||"").trim();
+  if(!endpoint){
+    status.classList.add("is-warning");
+    status.textContent="The profile backend has not been connected yet. The website code is ready, but the one-time Cloudflare Worker and Hypixel API secret setup is still required.";
+  }
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const username=input.value.trim();
+    if(!/^[A-Za-z0-9_]{3,16}$/.test(username)){
+      status.className="profile-status is-error";
+      status.textContent="Enter a Java Edition username with 3–16 letters, numbers or underscores.";
+      return;
+    }
+    if(!endpoint){
+      status.className="profile-status is-warning";
+      status.textContent="Backend not connected yet. Complete the Worker setup in the repository's worker/README.md, then add its /api/player URL to api-config.js.";
+      return;
+    }
+    let apiUrl;
+    try{apiUrl=new URL(endpoint);apiUrl.searchParams.set("username",username);}
+    catch{
+      status.className="profile-status is-error";
+      status.textContent="The profile API endpoint in api-config.js is not a valid URL.";
+      return;
+    }
+    button.disabled=true;
+    button.textContent="LOOKING UP…";
+    status.className="profile-status is-loading";
+    status.textContent="Resolving Minecraft username and requesting SkyBlock profiles…";
+    result.innerHTML="";
+    try{
+      const response=await fetch(apiUrl.toString(),{headers:{"Accept":"application/json"}});
+      let payload;
+      try{payload=await response.json();}catch{throw new Error("The profile server returned an unreadable response.");}
+      if(!response.ok||!payload.success){
+        const messages={
+          PLAYER_NOT_FOUND:"No Minecraft Java account was found with that username.",
+          API_NOT_CONFIGURED:"The backend has no Hypixel API key configured yet.",
+          HYPIXEL_KEY_REJECTED:"Hypixel rejected the API key. Check the encrypted Worker secret.",
+          HYPIXEL_RATE_LIMIT:"The Hypixel API rate limit has been reached. Try again after it resets.",
+          HYPIXEL_LOOKUP_FAILED:"Hypixel could not return SkyBlock profile data.",
+          MOJANG_LOOKUP_FAILED:"Minecraft username lookup is temporarily unavailable.",
+          UPSTREAM_TIMEOUT:"The profile request timed out. Try again.",
+          UPSTREAM_UNAVAILABLE:"A profile service is temporarily unavailable. Try again.",
+          INVALID_USERNAME:"Enter a valid Minecraft Java username."
+        };
+        throw new Error(messages[payload.error]||payload.message||"The profile lookup failed.");
+      }
+      if(!payload.player||!Array.isArray(payload.profiles))throw new Error("The profile server response is missing player data.");
+      renderProfileLookup(payload);
+      status.className="profile-status is-success";
+      status.textContent="Profile loaded successfully.";
+    }catch(error){
+      status.className="profile-status is-error";
+      status.textContent=error.message||"Could not load this profile. Try again.";
+    }finally{
+      button.disabled=false;
+      button.textContent="LOOK UP PROFILE ↗";
+    }
+  });
+}
+initProfileLookup();
+
