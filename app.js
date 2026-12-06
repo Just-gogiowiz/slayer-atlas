@@ -116,14 +116,6 @@ function initSidebar(){
 }
 initSidebar();
 
-const GOALS=[
-  "Unlock and talk to Maddox the Slayer",
-  "Complete a Tier I Revenant Horror",
-  "Reach the Tier II Revenant Horror milestone",
-  "Unlock Tarantula Broodfather",
-  "Save your Slayer materials instead of voiding them"
-];
-
 async function initChecklist(){
   const host=document.getElementById("slayer-progress-planner");
   if(!host)return;
@@ -299,6 +291,7 @@ function renderLoadout(data,tier){
       <div><div class="eyebrow">ONLY FOR THE SELECTED BOSS TIER</div><h3>Recommended setup · Tier ${escapeHtml(tier)}</h3><p>${escapeHtml(current.overview||"Recommendations for this boss tier.")}</p></div>
       <span class="loadout-pill">TIER ${escapeHtml(tier)} LOADOUT</span>
     </div>
+    <div class="loadout-level-note">Boss Tier and Slayer Level are two different things. These recommendations match the selected boss tier; any separate Slayer-level unlock is written under the item.</div>
     <div class="gear-stage-grid tier-gear-grid">
       ${renderGroup("ARMOR",current.armor)}
       ${renderGroup("WEAPONS",current.weapons)}
