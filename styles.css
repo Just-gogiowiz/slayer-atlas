@@ -368,3 +368,61 @@ footer{border-top-color:rgba(112,154,187,.2)}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  #atlas-ambience,#atlas-pointer-glow{display:none!important}
 }
+
+
+/* BIG HYPIXEL SKYBLOCK GUIDE ATLAS */
+.brand{font-size:11px;letter-spacing:1px;line-height:1.35}
+.brand small{font-size:8px;letter-spacing:.8px}
+.guide-hub{padding-top:35px;border-bottom:1px solid rgba(121,175,199,.18)}
+.guide-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 16px}
+.guide-category{--category-accent:#83d6d3;min-height:145px;position:relative;overflow:hidden;padding:18px;border:1px solid rgba(101,137,172,.28);border-radius:11px;background:linear-gradient(145deg,rgba(23,39,58,.92),rgba(9,17,28,.96));box-shadow:0 10px 26px rgba(0,0,0,.13);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.guide-category::after{content:"";position:absolute;width:130px;height:130px;right:-65px;top:-75px;border-radius:50%;border:1px solid color-mix(in srgb,var(--category-accent),transparent 55%);box-shadow:0 0 0 15px color-mix(in srgb,var(--category-accent),transparent 94%),0 0 0 30px color-mix(in srgb,var(--category-accent),transparent 96%);pointer-events:none}
+.guide-category:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--category-accent),white 16%);box-shadow:0 14px 36px rgba(0,0,0,.27),0 0 24px color-mix(in srgb,var(--category-accent),transparent 91%)}
+.category-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:color-mix(in srgb,var(--category-accent),transparent 88%);color:var(--category-accent);font-size:19px;border:1px solid color-mix(in srgb,var(--category-accent),transparent 70%)}
+.guide-category h3{margin:13px 0 4px;font-size:15px}
+.guide-category p{max-width:230px;margin:0;color:#91a4bb;font-size:10px;line-height:1.55}
+.coming-badge{display:inline-block;margin-top:12px;padding:4px 7px;border-radius:4px;border:1px solid color-mix(in srgb,var(--category-accent),transparent 68%);color:var(--category-accent);font:8px 'DM Mono',monospace;letter-spacing:1px;background:color-mix(in srgb,var(--category-accent),transparent 94%)}
+.live-guide-callout{display:flex;align-items:center;gap:14px;padding:16px 18px;margin:0 0 6px;border:1px solid rgba(116,224,220,.34);border-radius:10px;background:linear-gradient(100deg,rgba(22,59,64,.55),rgba(14,29,44,.8));box-shadow:inset 0 1px rgba(255,255,255,.025),0 10px 30px rgba(0,0,0,.13);transition:transform .2s ease,border-color .2s ease}
+.live-guide-callout:hover{transform:translateY(-2px);border-color:rgba(136,240,223,.68)}
+.live-guide-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:11px;background:rgba(124,230,219,.13);color:var(--cyan);font-size:22px}
+.live-guide-callout>span:nth-child(2){display:flex;flex-direction:column;gap:3px}
+.live-guide-callout small{color:#8ee9dc;font:8px 'DM Mono',monospace;letter-spacing:1.2px}
+.live-guide-callout strong{font-size:13px}
+.live-guide-callout em{font-size:10px;color:#99adbf;font-style:normal}
+.live-guide-callout>b{margin-left:auto;color:#9be9df;font:9px 'DM Mono',monospace;letter-spacing:.8px;white-space:nowrap}
+
+/* Beginner-friendly explanations and gear roadmaps */
+.tier-explainer{margin:7px 0 14px;color:#99adbf;font-size:11px;line-height:1.65}
+.stat-explainer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.stat-explainer>div{padding:12px 13px;border:1px solid rgba(101,139,170,.2);background:rgba(8,16,27,.56);border-radius:7px;display:flex;flex-direction:column;gap:5px}
+.stat-explainer strong{font-size:10px;color:#cde0ef}
+.stat-explainer span{font-size:10px;line-height:1.55;color:#8da2b8}
+.loadout-section{margin:18px 0;padding:20px;border:1px solid rgba(122,190,189,.25);border-radius:10px;background:linear-gradient(145deg,rgba(17,35,48,.9),rgba(10,18,29,.92));box-shadow:0 14px 34px rgba(0,0,0,.16)}
+.loadout-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.loadout-heading h3{font-size:20px;margin:6px 0}
+.loadout-heading p{max-width:740px;margin:0;color:#99aec1;font-size:11px;line-height:1.7}
+.loadout-pill{flex:none;padding:6px 8px;border:1px solid rgba(130,223,203,.35);border-radius:5px;color:#8ce6d7;background:rgba(89,190,170,.07);font:8px 'DM Mono',monospace;letter-spacing:.8px}
+.fight-plan{display:grid;grid-template-columns:190px 1fr;gap:15px;padding:14px 16px;margin:15px 0;border:1px solid rgba(101,142,171,.2);border-radius:8px;background:rgba(7,15,25,.58)}
+.fight-plan h4{margin:6px 0;font-size:12px}
+.fight-plan .detail-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 22px}
+.fight-plan .detail-list li{font-size:10px;line-height:1.6}
+.gear-stage-list{display:grid;gap:10px}
+.gear-stage{padding:15px;border:1px solid rgba(90,128,157,.25);border-radius:8px;background:rgba(10,19,30,.66)}
+.gear-stage-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.gear-stage-head>span{font:8px 'DM Mono',monospace;letter-spacing:1px;color:#83dacf}
+.gear-stage-head>b{font-size:12px;color:#e3edf6}
+.gear-stage-head>em{margin-left:auto;color:#8ea2b8;font:9px 'DM Mono',monospace;font-style:normal}
+.gear-stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gear-group h5{margin:0 0 7px;color:#8ea7bf;font:8px 'DM Mono',monospace;letter-spacing:1.2px}
+.gear-item-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.gear-item-list li{border-left:2px solid rgba(122,215,201,.45);padding:1px 0 2px 9px}
+.gear-item-list strong{font-size:10px;color:#d9e7f2}
+.gear-item-list p{font-size:9px;line-height:1.55;color:#93a8bc;margin:3px 0 0}
+.gear-item-list small{display:inline-block;margin-top:4px;color:#d6b87f;font:8px 'DM Mono',monospace;line-height:1.45}
+.ironman-note{margin-top:11px;padding:11px 13px;border:1px solid rgba(217,180,118,.2);border-radius:7px;background:rgba(68,48,25,.17);color:#c4b695;font-size:9px;line-height:1.65}
+.ironman-note strong{display:block;color:#e2c58d;font:8px 'DM Mono',monospace;letter-spacing:1px;margin-bottom:3px}
+.gear-source{margin-top:11px;color:#7389a0;font-size:8px;line-height:1.6}
+.gear-source a{color:#91dcd5;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:1100px){.guide-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.gear-stage-grid{grid-template-columns:1fr 1fr}.gear-group:last-child{grid-column:1/-1}.stat-explainer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.guide-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.guide-category{min-height:140px;padding:13px}.guide-category p{font-size:9px}.live-guide-callout{align-items:flex-start;flex-wrap:wrap}.live-guide-callout>b{width:100%;margin-left:56px}.stat-explainer{grid-template-columns:1fr 1fr}.loadout-section{padding:14px}.loadout-heading{flex-direction:column}.fight-plan{grid-template-columns:1fr}.fight-plan .detail-list{grid-template-columns:1fr}.gear-stage-grid{grid-template-columns:1fr}.gear-group:last-child{grid-column:auto}.gear-stage-head>em{margin-left:0}}
