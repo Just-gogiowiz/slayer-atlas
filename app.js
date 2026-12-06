@@ -430,7 +430,7 @@ function renderProfileLookup(data){
         <div class="live-profile-header">
           <div class="live-player-avatar">${escapeHtml((data.player.username||"?").slice(0,1).toUpperCase())}</div>
           <div class="live-player-identity"><span class="eyebrow">MINECRAFT PLAYER</span><h2>${escapeHtml(data.player.username)}</h2><code>${escapeHtml(data.player.uuid)}</code></div>
-          <span class="live-profile-badge">${escapeHtml(mode)}${profile.isIronman?" · IRONMAN":""}</span>
+          <span class="live-profile-badge">${profile.isIronman?"IRONMAN":escapeHtml(mode)}</span>
         </div>
         <div class="live-profile-controls">
           <label for="profile-select">SKYBLOCK PROFILE</label>
