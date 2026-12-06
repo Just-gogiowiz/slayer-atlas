@@ -1,3 +1,110 @@
+/* Lightweight ambient starfield and cursor glow. Disabled for reduced-motion users. */
+(function initAtlasAtmosphere(){
+  if (typeof window === "undefined" || !document.body) return;
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canvas = document.createElement("canvas");
+  canvas.id = "atlas-ambience";
+  canvas.setAttribute("aria-hidden","true");
+  const glow = document.createElement("div");
+  glow.id = "atlas-pointer-glow";
+  glow.setAttribute("aria-hidden","true");
+  document.body.prepend(canvas,glow);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let width = 0, height = 0, frame = 0;
+  let particles = [];
+  const palette = [
+    [124,232,220],
+    [120,174,255],
+    [210,165,255],
+    [242,183,128]
+  ];
+  const rand = (min,max) => Math.random() * (max-min) + min;
+
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio || 1,1.5);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width*dpr);
+    canvas.height = Math.round(height*dpr);
+    canvas.style.width = width+"px";
+    canvas.style.height = height+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count = width < 700 ? 24 : Math.min(68,Math.round(width/22));
+    particles = Array.from({length:count},()=>({
+      x:rand(0,width), y:rand(0,height), r:rand(.45,1.65),
+      vx:rand(-.11,.11), vy:rand(-.20,-.045),
+      phase:rand(0,Math.PI*2), twinkle:rand(.006,.018),
+      color:palette[Math.floor(rand(0,palette.length))]
+    }));
+    draw(0);
+  }
+
+  function draw(time){
+    ctx.clearRect(0,0,width,height);
+    const t = time || 0;
+    for(let i=0;i<particles.length;i++){
+      const p=particles[i];
+      if(!reduceMotion && t){
+        p.x+=p.vx;
+        p.y+=p.vy;
+        p.phase+=p.twinkle;
+        if(p.y < -8){p.y=height+8;p.x=rand(0,width)}
+        if(p.x < -8)p.x=width+8;
+        if(p.x > width+8)p.x=-8;
+      }
+      const alpha=reduceMotion?.24:(.16 + (Math.sin(p.phase)+1)*.18);
+      const [r,g,b]=p.color;
+      ctx.beginPath();
+      ctx.fillStyle=`rgba(${r},${g},${b},${alpha})`;
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fill();
+      if(p.r>1.3){
+        ctx.beginPath();
+        ctx.strokeStyle=`rgba(${r},${g},${b},${alpha*.32})`;
+        ctx.lineWidth=.6;
+        ctx.moveTo(p.x-4,p.y);ctx.lineTo(p.x+4,p.y);
+        ctx.moveTo(p.x,p.y-4);ctx.lineTo(p.x,p.y+4);
+        ctx.stroke();
+      }
+    }
+    if(!reduceMotion){
+      for(let i=0;i<particles.length;i++){
+        for(let j=i+1;j<particles.length;j++){
+          const a=particles[i],b=particles[j];
+          const dx=a.x-b.x,dy=a.y-b.y,dist=Math.hypot(dx,dy);
+          if(dist<105){
+            ctx.beginPath();
+            ctx.strokeStyle=`rgba(119,193,205,${(1-dist/105)*.075})`;
+            ctx.lineWidth=.55;
+            ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+          }
+        }
+      }
+      frame=requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  if(!reduceMotion) frame=requestAnimationFrame(draw);
+  window.addEventListener("resize",resize,{passive:true});
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){cancelAnimationFrame(frame)}
+    else if(!reduceMotion){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}
+  });
+  let pointerScheduled=false;
+  window.addEventListener("pointermove",event=>{
+    if(event.pointerType==="touch" || pointerScheduled)return;
+    pointerScheduled=true;
+    requestAnimationFrame(()=>{
+      document.documentElement.style.setProperty("--pointer-x",event.clientX+"px");
+      document.documentElement.style.setProperty("--pointer-y",event.clientY+"px");
+      pointerScheduled=false;
+    });
+  },{passive:true});
+})();
+
 const GOALS = [
  "Unlock and talk to Maddox the Slayer",
  "Complete a Tier I Revenant Horror",
