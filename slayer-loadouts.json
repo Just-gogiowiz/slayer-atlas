@@ -112,7 +112,172 @@
       }
     ],
     "ironmanNote": "Make the Revenant Falchion line as you progress and keep useful healing items. Reaper Armor and the Tier V setup are later goals; do not farm them before you can comfortably clear the earlier tiers.",
-    "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Tutorial%3ASlayer_Guide"
+    "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Tutorial%3ASlayer_Guide",
+    "tierLoadouts": {
+      "I": {
+        "headline": "Basic zombie setup",
+        "overview": "Tier I is close to fighting a normal Graveyard Zombie. You do not need a rare weapon or an expensive armor set. Start with the items you can get early.",
+        "armor": [
+          {
+            "name": "Park Armor or Lapis Armor",
+            "why": "A simple early-game set with enough health for this first boss."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Undead Sword",
+            "why": "Its bonus damage against undead mobs makes it a natural starter weapon. Add a basic damage enchant such as Smite."
+          }
+        ],
+        "utility": [
+          {
+            "name": "No special utility required",
+            "why": "A basic healing item is optional if Life Drain is wearing you down."
+          }
+        ],
+        "note": "Do not farm Revenant Armor, Reaper gear or expensive weapons for Tier I. They are unnecessary here."
+      },
+      "II": {
+        "headline": "Early-game upgrade",
+        "overview": "Tier II adds Pestilence, an area attack. Keep your early-game damage setup, but bring a way to heal through the extra chip damage.",
+        "armor": [
+          {
+            "name": "Hardened Diamond Armor or Ender Armor",
+            "why": "Both are reasonable early-game defensive sets. Ender Armor has balanced Health and Defense; Hardened Diamond leans into Defense."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Undead Sword",
+            "why": "Still works well because of its undead damage bonus."
+          },
+          {
+            "name": "Void Sword",
+            "why": "An alternative if you have it; Ender Armor pairs well with it."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Wand of Healing or Wand of Mending",
+            "why": "Use the healing ability to counter Life Drain and Pestilence."
+          },
+          {
+            "name": "Zombie's Heart",
+            "why": "Optional healing-focused helmet; not mandatory for this tier."
+          }
+        ],
+        "note": "Treat the Zombie's Heart as a useful optional upgrade, not something you must obtain before starting."
+      },
+      "III": {
+        "headline": "First real damage check",
+        "overview": "Tier III is a noticeable jump. Enrage makes the boss much more dangerous after it has been alive for a while, so stronger damage helps you finish it before that phase becomes a problem.",
+        "armor": [
+          {
+            "name": "Strong Dragon Armor or Unstable Dragon Armor",
+            "why": "Both are early-to-midgame options with useful survivability and damage."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Revenant Falchion",
+            "why": "A strong specialist choice because of its bonus damage against undead mobs.",
+            "requirement": "Requires Zombie Slayer III"
+          },
+          {
+            "name": "Void Sword or Aspect of the End",
+            "why": "Use one of these if it is currently stronger than your Revenant Falchion."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Wand of Mending",
+            "why": "Provides sustained healing against Life Drain and Pestilence."
+          },
+          {
+            "name": "Crystallized Heart",
+            "why": "Optional survivability helmet if you are struggling to stay alive."
+          }
+        ],
+        "note": "The Revenant Falchion unlocks at Zombie Slayer III. Upgrade it properly before spending resources on a much more expensive weapon."
+      },
+      "IV": {
+        "headline": "Stronger midgame setup",
+        "overview": "Tier IV has a large health pool and hits much harder. A damage set plus consistent healing is the goal. Reaper Falchion is a strong specialist weapon, but it has its own Slayer-level gate.",
+        "armor": [
+          {
+            "name": "Strong Dragon Armor",
+            "why": "A practical damage-and-defense option for this tier."
+          },
+          {
+            "name": "Shadow Assassin Armor",
+            "why": "A stronger damage alternative if you already have access to it and can survive comfortably."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Reaper Falchion",
+            "why": "Its undead damage bonus and healing on hit make it especially useful here.",
+            "requirement": "Requires Zombie Slayer VI"
+          },
+          {
+            "name": "Revenant Falchion or a stronger general weapon",
+            "why": "Use this if you have not reached Zombie Slayer VI yet."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Wand of Mending",
+            "why": "Keep steady healing ready."
+          },
+          {
+            "name": "Power Orb",
+            "why": "A Radiant or better orb can add regeneration if you already have one."
+          }
+        ],
+        "note": "Do not assume the Reaper Falchion is available just because you unlocked Tier IV. It requires Zombie Slayer VI; use the fallback weapon until then."
+      },
+      "V": {
+        "headline": "Atoned Horror preparation",
+        "overview": "Tier V is a major endgame fight with new attacks. This is where specialist armor, strong healing and a high-damage weapon make sense. Learn to dodge the marked TNT and lightning rather than trying to tank every hit.",
+        "armor": [
+          {
+            "name": "Reaper Armor",
+            "why": "Specialized defense and damage against undead mobs; a useful dedicated Revenant set."
+          },
+          {
+            "name": "Burning or Fiery Crimson Armor",
+            "why": "An expensive high-end combat alternative, not a requirement for earlier tiers."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Reaper Falchion",
+            "why": "A specialist weapon with undead damage and healing on hit.",
+            "requirement": "Requires Zombie Slayer VI"
+          },
+          {
+            "name": "A stronger late-game melee weapon",
+            "why": "Use a properly upgraded weapon if it outperforms your Reaper Falchion."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Wand of Atonement",
+            "why": "Reliable sustained healing."
+          },
+          {
+            "name": "Florid Zombie Sword",
+            "why": "Fast emergency healing."
+          },
+          {
+            "name": "Mana Flux or Overflux Power Orb",
+            "why": "Adds healing support and damage."
+          }
+        ],
+        "note": "This endgame setup is specifically for the Atoned Horror. It should not appear as advice for Tier I–IV."
+      }
+    },
+    "recommendationNote": "These are tier-specific suggestions, not mandatory requirements. Item unlocks can depend on your Slayer level as well as the boss tier. Prefer the fallback item until the listed Slayer level is unlocked."
   },
   "spider": {
     "overview": "Tarantula fights punish you when you let the boss get behind you and become harder when your healing is reduced. Early tiers are manageable with basic gear; higher tiers reward a shortbow for special objects and armor that protects you from spider effects.",
@@ -227,7 +392,193 @@
       }
     ],
     "ironmanNote": "For an Ironman account, the Spider Shortbow may take a little grinding: the community guide recommends farming Tier III bosses for Spider Catalysts. Scorpion Foil is a later Slayer unlock, not something needed for your first Tarantula.",
-    "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Tarantula_Broodfather"
+    "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Tarantula_Broodfather",
+    "tierLoadouts": {
+      "I": {
+        "headline": "Simple spider setup",
+        "overview": "Tier I is straightforward. The main trick is stopping Backstab: keep your back against a wall or corner so the Broodfather cannot jump behind you.",
+        "armor": [
+          {
+            "name": "Hardened Diamond Armor",
+            "why": "A budget early-game set with enough effective health for the first Tarantula."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Spider Sword",
+            "why": "Its bonus damage against arthropods makes it a good first weapon."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Spider Talisman",
+            "why": "Optional defensive accessory against spider mobs; it can later be upgraded."
+          }
+        ],
+        "note": "You do not need Tarantula Armor, Scorpion Foil or endgame gear for Tier I."
+      },
+      "II": {
+        "headline": "Early-game spider upgrade",
+        "overview": "Tier II adds Noxious Paralysis, reducing your Vitality and Speed while the boss is alive. You can still use an early-game setup; improve survivability if the fight feels rough.",
+        "armor": [
+          {
+            "name": "Ender Armor",
+            "why": "Pairs well with Void Sword for a balanced early-game setup."
+          },
+          {
+            "name": "Glacite Armor",
+            "why": "An alternative if you use a different weapon."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Void Sword",
+            "why": "A strong early-game general weapon."
+          },
+          {
+            "name": "Spider Sword",
+            "why": "A valid specialist fallback because of its arthropod damage bonus."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Spider Talisman",
+            "why": "Useful spider damage reduction."
+          },
+          {
+            "name": "Basic healing wand",
+            "why": "Bring a healing option if you are struggling with chip damage."
+          }
+        ],
+        "note": "Tarantula Armor is locked behind Spider Slayer IV. Do not plan your Tier II setup around wearing it."
+      },
+      "III": {
+        "headline": "Prepare for egg sacs",
+        "overview": "Tier III introduces Web of Lies. During the phase, the boss becomes protected and you must shoot the egg sacs above it before they hatch. Bring a shortbow before attempting this tier.",
+        "armor": [
+          {
+            "name": "Your Tier II armor",
+            "why": "Ender or Glacite Armor is fine if it still lets you survive."
+          },
+          {
+            "name": "A stronger damage set",
+            "why": "Only switch to a damage set if you can already survive the fight."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Spider Shortbow",
+            "why": "Use it to destroy the egg sacs during Web of Lies.",
+            "requirement": "Required utility for the egg-sac mechanic; craftable on Ironman from Spider Catalysts"
+          },
+          {
+            "name": "Your best current melee weapon",
+            "why": "Keep a reliable weapon for damaging the boss between mechanics."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Radiant Power Orb or better",
+            "why": "Recommended support from Tier III onward."
+          },
+          {
+            "name": "Spider Hat",
+            "why": "Useful defensive option against spider attacks."
+          },
+          {
+            "name": "Life Steal / Vampirism",
+            "why": "Healing enchants can help recover by killing nearby spiders."
+          }
+        ],
+        "note": "Ironman tip: the current community guide recommends farming Tier III bosses until you obtain 3 Spider Catalysts to craft the Spider Shortbow."
+      },
+      "IV": {
+        "headline": "Specialist anti-paralysis setup",
+        "overview": "Tier IV has stronger Backstab and Noxious Paralysis plus more demanding egg-sac phases. A shortbow is important, and Tarantula Armor is a defensive specialist option.",
+        "armor": [
+          {
+            "name": "Tarantula Armor",
+            "why": "Its spider defense scales with spider kills, and the chestplate helps counter anti-healing.",
+            "requirement": "Requires Spider Slayer IV"
+          },
+          {
+            "name": "Superior Dragon or Shadow Assassin Armor",
+            "why": "Damage alternatives if you survive comfortably without Tarantula Armor."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Spider Shortbow or better",
+            "why": "Keep it ready for egg sacs."
+          },
+          {
+            "name": "Your strongest reliable melee weapon",
+            "why": "Scorpion Foil is an upgrade goal, not an automatic Tier IV requirement.",
+            "requirement": "Scorpion Foil requires Spider Slayer VI"
+          }
+        ],
+        "utility": [
+          {
+            "name": "Radiant Power Orb or better",
+            "why": "The community guide recommends an orb at Tier III and above."
+          },
+          {
+            "name": "Tarantula Pet",
+            "why": "Useful against Noxious Paralysis."
+          },
+          {
+            "name": "Life Steal / Vampirism",
+            "why": "Helps maintain health during the fight."
+          }
+        ],
+        "note": "Around 10,000 spider kills on each Tarantula Armor piece is a community recommendation for Tier IV, not a hard entry requirement."
+      },
+      "V": {
+        "headline": "Primordial Broodfather preparation",
+        "overview": "Tier V is a true late-game fight. The anti-healing and surrounding Arachne Keepers can drain your health quickly. Maintain the shortbow for sacs and use specialist anti-paralysis tools.",
+        "armor": [
+          {
+            "name": "Tarantula Armor with spider kills",
+            "why": "A defensive choice against spiders and anti-healing; keep building kills on each piece."
+          },
+          {
+            "name": "Primordial Chestplate",
+            "why": "A later specialist option if you have unlocked it."
+          },
+          {
+            "name": "High-damage armor set",
+            "why": "Use only if you already survive reliably without the defensive Tarantula bonuses."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Spider Shortbow or better",
+            "why": "Needed to handle the egg sacs quickly."
+          },
+          {
+            "name": "Scorpion Foil",
+            "why": "A spider-specialist weapon if you have unlocked its Slayer level.",
+            "requirement": "Requires Spider Slayer VI"
+          }
+        ],
+        "utility": [
+          {
+            "name": "Tarantula Pet",
+            "why": "Helps with Noxious Paralysis."
+          },
+          {
+            "name": "Radiant Power Orb or better",
+            "why": "Keep your healing support active."
+          },
+          {
+            "name": "Life Steal / Vampirism",
+            "why": "Useful healing from nearby spider kills."
+          }
+        ],
+        "note": "The Tier V loadout is intentionally separated from the early tiers. Do not farm the late-game weapon or armor for your first Tarantula."
+      }
+    },
+    "recommendationNote": "These are tier-specific suggestions, not mandatory requirements. Item unlocks can depend on your Slayer level as well as the boss tier. Prefer the fallback item until the listed Slayer level is unlocked."
   },
   "wolf": {
     "overview": "Sven is different from the first two Slayers because its higher-tier attacks deal True Damage. That means ordinary Defense does not protect you from all of the damage. A big health pool and the right armor matter more than simply stacking Defense.",
@@ -338,7 +689,141 @@
       }
     ],
     "ironmanNote": "Mastiff Armor is a particularly useful self-progression goal for Tier IV. Pooch Sword is a later Wolf Slayer unlock, so use a suitable weapon you already have until you can make it.",
-    "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Sven_Packmaster"
+    "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Sven_Packmaster",
+    "tierLoadouts": {
+      "I": {
+        "headline": "Basic wolf setup",
+        "overview": "Tier I Sven is not a big jump after unlocking it through Tarantula II. A normal early combat set and your strongest available melee weapon are enough for most players.",
+        "armor": [
+          {
+            "name": "Any armor you can comfortably survive in",
+            "why": "You have already beaten Tarantula II to unlock Sven; you do not need a dedicated wolf set yet."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Your best current melee weapon",
+            "why": "Use a weapon that reliably damages the boss; a dedicated Slayer sword is not required for Tier I."
+          }
+        ],
+        "utility": [
+          {
+            "name": "A healing item",
+            "why": "Keep a simple healing tool available if you lose health."
+          }
+        ],
+        "note": "Save Mastiff Armor and Pooch Sword for later Slayer levels. They are not Tier I requirements."
+      },
+      "II": {
+        "headline": "Early wolf upgrade",
+        "overview": "Tier II can still be handled with a good early-game setup. Ender Armor with Void Sword is a community-recommended pairing; Glacite is an alternative with another weapon.",
+        "armor": [
+          {
+            "name": "Ender Armor",
+            "why": "Balanced Health and Defense; recommended with Void Sword."
+          },
+          {
+            "name": "Glacite Armor",
+            "why": "An alternative if you use a different weapon."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Void Sword",
+            "why": "A strong early-game choice."
+          },
+          {
+            "name": "Your best upgraded melee weapon",
+            "why": "Use this if it clearly outperforms the Void Sword."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Healing item",
+            "why": "Keep a way to restore health during the fight."
+          },
+          {
+            "name": "Water nearby",
+            "why": "Lure Sven into water if you need to slow it down."
+          }
+        ],
+        "note": "No Mastiff Armor or Pooch Sword needed here."
+      },
+      "III": {
+        "headline": "Prepare for true damage",
+        "overview": "Tier III is where Sven's True Damage and summoned pups need more attention. Normal Defense does not reduce True Damage, so use water and True Defense support if survival is a problem.",
+        "armor": [
+          {
+            "name": "A sturdy general combat set",
+            "why": "Use the strongest armor you already own that lets you survive; do not craft Mastiff just for this tier."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Your best melee weapon",
+            "why": "A higher-damage general weapon is fine; the Slayer swords unlock at separate Slayer levels."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Ghost Shards and Tortoise Shards",
+            "why": "These provide True Defense if you are struggling with Sven's True Damage."
+          },
+          {
+            "name": "Water",
+            "why": "Sven slows heavily when lured into water, making the fight easier to control."
+          },
+          {
+            "name": "Healing item",
+            "why": "Keep healing ready for the pups and boss attacks."
+          }
+        ],
+        "note": "Mastiff Armor is not needed to start Tier III. Focus on the boss mechanics and only upgrade if your current set cannot keep you alive."
+      },
+      "IV": {
+        "headline": "Dedicated Sven setup",
+        "overview": "Tier IV has much more health and True Damage. Mastiff Armor is a common defensive setup for Ironman and less experienced players; a higher-damage set is an option if you already survive comfortably.",
+        "armor": [
+          {
+            "name": "Mastiff Armor",
+            "why": "Its very high Health helps against Sven's True Damage.",
+            "requirement": "Requires Wolf Slayer IV"
+          },
+          {
+            "name": "A strong damage set",
+            "why": "A dungeon-completed damage set can speed up kills if you survive without Mastiff."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Shaman Sword",
+            "why": "A wolf-focused weapon with bonus damage against wolves.",
+            "requirement": "Requires Wolf Slayer III"
+          },
+          {
+            "name": "Pooch Sword",
+            "why": "A later wolf-focused upgrade; not needed to unlock the Tier IV fight.",
+            "requirement": "Requires Wolf Slayer VI"
+          }
+        ],
+        "utility": [
+          {
+            "name": "Ghost Shards / Tortoise Shards",
+            "why": "Add True Defense if needed."
+          },
+          {
+            "name": "Radiant Power Orb or better",
+            "why": "Useful healing support."
+          },
+          {
+            "name": "Wolf Pet",
+            "why": "A relevant companion if its perks fit your build."
+          }
+        ],
+        "note": "The current main-server wiki lists Mastiff Armor at Wolf Slayer IV. A later 0.27.4 release candidate proposed moving that requirement, so verify the live item requirement in-game after updates."
+      }
+    },
+    "recommendationNote": "These are tier-specific suggestions, not mandatory requirements. Item unlocks can depend on your Slayer level as well as the boss tier. Prefer the fallback item until the listed Slayer level is unlocked."
   },
   "enderman": {
     "overview": "Voidgloom is a major difficulty jump. You must manage its hit shield, break Yang Glyphs, and at higher tiers destroy Nukekubi heads by looking directly at them. More damage helps, but surviving the mechanics is just as important.",
@@ -461,7 +946,172 @@
       }
     ],
     "ironmanNote": "Final Destination becomes stronger as you store Enderman kills on each piece, so wear it while grinding rather than expecting a fresh set to be immediately powerful. The 5k/10k targets are community recommendations, not hard game requirements.",
-    "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Voidgloom_Seraph"
+    "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Voidgloom_Seraph",
+    "tierLoadouts": {
+      "I": {
+        "headline": "First Voidgloom attempt",
+        "overview": "Tier I is the entry point to Enderman Slayer. Use a solid general combat setup; you do not need Final Destination Armor or an Atomsplit Katana to learn the first boss.",
+        "armor": [
+          {
+            "name": "Your best balanced combat armor",
+            "why": "Choose survivability over a glass-cannon setup while learning the hit shield and Yang Glyph."
+          },
+          {
+            "name": "Revived Heart or Reaper Mask",
+            "why": "Optional healing-focused helmet if you struggle to survive."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Voidwalker Katana",
+            "why": "Your first Enderman Slayer weapon; it deals bonus damage to Endermen.",
+            "requirement": "Requires Enderman Slayer I"
+          },
+          {
+            "name": "Your strongest general melee weapon",
+            "why": "Use this if it currently outperforms the katana."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Healing wand",
+            "why": "Use consistent healing during the fight."
+          },
+          {
+            "name": "Summons or necromancy item",
+            "why": "Optional help for the hit phase if you cannot tank it safely."
+          }
+        ],
+        "note": "Keep this first attempt simple. Learn to remove the hit shield and handle Yang Glyphs before chasing endgame gear."
+      },
+      "II": {
+        "headline": "Stronger general combat setup",
+        "overview": "Tier II is a large increase over Tier I. Upgrade your general armor and healing before attempting it; learn to break every Yang Glyph within its timer.",
+        "armor": [
+          {
+            "name": "Shadow Assassin or another strong combat set",
+            "why": "Use a stronger general set if you already have it; a survivability helmet can be swapped in if needed."
+          },
+          {
+            "name": "Revived Heart or Reaper Mask",
+            "why": "An optional defensive choice while learning the encounter."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Voidwalker Katana",
+            "why": "Continue upgrading and using your Slayer katana."
+          },
+          {
+            "name": "Your best general melee weapon",
+            "why": "A stronger weapon can work while you build the next katana."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Healing wand",
+            "why": "Bring reliable healing."
+          },
+          {
+            "name": "Summons",
+            "why": "Can help with the hit phase if you are struggling."
+          },
+          {
+            "name": "Enderman Pet",
+            "why": "A useful pet option for this Slayer."
+          }
+        ],
+        "note": "Voidedge Katana unlocks at Enderman Slayer III, so do not list it as a guaranteed Tier II weapon."
+      },
+      "III": {
+        "headline": "Final Destination progression",
+        "overview": "Tier III is where a dedicated Enderman setup becomes important for many players. Final Destination Armor gains Defense from Enderman kills stored on each piece.",
+        "armor": [
+          {
+            "name": "Final Destination Armor",
+            "why": "Wear all four pieces while killing Endermen to build their individual kill counts.",
+            "requirement": "Requires Enderman Slayer III"
+          },
+          {
+            "name": "Around 5,000 kills per piece",
+            "why": "A common community starting target for Tier III survivability; not a hard requirement."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Voidedge Katana",
+            "why": "Your next Enderman Slayer katana upgrade.",
+            "requirement": "Requires Enderman Slayer III"
+          },
+          {
+            "name": "Vorpal Katana",
+            "why": "A stronger later upgrade if your Slayer level has unlocked it.",
+            "requirement": "Requires Enderman Slayer V"
+          }
+        ],
+        "utility": [
+          {
+            "name": "Wand of Atonement",
+            "why": "Sustained healing for longer fights."
+          },
+          {
+            "name": "Mana Flux Power Orb",
+            "why": "Adds regeneration and combat support."
+          },
+          {
+            "name": "Summons",
+            "why": "Can help clear the hit phase if you struggle to tank it."
+          }
+        ],
+        "note": "Build Final Destination kills before expecting the fresh set to carry you. The 5,000-kill target is guidance, not a mandatory unlock."
+      },
+      "IV": {
+        "headline": "High-end Voidgloom setup",
+        "overview": "Tier IV is an advanced boss. You need a prepared Final Destination set or a proven generalist build, strong healing and a plan for the hit phase.",
+        "armor": [
+          {
+            "name": "Final Destination Armor",
+            "why": "A full set with around 10,000 stored kills per piece is a common starting target for Tier IV."
+          },
+          {
+            "name": "Refrigerate enchantment",
+            "why": "A defensive option if you still struggle to survive."
+          },
+          {
+            "name": "Strong generalist combat armor",
+            "why": "Only choose this route if it already clears the boss safely."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Vorpal Katana",
+            "why": "A strong Slayer weapon once unlocked.",
+            "requirement": "Requires Enderman Slayer V"
+          },
+          {
+            "name": "Atomsplit Katana",
+            "why": "A later top-end katana upgrade.",
+            "requirement": "Requires Enderman Slayer VI"
+          }
+        ],
+        "utility": [
+          {
+            "name": "Wand of Atonement and Florid Zombie Sword",
+            "why": "Use sustained healing plus an emergency heal."
+          },
+          {
+            "name": "Overflux or Plasmaflux Power Orb",
+            "why": "Strong support for a long fight."
+          },
+          {
+            "name": "Summons",
+            "why": "Useful for the hit phase."
+          }
+        ],
+        "note": "Atomsplit is an Enderman Slayer VI unlock, not a Tier IV prerequisite. Use Vorpal or another suitable weapon until you unlock it."
+      }
+    },
+    "recommendationNote": "These are tier-specific suggestions, not mandatory requirements. Item unlocks can depend on your Slayer level as well as the boss tier. Prefer the fallback item until the listed Slayer level is unlocked."
   },
   "blaze": {
     "overview": "Blaze Slayer is an advanced, specialist fight. The boss uses True Damage and can protect itself with a shield that reduces most damage by 99%. The matching Blaze Slayer Dagger and its attunement are essential once this shield mechanic appears.",
@@ -580,7 +1230,166 @@
       }
     ],
     "ironmanNote": "Do not force Blaze Slayer before your profile is ready. The current specialist guide explicitly recommends building the wider profile first rather than attempting an under-geared budget setup. Ironman players should plan the dagger and Crimson materials before starting a long grind.",
-    "sourceUrl": "https://asxent.gg/guides/combat-slayer/blaze-slayer"
+    "sourceUrl": "https://asxent.gg/guides/combat-slayer/blaze-slayer",
+    "tierLoadouts": {
+      "I": {
+        "headline": "Blaze Slayer introduction",
+        "overview": "Blaze Slayer is already late-game progression because Tier I unlocks only after a Tier III Voidgloom. This first Blaze tier teaches the basics; it does not require Blaze daggers yet.",
+        "armor": [
+          {
+            "name": "Necron Armor",
+            "why": "A strong general melee set for a Tier I attempt."
+          },
+          {
+            "name": "Aurora Armor",
+            "why": "An alternative only if you already play a strong mage setup."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "A decent melee weapon",
+            "why": "Use a reliable weapon from your existing combat setup; no Blaze Slayer dagger pair is needed for Tier I."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Vanquished equipment set",
+            "why": "The full set is a strong all-round Crimson Isle support setup."
+          },
+          {
+            "name": "Moody Grappleshot",
+            "why": "Pulls regular Blazes down and doubles their damage taken; useful while spawning quests, not for the Inferno Demonlord itself."
+          },
+          {
+            "name": "Normal healing items",
+            "why": "Bring your regular healing tools."
+          }
+        ],
+        "note": "Hyperion is an optional high-end mage weapon, not a requirement for Tier I. The boss unlock itself already implies substantial profile progression."
+      },
+      "II": {
+        "headline": "Build the dedicated Blaze loadout",
+        "overview": "Tier II introduces the Hellion Shield. You must hit the boss with the matching Blaze Slayer Dagger attunement or most of your damage is reduced.",
+        "armor": [
+          {
+            "name": "Burning Crimson Armor",
+            "why": "A dedicated Crimson Isle combat set for this tier."
+          },
+          {
+            "name": "Warden Helmet",
+            "why": "A strong damage helmet used in the specialist setup."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Firedust Dagger",
+            "why": "Use it when its attunement matches the Hellion Shield."
+          },
+          {
+            "name": "Twilight Dagger",
+            "why": "Keep the second attunement ready and swap as the shield changes."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Vanquished equipment set",
+            "why": "Keep using the full set."
+          },
+          {
+            "name": "Overflux Power Orb",
+            "why": "Sustain during the long encounter."
+          },
+          {
+            "name": "Wand of Atonement",
+            "why": "Reliable healing."
+          },
+          {
+            "name": "Wither Cloak Sword",
+            "why": "Useful emergency protection against Fire Pillar explosions."
+          }
+        ],
+        "note": "The two matching-attunement daggers are the defining Tier II upgrade. Accessory Power around 800 is a community target, not a strict game gate."
+      },
+      "III": {
+        "headline": "Upgrade for demon phases",
+        "overview": "Tier III splits the boss twice and introduces dangerous fire-pit patterns. Improve your Crimson armor, bring both entry daggers and speed up the demon phases.",
+        "armor": [
+          {
+            "name": "Crimson Armor with Warden Helmet",
+            "why": "Keep improving your Crimson setup; start working toward Fiery Crimson if you plan to grind this tier."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Firedust and Twilight Daggers",
+            "why": "The Tier II dagger pair remains usable."
+          },
+          {
+            "name": "Ragnarok Axe",
+            "why": "Use it before the demon phases to speed up Quazii and Typhoeus."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Full Vanquished equipment set",
+            "why": "Continue using it until you unlock later equipment."
+          },
+          {
+            "name": "Warning Flare",
+            "why": "The specialist guide recommends this as an upgrade over Overflux at Tier III."
+          },
+          {
+            "name": "Wand of Atonement and Wither Cloak Sword",
+            "why": "Keep healing and emergency protection ready."
+          }
+        ],
+        "note": "Around 1,200 Magical Power is a community recommendation before seriously grinding Tier III. It is not a hard game requirement."
+      },
+      "IV": {
+        "headline": "Endgame Inferno Demonlord setup",
+        "overview": "Tier IV is an endgame fight with extreme True Damage. A fully upgraded Crimson setup, the correct higher-tier dagger pair and very strong profile stats are expected for a comfortable grind.",
+        "armor": [
+          {
+            "name": "Infernal Crimson Armor with Warden Helmet",
+            "why": "The specialist guide's minimum Tier IV armor setup."
+          },
+          {
+            "name": "Sorrow Chestplate swap",
+            "why": "A True Defense option for the final phase if you are dying to True Damage."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Kindlebane Dagger",
+            "why": "One of the higher-tier Blaze Slayer daggers."
+          },
+          {
+            "name": "Mawdredge Dagger",
+            "why": "Use with Kindlebane and match the boss's attunement."
+          },
+          {
+            "name": "Ragnarok Axe",
+            "why": "Speeds up the demon phases."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Vanquished equipment set",
+            "why": "Continue using it until Blaze Slayer VI."
+          },
+          {
+            "name": "Warning Flare",
+            "why": "Recommended for combat support."
+          },
+          {
+            "name": "Wither Cloak Sword and Wand of Atonement",
+            "why": "Emergency protection and healing."
+          }
+        ],
+        "note": "The specialist guide suggests at least around 1,200 Magical Power, eventually around 1,600 for comfortable Tier IV. This is not a hard entry requirement. Hyperion is optional advanced utility."
+      }
+    },
+    "recommendationNote": "These are tier-specific suggestions, not mandatory requirements. Item unlocks can depend on your Slayer level as well as the boss tier. Prefer the fallback item until the listed Slayer level is unlocked."
   },
   "vampire": {
     "overview": "Vampire Slayer takes place in the Rift and uses Rift-specific hearts, mana and equipment. Your usual SkyBlock armor and weapon numbers do not tell the whole story here. Healing and learning the special movement phases are central to winning.",
@@ -700,6 +1509,192 @@
       }
     ],
     "ironmanNote": "The community guide recommends planning ahead for Silver Fang materials on Ironman. You can begin with the basic Healing Melon, then work toward the Karambits, Holy Ice and stronger Rift healing items as the boss tiers unlock.",
-    "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Tutorial%3ASlayer_Guide"
+    "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Tutorial%3ASlayer_Guide",
+    "tierLoadouts": {
+      "I": {
+        "headline": "Learn the Rift fight",
+        "overview": "Tier I is manageable once you unlock Vampire Slayer. This is a Rift-specific fight, so focus on Rift Hearts and Mana rather than normal SkyBlock armor stats.",
+        "armor": [
+          {
+            "name": "Your available Rift gear",
+            "why": "Use the Rift gear you have unlocked; there is no need to import a normal combat set."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Your available Rift weapon",
+            "why": "A reliable Rift damage weapon is enough while you learn the ring pattern."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Healing Melon",
+            "why": "The essential early healing item. Use it when you can restore most or all of its 7 Hearts, so you do not waste Mana."
+          },
+          {
+            "name": "Enigma Cloak upgrades",
+            "why": "Optional movement and Mana regeneration utility."
+          }
+        ],
+        "note": "The Tier I guide focuses on Healing Melon, not expensive normal SkyBlock armor."
+      },
+      "II": {
+        "headline": "Counter Twinclaws",
+        "overview": "Tier II adds Twinclaws and Stonewrath. Holy Ice is important for reducing the unavoidable close-range claw hit, while the scarf helps reduce steady Heart damage.",
+        "armor": [
+          {
+            "name": "Your available Rift gear",
+            "why": "Keep upgrading Rift Hearts and survival; this is not a normal armor-stat race."
+          },
+          {
+            "name": "Anti-Bite Scarf",
+            "why": "Reduces Heart damage from attacks and helps counter Coagulation."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Silver-Laced Karambit",
+            "why": "Recommended from Tier II: bonus Rift damage against Vampires plus Mana and Hearts on hit."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Holy Ice",
+            "why": "Time it shortly after the Twinclaw attack indicator appears to reduce the hit."
+          },
+          {
+            "name": "Juicy Healing Melon",
+            "why": "An upgrade that heals more Hearts per use."
+          },
+          {
+            "name": "Steak Stake",
+            "why": "Can finish a Vampire once it is below 20% HP."
+          }
+        ],
+        "note": "Learn Twinclaw timing before trying to brute-force the fight with extra damage."
+      },
+      "III": {
+        "headline": "Handle Impel and Killer Spring",
+        "overview": "Tier III adds Impel commands and Killer Spring. The mechanics are more important than simply stacking damage: practise the command input and alternate clicks quickly.",
+        "armor": [
+          {
+            "name": "Leggings of the Coven",
+            "why": "A Rift armor upgrade for extra Hearts and Rift damage; can be made by upgrading Femurgrowth Leggings with Leggings of the Pack."
+          },
+          {
+            "name": "Anti-Bite Scarf",
+            "why": "Keep the damage reduction if you need it."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Silver-Laced Karambit",
+            "why": "Continue using the Tier II weapon."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Holy Ice",
+            "why": "Keep timing it against Twinclaws."
+          },
+          {
+            "name": "Luscious Healing Melon",
+            "why": "A larger heal that helps save Mana over the basic melon."
+          },
+          {
+            "name": "Mythic Anti-Bite Scarf",
+            "why": "A later scarf upgrade for stronger Heart damage reduction."
+          },
+          {
+            "name": "Steak Stake",
+            "why": "Useful execute item below 20% HP."
+          }
+        ],
+        "note": "For Impel, the community guide suggests right-clicking or using both clicks because left-click can fail to register."
+      },
+      "IV": {
+        "headline": "Recommended farming tier",
+        "overview": "Tier IV is the community-recommended tier to grind for the Vampiric Timecharm and most of the useful loot table. It adds more pressure during Mania, so keep Holy Ice and stronger Rift sustain ready.",
+        "armor": [
+          {
+            "name": "Leggings of the Coven",
+            "why": "Useful extra Hearts and Rift damage."
+          },
+          {
+            "name": "Mythic Anti-Bite Scarf",
+            "why": "Provides more Heart damage reduction."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Silver-Twist Karambit",
+            "why": "The higher-tier karambit adds Rift damage and more Mana on hit."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Luscious Healing Melon",
+            "why": "Stronger healing for the increased damage."
+          },
+          {
+            "name": "Holy Ice",
+            "why": "Time it against Twinclaws, including during Mania."
+          },
+          {
+            "name": "Steak Stake",
+            "why": "Finish the boss below the execute threshold."
+          }
+        ],
+        "note": "Tier IV can be defeated without every optional upgrade, but these items make it more manageable."
+      },
+      "V": {
+        "headline": "Final Riftstalker preparation",
+        "overview": "Tier V is the final challenge. Coagulation, Twinclaws, Mania and Impel all hit much harder, and Blood Ichor must be destroyed by making Twinclaws hit it before its timer expires.",
+        "armor": [
+          {
+            "name": "Lively Sepulture Chestplate",
+            "why": "Adds Hearts, Mana and Mana Regeneration; the extra sustain becomes important at this tier."
+          },
+          {
+            "name": "Mythic Anti-Bite Scarf",
+            "why": "Keep the stronger Heart damage reduction."
+          }
+        ],
+        "weapons": [
+          {
+            "name": "Silver-Twist Karambit",
+            "why": "Continue using the higher-tier karambit."
+          },
+          {
+            "name": "Steak Stake",
+            "why": "Keep the execute tool available."
+          }
+        ],
+        "utility": [
+          {
+            "name": "Luscious Healing Melon",
+            "why": "Use to recover the higher Heart drain."
+          },
+          {
+            "name": "Weirder Tuba",
+            "why": "Adds Rift damage and Speed while active."
+          },
+          {
+            "name": "Vampire Dentist Relic",
+            "why": "A later survivability and Healing Melon upgrade."
+          },
+          {
+            "name": "Strength Elixir",
+            "why": "Adds Rift damage for the duration."
+          },
+          {
+            "name": "Holy Ice",
+            "why": "A defensive timing tool; do not rely on it for every mechanic."
+          }
+        ],
+        "note": "This is intentionally a late Rift setup. Do not show these pieces as prerequisites for Tier I or Tier II."
+      }
+    },
+    "recommendationNote": "These are tier-specific suggestions, not mandatory requirements. Item unlocks can depend on your Slayer level as well as the boss tier. Prefer the fallback item until the listed Slayer level is unlocked."
   }
 }
