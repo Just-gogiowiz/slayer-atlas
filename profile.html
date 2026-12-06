@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c14">
+  <meta name="description" content="Look up a Minecraft player's Hypixel SkyBlock profiles and Slayer progression in The Big Hypixel SkyBlock Guide Atlas.">
+  <title>My SkyBlock Profile · The Big Hypixel SkyBlock Guide Atlas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="api-config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="profile">
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span><span>THE BIG<br><span class="muted">SKYBLOCK ATLAS</span><small>HYPIXEL SKYBLOCK GUIDE</small></span></a>
+    <div class="side-label">MAIN ATLAS</div>
+    <a class="nav" data-nav="overview" href="index.html">▦ <span>Overview</span></a>
+    <a class="nav" data-nav="profile" href="profile.html">◎ <span>My profile</span></a>
+    <a class="nav" data-nav="slayers" href="slayers.html">⚔ <span>Slayer guides</span></a>
+    <a class="nav" data-nav="progress" href="progress.html">☑ <span>Progress checklist</span></a>
+    <div class="side-label spaced">REFERENCE</div>
+    <a class="nav" data-nav="gear" href="gear.html">◇ <span>Gear & accessories</span></a>
+    <a class="nav" data-nav="pets" href="pets.html">♧ <span>Pets & utility</span></a>
+    <div class="side-label spaced">OTHER GUIDES</div>
+    <a class="nav" data-nav="coming-soon" href="coming-soon.html?category=Mining">⛏ <span>More guide paths</span></a>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Guide database <b>v0.3</b><p>Unofficial community project</p></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><span class="crumb">HYPIXEL SKYBLOCK /</span> MY PROFILE</div><div class="top-right"><span class="live-dot"></span> PROFILE LOOKUP <span class="version">BETA</span></div></header>
+    <section class="page-intro profile-page-intro">
+      <div class="eyebrow">YOUR LIVE SKYBLOCK DATA</div>
+      <h1>My SkyBlock profile</h1>
+      <p>Enter a Java Edition Minecraft username to load its Hypixel SkyBlock profiles, game mode and Slayer progression. Pick the profile you want to inspect.</p>
+    </section>
+    <section class="section profile-page-section">
+      <div class="profile-lookup-panel">
+        <form id="profile-lookup-form" class="profile-lookup-form">
+          <label for="profile-username">MINECRAFT USERNAME</label>
+          <div class="profile-lookup-controls">
+            <input id="profile-username" name="username" type="text" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" placeholder="Enter a Java username…" autocomplete="off" required>
+            <button type="submit" id="profile-lookup-button">LOOK UP PROFILE ↗</button>
+          </div>
+        </form>
+        <div id="profile-status" class="profile-status" role="status" aria-live="polite">Enter a Minecraft username to begin.</div>
+      </div>
+      <div id="profile-result" class="profile-result" aria-live="polite"></div>
+      <div class="profile-privacy-note">
+        <strong>Privacy & API note</strong>
+        <span>This lookup reads publicly available profile information. It does not ask for your Minecraft or Microsoft password. The Hypixel API key is stored server-side and must never be pasted into this page or the public repository. Profile data may be incomplete if the player has limited API visibility.</span>
+      </div>
+    </section>
+    <footer><span>✦ THE BIG HYPIXEL SKYBLOCK GUIDE ATLAS</span><span>Not affiliated with Hypixel. Profile data is provided by Mojang and Hypixel APIs.</span></footer>
+  </main>
+</div>
+</body>
+</html>
