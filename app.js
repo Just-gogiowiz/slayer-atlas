@@ -191,6 +191,7 @@ function renderLoadout(data){
 
 const SLAYER_SCENES={
   zombie:{
+    tint:"rgba(204,91,48,.32)",
     title:"The Hub Crypts",
     region:"Hub Island · beneath the Graveyard",
     subtitle:"Crypt Ghoul & Golden Ghoul hunting grounds",
@@ -200,15 +201,17 @@ const SLAYER_SCENES={
     source:"https://hypixelskyblock.minecraft.wiki/w/Zombie_Slayer"
   },
   spider:{
+    tint:"rgba(153,81,175,.34)",
     title:"Arachne's Burrow",
     region:"Spider's Den · Arachne's tunnels",
     subtitle:"Spider Slayer grinding ground",
-    description:"The deeper tunnels hold stronger spiders and are a familiar place to grind Tarantula Broodfather quests. Arachne herself is summoned in the nearby Arachne's Sanctuary.",
+    description:"The deeper tunnels hold stronger spiders and are a familiar place to grind Tarantula Broodfather quests. Arachne herself is summoned in the nearby Arachne's Sanctuary; Flaming Spiders in the Burning Desert are a faster high-tier alternative.",
     route:"Spider's Den — Arachne's Burrow / Sanctuary. For high-tier fast spawns, Flaming Spiders in the Burning Desert are another route.",
     image:"https://wiki.hypixel.net/images/c/c1/SkyBlock_renders_spider_mound.png",
     source:"https://hypixelskyblock.minecraft.wiki/w/Spider_Slayer"
   },
   wolf:{
+    tint:"rgba(118,151,179,.32)",
     title:"The Howling Cave",
     region:"The Park · behind the Dark Thicket",
     subtitle:"Wolf Slayer XP hunting grounds",
@@ -218,6 +221,7 @@ const SLAYER_SCENES={
     source:"https://hypixelskyblock.minecraft.wiki/w/Wolf_Slayer"
   },
   enderman:{
+    tint:"rgba(133,88,213,.38)",
     title:"Void Sepulture",
     region:"The End · advanced Enderman zone",
     subtitle:"Voidling Fanatic & Extremist hunting ground",
@@ -227,6 +231,7 @@ const SLAYER_SCENES={
     source:"https://hypixelskyblock.minecraft.wiki/w/Enderman_Slayer"
   },
   blaze:{
+    tint:"rgba(226,95,34,.34)",
     title:"The Crimson Isle Stronghold",
     region:"Crimson Isle · Nether fortress",
     subtitle:"Blaze Slayer's fiery hunting grounds",
@@ -236,6 +241,7 @@ const SLAYER_SCENES={
     source:"https://hypixelskyblock.minecraft.wiki/w/Blaze_Slayer"
   },
   vampire:{
+    tint:"rgba(90,119,197,.36)",
     title:"Stillgore Château",
     region:"The Rift · Vampire Slayer territory",
     subtitle:"Thrall, Fledgling & Splatter hunting grounds",
@@ -251,6 +257,7 @@ function renderSlayerDetail(s,loadout){
   let activeTier=0;
   const scene=SLAYER_SCENES[s.id]||{title:s.area,region:"Hypixel SkyBlock",subtitle:"Slayer grinding area",description:s.description,route:"See the field guide below for the recommended route.",image:"",source:""};
   document.body.dataset.slayerScene=s.id;
+  document.body.style.setProperty("--scene-tint",scene.tint||"rgba(90,160,180,.25)");
   if(scene.image)document.body.style.setProperty("--slayer-scene-image",`url("${scene.image}")`);
   function paint(){
     const t=s.tiers[activeTier];
@@ -263,6 +270,7 @@ function renderSlayerDetail(s,loadout){
         <div class="scene-copy">
           <div class="eyebrow">SLAYER GRINDING LOCATION · ${escapeHtml(scene.region)}</div>
           <div class="scene-location-title">${escapeHtml(scene.title)}</div>
+          <div class="scene-subtitle">${escapeHtml(scene.subtitle||"Slayer grinding ground")}</div>
           <h1>${escapeHtml(s.name)}</h1>
           <p>${escapeHtml(scene.description)}</p>
           <div class="scene-route"><strong>RECOMMENDED GRINDING ROUTE</strong><span>${escapeHtml(scene.route)}</span></div>
