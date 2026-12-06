@@ -72,7 +72,7 @@ const GOALS=[
 function initChecklist(){
   const host=document.getElementById("check-items");
   if(!host)return;
-  const key="slayer-atlas-checks-v2";
+  const key="slayer-atlas-checks-v1";
   let checked={};try{checked=JSON.parse(localStorage.getItem(key)||"{}")||{};}catch(e){checked={};}
   function render(){
     host.innerHTML=GOALS.map((goal,i)=>`<label class="check-item ${checked[i]?"done":""}"><input type="checkbox" data-index="${i}" ${checked[i]?"checked":""}><span>${escapeHtml(goal)}</span></label>`).join("");
