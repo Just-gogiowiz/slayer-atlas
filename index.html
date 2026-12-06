@@ -1,2 +1,52 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Slayer Atlas</title><link rel="stylesheet" href="styles.css"></head><body><main id="app"><p>Loading Slayer Atlas…</p></main><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c14">
+  <meta name="description" content="An Ironman-first Hypixel SkyBlock Slayer guide and progression companion.">
+  <title>Slayer Atlas — Hypixel SkyBlock</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">✦</span><span>SLAYER<span class="muted">ATLAS</span><small>HYPIXEL SKYBLOCK COMPANION</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav active" href="#overview">▦ <span>Overview</span></a>
+    <a class="nav" href="#slayers">⚔ <span>Slayer guide</span></a>
+    <a class="nav" href="#checklist">☑ <span>Progress checklist</span></a>
+    <div class="side-label spaced">REFERENCE</div>
+    <a class="nav" href="#gear">◇ <span>Gear & accessories</span></a>
+    <a class="nav" href="#pets">♧ <span>Pets & utility</span></a>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Guide database <b>v0.1</b><p>Unofficial community project</p></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><span class="crumb">SKYBLOCK /</span> SLAYER ATLAS</div><div class="top-right"><span class="live-dot"></span> GUIDE MODE <span class="version">EARLY ACCESS</span></div></header>
+    <section class="hero" id="overview">
+      <div class="hero-copy"><div class="eyebrow"><span></span> YOUR IRONMAN PROGRESSION COMPANION</div><h1>Hunt smarter.<br><em>Progress further.</em></h1><p>A practical route through every Hypixel SkyBlock Slayer. Find your next upgrade, understand each boss and keep track of your goals.</p><a class="primary-btn" href="#slayers">Explore slayers <span>↗</span></a></div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="hero-sigil">✦</div><div class="hero-caption">THE HUNT<br><b>STARTS HERE</b></div></div>
+    </section>
+    <section class="profile-panel">
+      <div class="profile-icon">✧</div><div class="profile-text"><strong>Player profile</strong><span>Enter a name to preview the profile field. Live lookup is not connected.</span></div>
+      <form id="player-form"><input id="player-name" placeholder="Minecraft username" maxlength="16" autocomplete="off" aria-label="Minecraft username"><button type="submit">Preview player</button></form>
+      <div class="profile-note" id="profile-note">Preview only · No live lookup</div>
+    </section>
+    <section class="section" id="slayers">
+      <div class="section-heading"><div><div class="eyebrow">THE HUNTING GROUNDS</div><h2>Choose your target</h2><p>Six Slayer paths. Different unlocks, boss encounters and progression materials.</p></div><span class="section-count">06 <i>SLAYERS</i></span></div>
+      <div class="slayer-grid" id="slayer-grid"></div>
+    </section>
+    <section class="section split" id="checklist">
+      <div><div class="eyebrow">YOUR NEXT STEPS</div><h2>Progress checklist</h2><p>Keep personal goals in one place. Your checks are saved in this browser.</p></div>
+      <div class="check-card"><div class="check-head"><strong>Ironman starter goals</strong><span id="check-count">0 / 5</span></div><div class="progress-track"><div id="progress-fill"></div></div><div id="check-items"></div></div>
+    </section>
+    <section class="section reference-grid">
+      <article class="reference-card" id="gear"><div class="eyebrow">LOADOUT PLANNING</div><h3>Gear & accessories</h3><p>Plan your weapon, armor, healing, accessory power and enchantment upgrades for the boss you are preparing to fight.</p><span class="tag">GUIDE SECTION · IN DEVELOPMENT</span></article>
+      <article class="reference-card" id="pets"><div class="eyebrow">SUPPORT YOUR HUNT</div><h3>Pets & utility</h3><p>Compare pet roles, pet items, healing tools, power orbs and utility items that can make a Slayer fight more manageable.</p><span class="tag">GUIDE SECTION · IN DEVELOPMENT</span></article>
+    </section>
+    <footer><span>✦ SLAYER ATLAS</span><span>Not affiliated with Hypixel. Verify in-game requirements before relying on a guide entry.</span></footer>
+  </main>
+</div>
+</body>
+</html>
