@@ -494,3 +494,168 @@ main{margin-left:0!important;max-width:none;width:100%;min-width:0;padding:0 cla
   .coming-page{min-height:58vh}
 }
 @media(max-width:420px){.sidebar .nav{padding:8px;font-size:9px}.sidebar .nav>span:first-of-type{font-size:9px}.sidebar .brand{margin-right:2px}}
+
+
+/* ── Larger, easier-to-read Atlas typography ─────────────────── */
+body{font-size:15px}
+.nav{font-size:14px}
+.nav>span:first-of-type{font-size:14px}
+.topbar{font-size:11px}
+.hero p,.section-heading p,.split>div:first-child>p{font-size:15px;line-height:1.75}
+.section h2{font-size:29px}
+.section-heading p{font-size:14px}
+.guide-category h3{font-size:17px}
+.guide-category p{font-size:12px;line-height:1.65}
+.coming-badge{font-size:9px}
+.profile-text strong{font-size:14px}
+.profile-text span{font-size:12px}
+.profile-panel input{font-size:13px}
+.profile-panel button{font-size:12px}
+.page-intro>p{font-size:15px;line-height:1.8}
+.page-intro h1{font-size:clamp(38px,4.4vw,54px)}
+.shortcut-card h3{font-size:14px}
+.shortcut-card p{font-size:12px;line-height:1.65}
+.reference-card h3{font-size:20px}
+.reference-card p{font-size:14px;line-height:1.75}
+.slayer-card h3{font-size:20px}
+.boss-name{font-size:13px;line-height:1.6}
+.card-unlock{font-size:11px}
+.filter-label{font-size:10px}
+.slayer-index-note,.progress-note,.page-callout{font-size:13px;line-height:1.75}
+.slayer-index-note strong,.progress-note strong,.page-callout strong{font-size:14px}
+
+/* Larger text throughout the boss field guide */
+.detail-topline h2{font-size:clamp(30px,3.4vw,42px)}
+.detail-intro{font-size:15px;line-height:1.8}
+.detail-summary strong{font-size:13px;line-height:1.55}
+.detail-summary small,.boss-stat small{font-size:10px}
+.detail-section-head h3,.tier-heading h3{font-size:23px}
+.detail-small-note{font-size:10px}
+.tier-explainer{font-size:13px;line-height:1.75}
+.tier-tab{font-size:11px;padding:11px 16px}
+.boss-stat{min-height:90px}
+.boss-stat strong{font-size:19px}
+.slayer-xp-badge strong{font-size:21px}
+.slayer-xp-badge small{font-size:9px}
+.stat-explainer strong{font-size:12px}
+.stat-explainer span{font-size:12px;line-height:1.65}
+.detail-block h3{font-size:19px}
+.detail-list li{font-size:13px;line-height:1.8}
+.ability-card h4{font-size:14px}
+.ability-card p{font-size:13px;line-height:1.8}
+.drop-table th{font-size:9px}
+.drop-table td{font-size:12px;line-height:1.6}
+.source-note{font-size:12px;line-height:1.8}
+.source-note strong{font-size:10px}
+.loadout-heading h3{font-size:22px}
+.loadout-heading p{font-size:13px;line-height:1.8}
+.loadout-pill{font-size:9px}
+.fight-plan h4{font-size:14px}
+.fight-plan .detail-list li{font-size:12px;line-height:1.75}
+.gear-stage-head>b{font-size:14px}
+.gear-stage-head>span,.gear-group h5{font-size:9px}
+.gear-item-list strong{font-size:12px}
+.gear-item-list p{font-size:11px;line-height:1.7}
+.gear-item-list small{font-size:9px}
+.ironman-note{font-size:11px;line-height:1.8}
+.ironman-note strong{font-size:9px}
+.gear-source{font-size:10px;line-height:1.7}
+.detail-muted{font-size:13px}
+.drop-table td:first-child{font-size:12px}
+
+/* Individual Slayer page: location artwork and a subtle full-page tint. */
+body[data-slayer-scene]::before{
+  inset:0;
+  filter:none;
+  opacity:.22;
+  animation:none;
+  background-image:
+    linear-gradient(180deg,rgba(5,9,16,.3),rgba(5,9,16,.82)),
+    linear-gradient(90deg,rgba(5,9,16,.52),transparent 65%),
+    var(--slayer-scene-image);
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.slayer-scene-hero{
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:flex-end;
+  min-height:340px;
+  overflow:hidden;
+  margin:calc(-1 * clamp(18px,3vw,32px)) calc(-1 * clamp(18px,3vw,32px)) 25px;
+  border-radius:13px 13px 0 0;
+  border-bottom:1px solid rgba(146,205,221,.25);
+  background-image:
+    linear-gradient(90deg,rgba(5,9,16,.94) 0%,rgba(5,9,16,.76) 47%,rgba(5,9,16,.23) 100%),
+    linear-gradient(0deg,rgba(5,9,16,.8),transparent 70%),
+    var(--scene-image);
+  background-size:cover;
+  background-position:center 48%;
+  background-repeat:no-repeat;
+  box-shadow:inset 0 -35px 70px rgba(0,0,0,.2);
+}
+.slayer-scene-hero::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:radial-gradient(ellipse at 82% 18%,rgba(150,205,228,.14),transparent 42%);
+}
+.scene-copy{
+  position:relative;
+  z-index:1;
+  width:min(820px,100%);
+  padding:35px clamp(22px,3.5vw,42px);
+}
+.scene-copy .eyebrow{font-size:10px;color:#a6e9e3;line-height:1.7}
+.scene-location-title{font-size:clamp(26px,3.4vw,42px);font-weight:800;letter-spacing:-1.6px;line-height:1.15;margin:12px 0 3px;text-shadow:0 3px 22px rgba(0,0,0,.6)}
+.scene-copy h1{font-size:clamp(21px,2.4vw,29px);letter-spacing:-.7px;margin:0 0 8px;color:#d9f4f1}
+.scene-copy>p{max-width:680px;margin:0;color:#d0dbe7;font-size:14px;line-height:1.8;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.scene-route{display:flex;flex-direction:column;gap:4px;max-width:760px;margin-top:16px;padding:11px 14px;border:1px solid rgba(143,216,218,.35);border-radius:7px;background:rgba(5,13,22,.58);backdrop-filter:blur(8px)}
+.scene-route strong{color:#9eede2;font:9px 'DM Mono',monospace;letter-spacing:1.1px}
+.scene-route span{color:#e2ecf4;font-size:12px;line-height:1.7}
+.scene-stamp{position:absolute;right:24px;top:22px;color:rgba(225,242,250,.66);font:9px 'DM Mono',monospace;letter-spacing:1.2px;line-height:1.8;text-align:right}
+.detail-page-panel{background:linear-gradient(145deg,rgba(16,28,44,.96),rgba(8,15,25,.97))}
+#atlas-snow{
+  position:fixed;
+  inset:0;
+  z-index:3;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  opacity:.78;
+}
+.shell{z-index:auto}
+.sidebar{z-index:15}
+.topbar{z-index:14}
+@media(max-width:900px){
+  .scene-stamp{display:none}
+  .slayer-scene-hero{min-height:310px}
+  .scene-copy>p{font-size:13px}
+}
+@media(max-width:720px){
+  body{font-size:14px}
+  .nav{font-size:11px}
+  .nav>span:first-of-type{font-size:11px}
+  .topbar{font-size:9px}
+  .section h2{font-size:25px}
+  .page-intro h1{font-size:36px}
+  .page-intro>p{font-size:13px}
+  .detail-intro{font-size:13px}
+  .detail-summary strong{font-size:12px}
+  .detail-list li{font-size:12px}
+  .ability-card p{font-size:12px}
+  .stat-explainer span{font-size:11px}
+  .gear-item-list p{font-size:10px}
+  .slayer-scene-hero{min-height:340px;margin:-15px -15px 20px}
+  .scene-copy{padding:27px 19px}
+  .scene-location-title{font-size:29px}
+  .scene-copy h1{font-size:23px}
+  .scene-copy>p{font-size:12px}
+  .scene-route span{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  #atlas-snow{display:none!important}
+}
