@@ -308,6 +308,70 @@ function renderLoadout(data,tier){
   </section>`;
 }
 
+/* Location copy and artwork for each Slayer field guide. */
+const SLAYER_SCENES={
+  zombie:{
+    title:"The Hub Crypts",
+    region:"Hub Island · beneath the Graveyard",
+    subtitle:"Crypt Ghoul & Golden Ghoul hunting grounds",
+    description:"Head below the Hub Graveyard and farm Crypt Ghouls. They are the classic, reliable route for filling a Zombie Slayer quest.",
+    route:"Hub Crypts — Crypt Ghouls. Golden Ghouls give more Combat XP when you can handle them.",
+    image:"https://wiki.hypixel.net/images/5/5c/SkyBlock_renders_hubcrypts2.png",
+    source:"https://hypixelskyblock.minecraft.wiki/w/Zombie_Slayer",
+    tint:"rgba(170,75,82,.34)"
+  },
+  spider:{
+    title:"Arachne's Burrow",
+    region:"Spider's Den · Arachne's tunnels",
+    subtitle:"Spider Slayer grinding ground",
+    description:"The deeper tunnels hold stronger spiders and are a familiar place to grind Tarantula Broodfather quests. Arachne herself is summoned in the nearby Arachne's Sanctuary.",
+    route:"Spider's Den — Arachne's Burrow / Sanctuary. For high-tier fast spawns, Flaming Spiders in the Burning Desert are another route.",
+    image:"https://wiki.hypixel.net/images/c/c1/SkyBlock_renders_spider_mound.png",
+    source:"https://hypixelskyblock.minecraft.wiki/w/Spider_Slayer",
+    tint:"rgba(156,91,177,.34)"
+  },
+  wolf:{
+    title:"The Howling Cave",
+    region:"The Park · behind the Dark Thicket",
+    subtitle:"Wolf Slayer XP hunting grounds",
+    description:"The Howling Cave and its connected Spirit and Soul caves are excellent for filling the Sven quest bar. Travel to the Ruins or the Mountain pond for the boss if you need more control over the fight.",
+    route:"Howling Cave / Spirit Cave for XP. Mountain pond near the Ruins is a safer boss-fight option for players who struggle to tank Sven.",
+    image:"https://wiki.hypixel.net/images/8/88/SkyBlock_renders_howlingcaves.png",
+    source:"https://hypixelskyblock.minecraft.wiki/w/Wolf_Slayer",
+    tint:"rgba(106,160,197,.34)"
+  },
+  enderman:{
+    title:"Void Sepulture",
+    region:"The End · advanced Enderman zone",
+    subtitle:"Voidling Fanatic & Extremist hunting ground",
+    description:"Void Sepulture contains powerful Endermen that give much more Combat XP than the regular End. It is the dedicated high-level area for Enderman Slayer progression.",
+    route:"Void Sepulture — Voidling Fanatics and Extremists. Higher-tier quests can also bring tougher Slayer minibosses into the grind.",
+    image:"https://hypixel.net/attachments/2584585/",
+    source:"https://hypixelskyblock.minecraft.wiki/w/Enderman_Slayer",
+    tint:"rgba(130,92,211,.36)"
+  },
+  blaze:{
+    title:"The Crimson Isle Stronghold",
+    region:"Crimson Isle · Nether fortress",
+    subtitle:"Blaze Slayer's fiery hunting grounds",
+    description:"The Stronghold is the standard place to hunt Blazes for Inferno Demonlord quests. Once you can safely reach tougher areas, the Smoldering Tomb has higher-XP Blaze mobs.",
+    route:"Stronghold Blazes for the standard route. Smoldering Tomb Blazes give more Combat XP for higher-level players who can handle them.",
+    image:"https://wiki.hypixel.net/images/f/f6/SkyBlock_renders_stronghold.png",
+    source:"https://hypixelskyblock.minecraft.wiki/w/Blaze_Slayer",
+    tint:"rgba(225,112,62,.36)"
+  },
+  vampire:{
+    title:"Stillgore Château",
+    region:"The Rift · Vampire Slayer territory",
+    subtitle:"Thrall, Fledgling & Splatter hunting grounds",
+    description:"Vampire Slayer is Rift-exclusive. Hunt the vampire mobs throughout Stillgore Château to fill the quest bar before facing the Riftstalker Bloodfiend.",
+    route:"Stillgore Château — Thralls, Fledglings and Splatters. Remember that mobs here damage Rift Hearts, not normal SkyBlock health.",
+    image:"https://wiki.hypixel.net/images/0/09/SkyBlock_renders_stillgore_chateau.png",
+    source:"https://hypixelskyblock.minecraft.wiki/w/Vampire_Slayer",
+    tint:"rgba(181,67,113,.36)"
+  }
+};
+
 function renderSlayerDetail(s,loadout){
   const host=document.getElementById("slayer-detail");if(!host)return;
   let activeTier=0;
