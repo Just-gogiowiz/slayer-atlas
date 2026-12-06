@@ -124,18 +124,137 @@ const GOALS=[
   "Save your Slayer materials instead of voiding them"
 ];
 
-function initChecklist(){
-  const host=document.getElementById("check-items");
+async function initChecklist(){
+  const host=document.getElementById("slayer-progress-planner");
   if(!host)return;
-  const key="slayer-atlas-checks-v1";
-  let checked={};try{checked=JSON.parse(localStorage.getItem(key)||"{}")||{};}catch(e){checked={};}
+  host.innerHTML='<div class="detail-loading">Loading your Slayer progression planner…</div>';
+  const storageKey="big-atlas-slayer-progress-v1";
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(storageKey)||"{}")||{};}catch(e){saved={};}
+  let bosses,loadouts;
+  try{
+    const responses=await Promise.all([fetch("./slayer-data.json"),fetch("./slayer-loadouts.json")]);
+    if(responses.some(r=>!r.ok))throw new Error("Unable to load Slayer databases");
+    [bosses,loadouts]=await Promise.all(responses.map(r=>r.json()));
+  }catch(error){
+    host.innerHTML='<div class="empty">The Slayer checklist could not load its guide data. Refresh the page and try again.</div>';
+    console.error(error);return;
+  }
+  const ids=Object.keys(bosses);
+  const savedSlayer=localStorage.getItem("atlas-progress-selected-slayer");
+  let selectedSlayer=ids.includes(savedSlayer)?savedSlayer:"zombie";
+  let selectedTarget=localStorage.getItem("atlas-progress-target-"+selectedSlayer)||"I";
+
+  function isDone(id){
+    return !!(saved[id]&&saved[id]);
+  }
+  function setDone(id,value){
+    saved[id]=!!value;
+    localStorage.setItem(storageKey,JSON.stringify(saved));
+  }
+  function getTierLoadout(id,tier){
+    return loadouts[id]?.tierLoadouts?.[tier]||null;
+  }
+  function summaryGear(id,tier){
+    const g=getTierLoadout(id,tier);
+    if(!g)return {armor:"Use your current best survivable armor",weapon:"Use your strongest available weapon"};
+    const armor=(g.armor||[]).slice(0,2).map(x=>x.name).join(" / ")||"No specific armor listed";
+    const weapon=(g.weapons||[]).slice(0,2).map(x=>x.name).join(" / ")||"No specific weapon listed";
+    return {armor,weapon};
+  }
   function render(){
-    host.innerHTML=GOALS.map((goal,i)=>`<label class="check-item ${checked[i]?"done":""}"><input type="checkbox" data-index="${i}" ${checked[i]?"checked":""}><span>${escapeHtml(goal)}</span></label>`).join("");
-    const n=GOALS.filter((_,i)=>checked[i]).length;
-    const count=document.getElementById("check-count"),fill=document.getElementById("progress-fill");
-    if(count)count.textContent=`${n} / ${GOALS.length}`;
-    if(fill)fill.style.width=(n/GOALS.length*100)+"%";
-    host.querySelectorAll("input").forEach(input=>input.addEventListener("change",e=>{checked[e.target.dataset.index]=e.target.checked;localStorage.setItem(key,JSON.stringify(checked));render();}));
+    const s=bosses[selectedSlayer];
+    if(!s)return;
+    const targetIndex=Math.max(0,s.tiers.findIndex(x=>x.tier===selectedTarget));
+    selectedTarget=s.tiers[targetIndex]?.tier||s.tiers[0].tier;
+    const totalTasks=1+(targetIndex+1)*3;
+    const taskIds=[selectedSlayer+":unlock"];
+    for(let i=0;i<=targetIndex;i++){
+      const tier=s.tiers[i];
+      taskIds.push(selectedSlayer+":"+tier.tier+":gear",selectedSlayer+":"+tier.tier+":ready",selectedSlayer+":"+tier.tier+":kill");
+    }
+    const completed=taskIds.filter(isDone).length;
+    const percent=Math.round(completed/totalTasks*100);
+    const tierOptions=s.tiers.map(t=>'<option value="'+escapeHtml(t.tier)+'" '+(t.tier===selectedTarget?"selected":"")+'>'+escapeHtml("Tier "+t.tier)+'</option>').join("");
+    const slayerOptions=ids.map(id=>'<option value="'+escapeHtml(id)+'" '+(id===selectedSlayer?"selected":"")+'>'+escapeHtml(bosses[id].name)+'</option>').join("");
+    const tierCards=s.tiers.slice(0,targetIndex+1).map((t,i)=>{
+      const roman=t.tier;
+      const gear=summaryGear(selectedSlayer,roman);
+      const guide=getTierLoadout(selectedSlayer,roman);
+      const abilityNames=(t.abilities||[]).map(x=>x.name).filter(Boolean);
+      const mechanics=abilityNames.length?abilityNames.join(" · "):"No new tier-specific ability listed. Review the base boss behavior.";
+      const gearId=selectedSlayer+":"+roman+":gear";
+      const readyId=selectedSlayer+":"+roman+":ready";
+      const killId=selectedSlayer+":"+roman+":kill";
+      const doneCount=[gearId,readyId,killId].filter(isDone).length;
+      return `<article class="progress-tier-card ${doneCount===3?"tier-complete":""}">
+        <div class="progress-tier-head">
+          <div><span class="eyebrow">BOSS CHECKPOINT ${i+1}</span><h3>${escapeHtml(s.name)} · Tier ${escapeHtml(roman)}</h3></div>
+          <span class="tier-progress-count">${doneCount}/3</span>
+        </div>
+        <div class="progress-requirements">
+          <div><small>UNLOCK / PREVIOUS TIER</small><strong>${escapeHtml(t.requirement||"Check Maddox in-game")}</strong></div>
+          <div><small>COMBAT XP TO SPAWN</small><strong>${escapeHtml(t.combatReq||"Check in-game")}</strong></div>
+          <div><small>QUEST COST</small><strong>${escapeHtml(t.cost||"Check in-game")}</strong></div>
+          <div><small>SLAYER XP REWARD</small><strong>${escapeHtml(t.slayerXP||"Not listed")}</strong></div>
+        </div>
+        <div class="progress-mechanics"><small>MECHANICS TO KNOW</small><span>${escapeHtml(mechanics)}</span></div>
+        <div class="progress-task-list">
+          <label class="progress-task ${isDone(gearId)?"done":""}">
+            <input type="checkbox" data-task="${escapeHtml(gearId)}" ${isDone(gearId)?"checked":""}>
+            <span><strong>My gear is ready</strong><em>Armor: ${escapeHtml(gear.armor)}<br>Weapon: ${escapeHtml(gear.weapon)}</em></span>
+          </label>
+          <label class="progress-task ${isDone(readyId)?"done":""}">
+            <input type="checkbox" data-task="${escapeHtml(readyId)}" ${isDone(readyId)?"checked":""}>
+            <span><strong>I have the quest requirements ready</strong><em>Make sure you meet the Combat XP requirement and can pay the quest cost above.</em></span>
+          </label>
+          <label class="progress-task ${isDone(killId)?"done":""}">
+            <input type="checkbox" data-task="${escapeHtml(killId)}" ${isDone(killId)?"checked":""}>
+            <span><strong>I defeated the Tier ${escapeHtml(roman)} boss</strong><em>Only tick this after your own boss kill. A kill from another player does not progress your Slayer XP.</em></span>
+          </label>
+        </div>
+        ${guide?.note?'<div class="progress-tier-tip"><strong>GEAR TIP</strong>'+escapeHtml(guide.note)+'</div>':""}
+      </article>`;
+    }).join("");
+    host.innerHTML=`
+      <div class="planner-controls">
+        <label><span>SLAYER TRACK</span><select id="planner-slayer">${slayerOptions}</select></label>
+        <label><span>YOUR TARGET</span><select id="planner-target">${tierOptions}</select></label>
+        <button type="button" class="planner-reset" id="planner-reset">RESET THIS SLAYER</button>
+      </div>
+      <div class="planner-summary">
+        <div><small>YOUR TARGET</small><strong>${escapeHtml(s.name)} · Tier ${escapeHtml(selectedTarget)}</strong><span>Complete the steps in order, from Tier I up to your selected target.</span></div>
+        <div class="planner-completion"><strong>${completed} / ${totalTasks}</strong><small>CHECKPOINTS COMPLETE</small><div class="progress-track"><div style="width:${percent}%"></div></div><b>${percent}%</b></div>
+      </div>
+      <div class="planner-unlock-card">
+        <label class="progress-task ${isDone(selectedSlayer+":unlock")?"done":""}">
+          <input type="checkbox" data-task="${escapeHtml(selectedSlayer+":unlock")}" ${isDone(selectedSlayer+":unlock")?"checked":""}>
+          <span><strong>Unlock ${escapeHtml(s.name)}</strong><em>${escapeHtml(s.unlock||"Check Maddox for the unlock requirement.")}</em></span>
+        </label>
+      </div>
+      <div class="planner-tier-list">${tierCards}</div>
+      <div class="planner-footnote">Progress is saved in this browser on this device. The checklist is a personal tracker; it does not connect to your Hypixel profile or verify boss kills automatically.</div>`;
+    host.querySelector("#planner-slayer").addEventListener("change",e=>{
+      selectedSlayer=e.target.value;
+      localStorage.setItem("atlas-progress-selected-slayer",selectedSlayer);
+      selectedTarget=localStorage.getItem("atlas-progress-target-"+selectedSlayer)||"I";
+      render();
+    });
+    host.querySelector("#planner-target").addEventListener("change",e=>{
+      selectedTarget=e.target.value;
+      localStorage.setItem("atlas-progress-target-"+selectedSlayer,selectedTarget);
+      render();
+    });
+    host.querySelectorAll("input[data-task]").forEach(input=>input.addEventListener("change",e=>{
+      setDone(e.target.dataset.task,e.target.checked);
+      render();
+    }));
+    host.querySelector("#planner-reset").addEventListener("click",()=>{
+      const prefix=selectedSlayer+":";
+      Object.keys(saved).forEach(key=>{if(key===prefix+"unlock"||key.startsWith(prefix))delete saved[key];});
+      localStorage.setItem(storageKey,JSON.stringify(saved));
+      render();
+    });
   }
   render();
 }
@@ -171,86 +290,25 @@ function renderGearItems(items){
   if(!items||!items.length)return '<p class="detail-muted">No items listed.</p>';
   return '<ul class="gear-item-list">'+items.map(item=>'<li><strong>'+escapeHtml(item.name)+'</strong><p>'+escapeHtml(item.why)+'</p>'+(item.requirement?'<small>'+escapeHtml(item.requirement)+'</small>':'')+'</li>').join("")+'</ul>';
 }
-function renderLoadout(data){
-  if(!data)return '<section class="loadout-section"><p class="detail-muted">Recommended gear is being added for this Slayer.</p></section>';
-  const stages=(data.stages||[]).map((stage,index)=>`<article class="gear-stage">
-    <div class="gear-stage-head"><span>LOADOUT ${index+1}</span><b>${escapeHtml(stage.label)}</b><em>${escapeHtml(stage.tiers)}</em></div>
-    <div class="gear-stage-grid">
-      <div class="gear-group"><h5>ARMOR</h5>${renderGearItems(stage.armor)}</div>
-      <div class="gear-group"><h5>WEAPONS</h5>${renderGearItems(stage.weapons)}</div>
-      <div class="gear-group"><h5>SUPPORT & UTILITY</h5>${renderGearItems(stage.utility)}</div>
-    </div></article>`).join("");
-  return `<section class="loadout-section">
-    <div class="loadout-heading"><div><div class="eyebrow">WHAT SHOULD I BRING?</div><h3>Recommended armor & weapons</h3><p>${escapeHtml(data.overview)}</p></div><span class="loadout-pill">IRONMAN-AWARE</span></div>
-    <div class="fight-plan"><div><div class="eyebrow">THE FIGHT IN PLAIN ENGLISH</div><h4>How to approach this boss</h4></div>${renderList(data.fightPlan)}</div>
-    <div class="gear-stage-list">${stages}</div>
-    <div class="ironman-note"><strong>IRONMAN NOTE</strong>${escapeHtml(data.ironmanNote||"Prioritize upgrades you can craft or earn yourself. These are recommendations, not strict requirements.")}</div>
-    <div class="gear-source">Gear guidance is a set of recommendations and may change with balance updates. Check unlocks and current stats in-game. <a href="${escapeHtml(data.sourceUrl||"https://hypixelskyblock.minecraft.wiki/w/Tutorial%3ASlayer_Guide")}" target="_blank" rel="noopener noreferrer">Open guide source ↗</a></div>
+function renderLoadout(data,tier){
+  const current=data?.tierLoadouts?.[tier];
+  if(!current)return '<section class="loadout-section"><p class="detail-muted">No tier-specific recommendations have been added for this boss yet.</p></section>';
+  const renderGroup=(title,items)=>`<div class="gear-group"><h5>${title}</h5>${renderGearItems(items)}</div>`;
+  return `<section class="loadout-section tier-loadout-section">
+    <div class="loadout-heading">
+      <div><div class="eyebrow">ONLY FOR THE SELECTED BOSS TIER</div><h3>Recommended setup · Tier ${escapeHtml(tier)}</h3><p>${escapeHtml(current.overview||"Recommendations for this boss tier.")}</p></div>
+      <span class="loadout-pill">TIER ${escapeHtml(tier)} LOADOUT</span>
+    </div>
+    <div class="gear-stage-grid tier-gear-grid">
+      ${renderGroup("ARMOR",current.armor)}
+      ${renderGroup("WEAPONS",current.weapons)}
+      ${renderGroup("SUPPORT & UTILITY",current.utility)}
+    </div>
+    ${current.note?'<div class="ironman-note"><strong>IMPORTANT FOR THIS TIER</strong>'+escapeHtml(current.note)+'</div>':""}
+    ${data.recommendationNote?'<div class="gear-source">'+escapeHtml(data.recommendationNote)+'</div>':""}
+    <div class="gear-source">These are recommendations, not mandatory minimums. Check each item's Slayer-level unlock before crafting it. <a href="${escapeHtml(data.sourceUrl||"https://hypixelskyblock.minecraft.wiki/w/Tutorial%3ASlayer_Guide")}" target="_blank" rel="noopener noreferrer">Open guide source ↗</a></div>
   </section>`;
 }
-
-const SLAYER_SCENES={
-  zombie:{
-    tint:"rgba(204,91,48,.32)",
-    title:"The Hub Crypts",
-    region:"Hub Island · beneath the Graveyard",
-    subtitle:"Crypt Ghoul & Golden Ghoul hunting grounds",
-    description:"Head below the Hub Graveyard and farm Crypt Ghouls. They are the classic, reliable route for filling a Zombie Slayer quest.",
-    route:"Hub Crypts — Crypt Ghouls. Golden Ghouls give more Combat XP when you can handle them.",
-    image:"https://wiki.hypixel.net/images/5/5c/SkyBlock_renders_hubcrypts2.png",
-    source:"https://hypixelskyblock.minecraft.wiki/w/Zombie_Slayer"
-  },
-  spider:{
-    tint:"rgba(153,81,175,.34)",
-    title:"Arachne's Burrow",
-    region:"Spider's Den · Arachne's tunnels",
-    subtitle:"Spider Slayer grinding ground",
-    description:"The deeper tunnels hold stronger spiders and are a familiar place to grind Tarantula Broodfather quests. Arachne herself is summoned in the nearby Arachne's Sanctuary; Flaming Spiders in the Burning Desert are a faster high-tier alternative.",
-    route:"Spider's Den — Arachne's Burrow / Sanctuary. For high-tier fast spawns, Flaming Spiders in the Burning Desert are another route.",
-    image:"https://wiki.hypixel.net/images/c/c1/SkyBlock_renders_spider_mound.png",
-    source:"https://hypixelskyblock.minecraft.wiki/w/Spider_Slayer"
-  },
-  wolf:{
-    tint:"rgba(118,151,179,.32)",
-    title:"The Howling Cave",
-    region:"The Park · behind the Dark Thicket",
-    subtitle:"Wolf Slayer XP hunting grounds",
-    description:"The Howling Cave and its connected Spirit and Soul caves are excellent for filling the Sven quest bar. Travel to the Ruins or the Mountain pond for the boss if you need more control over the fight.",
-    route:"Howling Cave / Spirit Cave for XP. Mountain pond near the Ruins is a safer boss-fight option for players who struggle to tank Sven.",
-    image:"https://wiki.hypixel.net/images/8/88/SkyBlock_renders_howlingcaves.png",
-    source:"https://hypixelskyblock.minecraft.wiki/w/Wolf_Slayer"
-  },
-  enderman:{
-    tint:"rgba(133,88,213,.38)",
-    title:"Void Sepulture",
-    region:"The End · advanced Enderman zone",
-    subtitle:"Voidling Fanatic & Extremist hunting ground",
-    description:"Void Sepulture contains powerful Endermen that give much more Combat XP than the regular End. It is the dedicated high-level area for Enderman Slayer progression.",
-    route:"Void Sepulture — Voidling Fanatics and Extremists. Higher-tier quests can also bring tougher Slayer minibosses into the grind.",
-    image:"https://hypixel.net/attachments/2584585/",
-    source:"https://hypixelskyblock.minecraft.wiki/w/Enderman_Slayer"
-  },
-  blaze:{
-    tint:"rgba(226,95,34,.34)",
-    title:"The Crimson Isle Stronghold",
-    region:"Crimson Isle · Nether fortress",
-    subtitle:"Blaze Slayer's fiery hunting grounds",
-    description:"The Stronghold is the standard place to hunt Blazes for Inferno Demonlord quests. Once you can safely reach tougher areas, the Smoldering Tomb has higher-XP Blaze mobs.",
-    route:"Stronghold Blazes for the standard route. Smoldering Tomb Blazes give more Combat XP for higher-level players who can handle them.",
-    image:"https://wiki.hypixel.net/images/f/f6/SkyBlock_renders_stronghold.png",
-    source:"https://hypixelskyblock.minecraft.wiki/w/Blaze_Slayer"
-  },
-  vampire:{
-    tint:"rgba(90,119,197,.36)",
-    title:"Stillgore Château",
-    region:"The Rift · Vampire Slayer territory",
-    subtitle:"Thrall, Fledgling & Splatter hunting grounds",
-    description:"Vampire Slayer is Rift-exclusive. Hunt the vampire mobs throughout Stillgore Château to fill the quest bar before facing the Riftstalker Bloodfiend.",
-    route:"Stillgore Château — Thralls, Fledglings and Splatters. Remember that mobs here damage Rift Hearts, not normal SkyBlock health.",
-    image:"https://wiki.hypixel.net/images/0/09/SkyBlock_renders_stillgore_chateau.png",
-    source:"https://hypixelskyblock.minecraft.wiki/w/Vampire_Slayer"
-  }
-};
 
 function renderSlayerDetail(s,loadout){
   const host=document.getElementById("slayer-detail");if(!host)return;
@@ -299,7 +357,7 @@ function renderSlayerDetail(s,loadout){
         <div><strong>Combat XP requirement</strong><span>Combat XP you must earn from mobs before the boss can spawn.</span></div>
         <div><strong>Slayer XP</strong><span>Progress toward levelling up this specific Slayer track.</span></div>
       </div>
-      ${renderLoadout(loadout)}
+      ${renderLoadout(loadout,t.tier)}
       <div class="detail-columns">
         <section class="detail-block"><div class="eyebrow">ENCOUNTER MECHANICS</div><h3>Boss behavior</h3>${renderList(s.baseMechanics)}</section>
         <section class="detail-block ability-block"><div class="eyebrow">TIER-SPECIFIC ATTACKS</div><h3>Abilities & special attacks</h3><div class="ability-list">${abilities}</div></section>
