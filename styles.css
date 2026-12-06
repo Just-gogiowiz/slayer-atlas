@@ -572,6 +572,7 @@ body[data-slayer-scene]::before{
   background-image:
     linear-gradient(180deg,rgba(5,9,16,.3),rgba(5,9,16,.82)),
     linear-gradient(90deg,rgba(5,9,16,.52),transparent 65%),
+    radial-gradient(ellipse at 75% 28%,var(--scene-tint),transparent 58%),
     var(--slayer-scene-image);
   background-position:center;
   background-size:cover;
@@ -590,6 +591,7 @@ body[data-slayer-scene]::before{
   background-image:
     linear-gradient(90deg,rgba(5,9,16,.94) 0%,rgba(5,9,16,.76) 47%,rgba(5,9,16,.23) 100%),
     linear-gradient(0deg,rgba(5,9,16,.8),transparent 70%),
+    radial-gradient(ellipse at 82% 18%,var(--scene-tint),transparent 55%),
     var(--scene-image);
   background-size:cover;
   background-position:center 48%;
@@ -611,6 +613,7 @@ body[data-slayer-scene]::before{
 }
 .scene-copy .eyebrow{font-size:10px;color:#a6e9e3;line-height:1.7}
 .scene-location-title{font-size:clamp(26px,3.4vw,42px);font-weight:800;letter-spacing:-1.6px;line-height:1.15;margin:12px 0 3px;text-shadow:0 3px 22px rgba(0,0,0,.6)}
+.scene-subtitle{margin:0 0 8px;color:#b8c9dc;font:10px 'DM Mono',monospace;letter-spacing:1.1px;text-transform:uppercase}
 .scene-copy h1{font-size:clamp(21px,2.4vw,29px);letter-spacing:-.7px;margin:0 0 8px;color:#d9f4f1}
 .scene-copy>p{max-width:680px;margin:0;color:#d0dbe7;font-size:14px;line-height:1.8;text-shadow:0 2px 12px rgba(0,0,0,.8)}
 .scene-route{display:flex;flex-direction:column;gap:4px;max-width:760px;margin-top:16px;padding:11px 14px;border:1px solid rgba(143,216,218,.35);border-radius:7px;background:rgba(5,13,22,.58);backdrop-filter:blur(8px)}
@@ -653,6 +656,7 @@ body[data-slayer-scene]::before{
   .scene-copy{padding:27px 19px}
   .scene-location-title{font-size:29px}
   .scene-copy h1{font-size:23px}
+  .scene-subtitle{font-size:9px;line-height:1.7}
   .scene-copy>p{font-size:12px}
   .scene-route span{font-size:11px}
 }
