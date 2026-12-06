@@ -106,6 +106,11 @@ function extractSlayers(member) {
 function findPlayerMember(profile, uuid) {
   const members = profile?.members || {};
   const target = normalizeUuid(uuid);
+  if (!target) return null;
+  if (!Array.isArray(members) && normalizeUuid(members.player_id) === target) return members;
+  if (Array.isArray(members)) {
+    return members.find(member => normalizeUuid(member?.player_id) === target) || null;
+  }
   for (const [memberKey, member] of Object.entries(members)) {
     if (normalizeUuid(memberKey) === target || normalizeUuid(member?.player_id) === target) {
       return member;
