@@ -1,0 +1,917 @@
+{
+  "zombie": {
+    "id": "zombie",
+    "name": "Revenant Horror",
+    "slayer": "ZOMBIE SLAYER",
+    "symbol": "✚",
+    "accent": "red",
+    "area": "Graveyard / Hub",
+    "unlock": "Available by default",
+    "mobType": "Undead",
+    "mobLevel": "7 (base listing)",
+    "description": "An undead Slayer boss that pressures you with fast melee hits, self-healing and escalating damage. Higher tiers add armor-shredding area damage and an entirely different Tier V encounter.",
+    "despawn": "3 minutes; entering the Village also despawns the boss and fails the quest.",
+    "baseMechanics": [
+      "Moves relatively quickly and receives a speed boost when it hits a player.",
+      "If it has not damaged a player for a while, it rapidly regenerates health; hitting a player stops the regeneration.",
+      "If the boss or its target stays on the same block for too long, it can use Slam Dunk: it pulls the target in and deals True Damage with heavy knockback.",
+      "Immune to potion effects and arrows; arrows can heal it. The source also lists immunity to the Aspect of the Dragons and Ice Spray Wand abilities."
+    ],
+    "tiers": [
+      {
+        "tier": "I",
+        "health": "500",
+        "damage": "15 / second",
+        "trueDamage": "Not specified",
+        "cost": "2,000 Coins",
+        "combatReq": "100 Combat XP",
+        "requirement": "None",
+        "slayerXP": "5 XP",
+        "abilities": [
+          {
+            "name": "Life Drain",
+            "description": "Drains the player's health every few seconds."
+          }
+        ]
+      },
+      {
+        "tier": "II",
+        "health": "20,000",
+        "damage": "25 / second",
+        "trueDamage": "Not specified",
+        "cost": "7,500 Coins",
+        "combatReq": "1,000 Combat XP",
+        "requirement": "Combat V (5) and Tier I Revenant Horror",
+        "slayerXP": "25 XP",
+        "abilities": [
+          {
+            "name": "Pestilence",
+            "description": "Deals area-of-effect damage every second and shreds the player's armor by 25%."
+          },
+          {
+            "name": "Life Drain",
+            "description": "Retains the Tier I health-drain ability."
+          }
+        ]
+      },
+      {
+        "tier": "III",
+        "health": "400,000",
+        "damage": "120 / second",
+        "trueDamage": "Slam Dunk can deal True Damage",
+        "cost": "20,000 Coins",
+        "combatReq": "2,500 Combat XP",
+        "requirement": "Combat X (10) and Tier II Revenant Horror",
+        "slayerXP": "100 XP",
+        "abilities": [
+          {
+            "name": "Enrage",
+            "description": "After 40 seconds it enters a Mad state. Five seconds later it becomes Enraged for 12 seconds, moving faster and dealing greatly increased damage."
+          },
+          {
+            "name": "Inherited abilities",
+            "description": "Keeps Life Drain and Pestilence from the lower tiers."
+          }
+        ]
+      },
+      {
+        "tier": "IV",
+        "health": "1,500,000",
+        "damage": "400 / second",
+        "trueDamage": "Slam Dunk",
+        "cost": "50,000 Coins",
+        "combatReq": "5,000 Combat XP",
+        "requirement": "Combat XV (15) and Tier III Revenant Horror",
+        "slayerXP": "500 XP",
+        "abilities": [
+          {
+            "name": "Enrage",
+            "description": "Uses the Tier III Mad → Enraged sequence; the Enraged period lasts 12 seconds."
+          },
+          {
+            "name": "Inherited abilities",
+            "description": "Keeps Life Drain and Pestilence."
+          }
+        ]
+      },
+      {
+        "tier": "V",
+        "health": "10,000,000",
+        "damage": "2,400 / second",
+        "trueDamage": "Area attacks; lethal lightning within 7 blocks",
+        "cost": "100,000 Coins",
+        "combatReq": "10,000 Combat XP",
+        "requirement": "Combat XXV (25), Zombie Slayer VII and Tier IV Revenant Horror",
+        "slayerXP": "1,500 XP",
+        "bossName": "Atoned Horror",
+        "abilities": [
+          {
+            "name": "Redemption",
+            "description": "The Atoned Horror naturally regenerates 1/1000 of its maximum health each second (10,000 HP/s at the listed 10M health). It is immune to ability damage, Wither Skeleton Pet Death's Touch and Bonemerang damage."
+          },
+          {
+            "name": "Explosive Assault",
+            "description": "A warning circle appears beneath the target. TNT lands in the marked area and damages targets based on how close they are to its centre. If a player is hit, the boss heals 500,000 health. Below one-third HP it throws TNT twice as often."
+          },
+          {
+            "name": "Thermonuclear / Boom!",
+            "description": "After 30 seconds it stops and charges for 5 seconds, then releases lightning that kills entities within a 7-block radius. The source says this bypasses End Stone Sword and Mithril Coat protection."
+          }
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "item": "Revenant Flesh",
+        "amount": "1–2",
+        "chance": "100% (listed base drop)"
+      },
+      {
+        "item": "Matcha Dye",
+        "amount": "1",
+        "chance": "0.00004% (1 in 2,500,000 rolls)"
+      }
+    ],
+    "tips": [
+      "For Tier III, the supplied guide suggests Dragon Armor reforged to Fierce.",
+      "For Tier IV, it suggests Ancient Shadow Assassin Armor (or better) paired with a fully enchanted Reaper Falchion.",
+      "When the boss becomes Enraged, create distance until the phase ends.",
+      "For Tier III and above, healing matters: use a Power Orb and a weapon with Life Steal or Drain.",
+      "Avoid staying on the same block as the boss for too long; Slam Dunk can punish stationary play."
+    ],
+    "sourceNote": "The supplied Revenant page explicitly warns that its information may be missing, outdated or inaccurate. Treat figures as a guide snapshot and confirm in-game."
+  },
+  "spider": {
+    "id": "spider",
+    "name": "Tarantula Broodfather",
+    "slayer": "SPIDER SLAYER",
+    "symbol": "⌘",
+    "accent": "violet",
+    "area": "Spider's Den; Flaming Spiders in the Burning Desert are listed as a fast spawn route",
+    "unlock": "Defeat a Tier II Revenant Horror",
+    "mobType": "Arthropod",
+    "mobLevel": "26 (base listing)",
+    "description": "An agile spider boss that jumps behind you, climbs walls and suppresses your healing and mobility as the tiers rise. Higher tiers add egg-sac mechanics, bats and a second boss phase.",
+    "despawn": "3 minutes without defeating it; it rapidly regenerates if it has not hit a player for a while.",
+    "baseMechanics": [
+      "Moves quickly, climbs walls, jumps large distances and may switch to nearby players.",
+      "Backstab makes it leap behind the player and increases the damage of that hit.",
+      "If it or its target stays in the same block for too long, it can use a Slam Dunk that deals True Damage and knockback.",
+      "The supplied page says it is immune to the abilities of Aspect of the Dragons and Ice Spray Wand."
+    ],
+    "tiers": [
+      {
+        "tier": "I",
+        "health": "2,500",
+        "damage": "40 / second",
+        "trueDamage": "Slam Dunk",
+        "cost": "2,000 Coins",
+        "combatReq": "250 Combat XP",
+        "requirement": "Tier II Revenant Horror",
+        "slayerXP": "5 XP",
+        "abilities": [
+          {
+            "name": "Backstab",
+            "description": "Occasionally leaps behind the player and deals 20% more damage."
+          }
+        ]
+      },
+      {
+        "tier": "II",
+        "health": "50,000",
+        "damage": "80 / second",
+        "trueDamage": "Slam Dunk",
+        "cost": "7,500 Coins",
+        "combatReq": "650 Combat XP",
+        "requirement": "Tier I Tarantula Broodfather",
+        "slayerXP": "25 XP",
+        "abilities": [
+          {
+            "name": "Backstab",
+            "description": "The backstab hit deals 30% more damage."
+          },
+          {
+            "name": "Noxious Paralysis",
+            "description": "While the boss is alive, reduces Vitality by 15% and Speed by 10%."
+          }
+        ]
+      },
+      {
+        "tier": "III",
+        "health": "1,000,000",
+        "damage": "300 / second",
+        "trueDamage": "Slam Dunk",
+        "cost": "20,000 Coins",
+        "combatReq": "1,500 Combat XP",
+        "requirement": "Tier II Tarantula Broodfather",
+        "slayerXP": "100 XP",
+        "abilities": [
+          {
+            "name": "Backstab",
+            "description": "The backstab hit deals 40% more damage."
+          },
+          {
+            "name": "Noxious Paralysis",
+            "description": "Reduces Vitality by 30% and Speed by 25% while the boss is alive."
+          },
+          {
+            "name": "Web of Lies",
+            "description": "At 66% and 33% HP, it jumps away and webs the area. Teleportation is disabled until two egg sacs (3 HP each) above the boss are broken. If they hatch, Primordial Hatchlings attack you."
+          }
+        ]
+      },
+      {
+        "tier": "IV",
+        "health": "2,500,000",
+        "damage": "600 / second",
+        "trueDamage": "Slam Dunk",
+        "cost": "50,000 Coins",
+        "combatReq": "3,000 Combat XP",
+        "requirement": "Tier III Tarantula Broodfather",
+        "slayerXP": "500 XP",
+        "abilities": [
+          {
+            "name": "Backstab",
+            "description": "The backstab hit deals 60% more damage."
+          },
+          {
+            "name": "Noxious Paralysis",
+            "description": "Reduces Vitality and Speed by 50% each while the boss is alive."
+          },
+          {
+            "name": "Web of Lies",
+            "description": "At 66% and 33% HP, break three egg sacs (6 HP each) before they hatch into Primordial Hatchlings."
+          },
+          {
+            "name": "Bat Barrage",
+            "description": "Periodically summons Primordial Bats. They deal 0.1% of your maximum HP as damage and are immune to magic damage."
+          }
+        ]
+      },
+      {
+        "tier": "V",
+        "health": "10,000,000",
+        "damage": "2,200 / second",
+        "trueDamage": "Slam Dunk",
+        "cost": "100,000 Coins",
+        "combatReq": "10,000 Combat XP",
+        "requirement": "Combat XXV (25), Spider Slayer VII and Tier IV Tarantula Broodfather",
+        "slayerXP": "The supplied table lists 1,500 XP for the Conjoined Brood phase",
+        "bossName": "Primordial Broodfather → Conjoined Brood",
+        "abilities": [
+          {
+            "name": "Backstab",
+            "description": "The backstab hit deals 80% more damage."
+          },
+          {
+            "name": "Noxious Paralysis",
+            "description": "Reduces Vitality and Speed by 75% each and disables Absorption from all sources."
+          },
+          {
+            "name": "Web of Lies",
+            "description": "At 66% and 33% HP, break four egg sacs (9 HP each) or Primordial Minions spawn."
+          },
+          {
+            "name": "Bat Barrage",
+            "description": "Summons Primordial Bats that deal 0.2% of maximum HP as damage."
+          },
+          {
+            "name": "Till Death Do Us Part",
+            "description": "After the Primordial Broodfather is killed, it summons the Primordial Broodmother and fuses into the Conjoined Brood. The second form has 20,000,000 HP and 4,400 listed damage; it retains Backstab and Noxious Paralysis."
+          }
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "item": "Tarantula Web",
+        "amount": "1–2",
+        "chance": "100% (listed base drop)"
+      },
+      {
+        "item": "Brick Red Dye",
+        "amount": "1",
+        "chance": "0.00004% (1 in 2,500,000 rolls)"
+      }
+    ],
+    "tips": [
+      "For Tier IV, the supplied guide recommends Tarantula Armor with at least 10,000 kills for its increased spider defense, or a stronger damage set such as Superior Dragon or Shadow Assassin.",
+      "For Tier III and above, it recommends a Radiant Power Orb or higher and a Spider Hat as a defensive alternative.",
+      "Use Life Steal or Vampirism; killing nearby spiders can help trigger Vampirism when health gets low.",
+      "Backing into a corner reduces the impact of its leaps and makes hits easier to land.",
+      "Bring a Spider Shortbow or better to break higher-tier egg sacs.",
+      "On Ironman, the supplied guide recommends farming Tier III for three Spider Catalysts if you want to craft one."
+    ],
+    "sourceNote": "Tier V includes a second Conjoined Brood phase. The HP and damage values are shown separately so the second phase is not mistaken for the first boss's base stats."
+  },
+  "wolf": {
+    "id": "wolf",
+    "name": "Sven Packmaster",
+    "slayer": "WOLF SLAYER",
+    "symbol": "狼",
+    "accent": "cyan",
+    "area": "Ruins / The Park",
+    "unlock": "Defeat a Tier II Tarantula Broodfather",
+    "mobType": "Animal",
+    "mobLevel": "27 (base listing)",
+    "description": "A fast wolf boss that deals regular and True Damage. From Tier III onward, the half-health pup phase changes the fight and makes target priority important.",
+    "despawn": "4 minutes without defeating it; entering the Village also despawns the boss and fails the quest.",
+    "baseMechanics": [
+      "A very fast melee wolf. It rapidly regenerates if it has not hit a player for a while.",
+      "Slam Dunk can pull a stationary target toward it and deal True Damage with knockback.",
+      "At 50% HP in Tier III and IV, it slows down, becomes protected and calls pups.",
+      "The supplied page lists the Tier V Packmaster Soul section as Alpha Hypixel Network-only; it is not included as a live main-game tier in this guide."
+    ],
+    "tiers": [
+      {
+        "tier": "I",
+        "health": "2,000",
+        "damage": "60 / second",
+        "trueDamage": "Not listed",
+        "cost": "2,000 Coins",
+        "combatReq": "250 Combat XP",
+        "requirement": "Tier II Tarantula Broodfather",
+        "slayerXP": "5 XP",
+        "abilities": [
+          {
+            "name": "Agile",
+            "description": "The wolf is small and fast, making it harder to hit."
+          },
+          {
+            "name": "Ferocious Charge",
+            "description": "Stops briefly, then lunges at the player. A hit deals damage and knockback."
+          }
+        ]
+      },
+      {
+        "tier": "II",
+        "health": "40,000",
+        "damage": "80 / second",
+        "trueDamage": "10 (Maul); charge can deal twice the listed True Damage",
+        "cost": "7,500 Coins",
+        "combatReq": "650 Combat XP",
+        "requirement": "Tier I Sven Packmaster",
+        "slayerXP": "25 XP",
+        "abilities": [
+          {
+            "name": "Maul",
+            "description": "Deals area damage every second, including 10 True Damage."
+          },
+          {
+            "name": "Ferocious Charge",
+            "description": "The leap can inflict twice its listed True Damage."
+          },
+          {
+            "name": "Call the Pups",
+            "description": "At 50% HP it calls two Alpha Pups, giving the boss a total of 50% damage resistance."
+          },
+          {
+            "name": "Wolf adds",
+            "description": "Warrior Wolf deals 720 melee damage; Ranger Wolf fires a projectile dealing 720 damage."
+          }
+        ]
+      },
+      {
+        "tier": "III",
+        "health": "750,000",
+        "damage": "180 / second",
+        "trueDamage": "50 (Maul)",
+        "cost": "20,000 Coins",
+        "combatReq": "1,500 Combat XP",
+        "requirement": "Tier II Sven Packmaster",
+        "slayerXP": "100 XP",
+        "abilities": [
+          {
+            "name": "Maul",
+            "description": "Deals area damage every second, including 50 True Damage."
+          },
+          {
+            "name": "Call the Pups",
+            "description": "At 50% HP (375,000), it spawns three pups, one each second over five seconds. Each pup has 10% of the boss's maximum HP; together they grant up to 75% damage resistance."
+          },
+          {
+            "name": "Howl",
+            "description": "Stops and howls in an area for three seconds. The source describes repeated True Damage pulses; the radius grows with Bloodfrenzy stacks."
+          },
+          {
+            "name": "Wolf adds",
+            "description": "Warrior Wolf: 1,440 melee damage. Ranger Wolf: 1,440 projectile damage. Howling Wolf: 1,230 damage from its shockwave."
+          }
+        ]
+      },
+      {
+        "tier": "IV",
+        "health": "2,000,000",
+        "damage": "700 / second",
+        "trueDamage": "440 in the tier stat table; Maul description lists 200 True Damage per second",
+        "cost": "50,000 Coins",
+        "combatReq": "3,000 Combat XP",
+        "requirement": "Tier III Sven Packmaster",
+        "slayerXP": "500 XP",
+        "abilities": [
+          {
+            "name": "Maul",
+            "description": "Deals area damage every second. The detailed tier description lists 200 True Damage."
+          },
+          {
+            "name": "Call the Pups",
+            "description": "At 50% HP (1,000,000), it calls four pups. Each provides 25% damage resistance, so kill at least one to make the boss vulnerable."
+          },
+          {
+            "name": "Wolf adds",
+            "description": "Warrior Wolf: 1,980 melee damage. Ranger Wolf: 1,980 projectile damage. Howling Wolf: 1,855 shockwave damage. Explosive Wolf: 3,250 damage in a 5-block blast radius."
+          },
+          {
+            "name": "Howl",
+            "description": "Retains the Tier III area howl and its Bloodfrenzy interaction."
+          }
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "item": "Wolf Tooth",
+        "amount": "1–2",
+        "chance": "100% (listed base drop)"
+      },
+      {
+        "item": "Celeste Dye",
+        "amount": "1",
+        "chance": "0.00004% (1 in 2,500,000 rolls)"
+      }
+    ],
+    "tips": [
+      "Expect True Damage from Tier II onward; do not rely on defense alone.",
+      "At Tier III and IV, switch to the pups when the boss reaches 50% HP. The pups are what keep the boss protected.",
+      "Keep moving and watch for Ferocious Charge and the Tier III+ Howl radius.",
+      "Tier IV's four pups grant 100% combined damage resistance; killing at least one is necessary to damage the boss again."
+    ],
+    "sourceNote": "The supplied Sven page has an Alpha Hypixel Network-only Tier V section and a Tier IV True Damage figure that differs between its summary table and detailed Maul description. Both source values are shown with that distinction."
+  },
+  "enderman": {
+    "id": "enderman",
+    "name": "Voidgloom Seraph",
+    "slayer": "ENDERMAN SLAYER",
+    "symbol": "✧",
+    "accent": "blue",
+    "area": "The End",
+    "unlock": "Defeat a Tier IV Sven Packmaster",
+    "mobType": "Ender",
+    "mobLevel": "185 (base listing)",
+    "description": "A high-pressure Enderman boss built around hit shields, Yang Glyphs, Nukekubi Fixations and, at Tier IV, Broken Heart Radiation. Learning the phases is as important as damage.",
+    "despawn": "4 minutes without defeating it.",
+    "baseMechanics": [
+      "Has a smaller aggro range than most Slayer bosses.",
+      "Immune to Aspect of the Dragons and Ice Spray Wand abilities and to water damage.",
+      "Immune to damage from most arrows except Juju Shortbow and Terminator; bows can still remove hitshield hits.",
+      "When Malevolent Hitshield is not active, effective Ferocity against it is divided by four.",
+      "Rapidly regenerates if it has not hit a player for a while."
+    ],
+    "tiers": [
+      {
+        "tier": "I",
+        "health": "300,000",
+        "damage": "800 / second",
+        "trueDamage": "Dissonance AOE is omitted for Tier I in the detailed notes",
+        "cost": "2,000 Coins",
+        "combatReq": "2,750 Combat XP",
+        "requirement": "Tier IV Sven Packmaster",
+        "slayerXP": "5 XP",
+        "abilities": [
+          {
+            "name": "Malevolent Hitshield",
+            "description": "A 15-hit shield appears on spawn and at 2/3 and 1/3 HP. Each hit removes one shield count, regardless of damage."
+          },
+          {
+            "name": "Dissonance",
+            "description": "The boss periodically teleports behind or beside its target. The detailed notes say Tier I does not apply the AOE part of Dissonance."
+          }
+        ]
+      },
+      {
+        "tier": "II",
+        "health": "12,000,000",
+        "damage": "2,720 / second",
+        "trueDamage": "A missed Yang Glyph is lethal; defensive item abilities can block it",
+        "cost": "7,500 Coins",
+        "combatReq": "6,600 Combat XP",
+        "requirement": "Tier I Voidgloom Seraph",
+        "slayerXP": "25 XP",
+        "abilities": [
+          {
+            "name": "Malevolent Hitshield",
+            "description": "The shield has 30 hits and appears at 2/3 and 1/3 HP. While it is up, the boss gains 2,000 DPS every three seconds; the bonus disappears when the shield breaks."
+          },
+          {
+            "name": "Yang Glyphs",
+            "description": "At 1/2 HP, it holds a beacon for two seconds and throws it nearby. Touch the glyph within five seconds or it deals lethal True Damage to everyone fighting the boss."
+          },
+          {
+            "name": "Dissonance",
+            "description": "Retains the teleporting Dissonance mechanic."
+          }
+        ]
+      },
+      {
+        "tier": "III",
+        "health": "50,000,000",
+        "damage": "7,650 / second",
+        "trueDamage": "Nukekubi heads add escalating damage",
+        "cost": "20,000 Coins",
+        "combatReq": "11,000 Combat XP",
+        "requirement": "Tier II Voidgloom Seraph",
+        "slayerXP": "100 XP",
+        "abilities": [
+          {
+            "name": "Malevolent Hitshield",
+            "description": "The shield has 60 hits and appears at 2/3 and 1/3 HP. It adds 2,000 DPS every three seconds while active."
+          },
+          {
+            "name": "Yang Glyphs",
+            "description": "Begin at 2/3 HP and are thrown more often; destroy each within five seconds."
+          },
+          {
+            "name": "Nukekubi Fixations",
+            "description": "At 1/3 HP, heads appear around the target. Look directly at each head for 0.5 seconds to destroy it, even through walls. Each head increases Dissonance damage and the total escalates quickly: 1–5 heads = 600, 2,400, 7,200, 19,200 or 48,000 DPS."
+          }
+        ]
+      },
+      {
+        "tier": "IV",
+        "health": "210,000,000",
+        "damage": "11,000 / second",
+        "trueDamage": "800 per beam contact, plus Vitality penalty",
+        "cost": "50,000 Coins",
+        "combatReq": "22,000 Combat XP",
+        "requirement": "Tier III Voidgloom Seraph",
+        "slayerXP": "500 XP",
+        "abilities": [
+          {
+            "name": "Malevolent Hitshield",
+            "description": "The shield has 100 hits and appears at 2/3 and 1/3 HP. It gains 2,000 DPS every three seconds while active."
+          },
+          {
+            "name": "Yang Glyphs",
+            "description": "Begin at 2/3 HP and continue throughout the fight. Break each glyph within five seconds."
+          },
+          {
+            "name": "Nukekubi Fixations",
+            "description": "Begin at 1/3 HP. Each head deals 1,500 base DPS, which escalates with each additional head: 1–5 heads = 1,500, 6,000, 18,000, 48,000 or 120,000 DPS."
+          },
+          {
+            "name": "Broken Heart Radiation",
+            "description": "Triggers at 5/6, 1/2 and 1/6 HP. The boss becomes invulnerable and fires rotating beams. Contact deals 800 True Damage and reduces Vitality by 12 for 90 seconds. Stay within the beam arena; stepping out causes repeated percentage-based True Damage."
+          }
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "item": "Null Sphere",
+        "amount": "2–4",
+        "chance": "100% (listed base drop)"
+      },
+      {
+        "item": "Byzantium Dye",
+        "amount": "1",
+        "chance": "0.00004% (1 in 2,500,000 rolls)"
+      }
+    ],
+    "tips": [
+      "Learn to clear Malevolent Hitshield efficiently; it counts hits, not damage.",
+      "Move onto or beside every Yang Glyph immediately and break it before the five-second timer ends.",
+      "At Tier III and IV, actively look at Nukekubi heads until they disappear; do not let several remain alive.",
+      "For Tier IV Broken Heart Radiation, learn the rotating beam pattern and stay inside the arena. Each hit stacks a long Vitality reduction."
+    ],
+    "sourceNote": "The supplied page describes all four main-game tiers. Boss damage is presented as the listed DPS value; separate attack and True Damage mechanics are described in the ability cards."
+  },
+  "blaze": {
+    "id": "blaze",
+    "name": "Inferno Demonlord",
+    "slayer": "BLAZE SLAYER",
+    "symbol": "♨",
+    "accent": "orange",
+    "area": "Crimson Isle",
+    "unlock": "Defeat a Tier III Voidgloom Seraph",
+    "mobType": "Infernal",
+    "mobLevel": "436 (base listing)",
+    "description": "A specialist Blaze fight with percentage-based True Damage, demon splits and attunement checks. It is not just a damage race: the right dagger attunement and quick reactions to arena hazards are essential.",
+    "despawn": "The supplied page does not specify a despawn timer.",
+    "baseMechanics": [
+      "The boss can split into Quazii and Typhoeus; the demons have separate stats and attack patterns.",
+      "Its ordinary listed mob damage is 100; the fight's defining pressure is the tier- and HP-dependent True Damage.",
+      "At higher tiers, use the matching attunement on Blaze Slayer Daggers or Hellion Shield reduces most damage by 99%.",
+      "The fight requires specialist preparation and awareness of pillars, pits and demon hazards."
+    ],
+    "tiers": [
+      {
+        "tier": "I",
+        "health": "2,500,000",
+        "damage": "100 (listed mob stat)",
+        "trueDamage": "45 at 100% HP · 65 at 66% · 115 at 33%",
+        "cost": "10,000 Coins",
+        "combatReq": "6,000 Combat XP",
+        "requirement": "Tier III Voidgloom Seraph",
+        "slayerXP": "5 XP",
+        "abilities": [
+          {
+            "name": "Immolate",
+            "description": "Deals periodic True Damage to players within its aggro range; the amount rises as the boss loses HP."
+          },
+          {
+            "name": "Demonsplit",
+            "description": "At 50% HP (1,250,000), splits into Quazii and Typhoeus. Quazii can be damaged first; Typhoeus is initially immune. Defeat Quazii, then Typhoeus, and the Demonlord reforms."
+          }
+        ]
+      },
+      {
+        "tier": "II",
+        "health": "10,000,000",
+        "damage": "100 (listed mob stat)",
+        "trueDamage": "65 at 100% HP · 130 at 66% · 190 at 33%",
+        "cost": "25,000 Coins",
+        "combatReq": "10,000 Combat XP",
+        "requirement": "Tier I Inferno Demonlord",
+        "slayerXP": "25 XP",
+        "abilities": [
+          {
+            "name": "Hellion Shield",
+            "description": "The boss has 99% damage reduction unless you strike it with a Blaze Slayer Dagger whose Ashen, Spirit, Auric or Crystal attunement matches its current shield. The shield changes every eight correct hits. Ferocity does not help break this mechanic."
+          },
+          {
+            "name": "Fire Pillars",
+            "description": "From 50% HP, a pillar is thrown about every 20 seconds. Destroy it with eight hits within seven seconds or it deals 1,000 × the players' maximum HP as True Damage. Wither Cloak Sword or Mithril Coat can block the explosion."
+          },
+          {
+            "name": "Demonsplit",
+            "description": "The boss splits at 50% HP; the demons also have changing attunements and alternate which one is vulnerable."
+          }
+        ]
+      },
+      {
+        "tier": "III",
+        "health": "45,000,000",
+        "damage": "100 (listed mob stat)",
+        "trueDamage": "80 at 100% HP · 160 at 66% · 320 at 33%",
+        "cost": "60,000 Coins",
+        "combatReq": "14,000 Combat XP",
+        "requirement": "Tier II Inferno Demonlord",
+        "slayerXP": "100 XP",
+        "abilities": [
+          {
+            "name": "Demonsplit",
+            "description": "Splits twice, at 2/3 HP (30,000,000) and 1/3 HP (15,000,000)."
+          },
+          {
+            "name": "ROFLcopter",
+            "description": "Quazii gains a rotating beam. Touching it deals 1,500 True Damage and heals Quazii for 20% of its health."
+          },
+          {
+            "name": "Fire Pillars",
+            "description": "Begin at 2/3 HP; each pillar must be broken within seven seconds."
+          },
+          {
+            "name": "DDR Apocalypse",
+            "description": "At 1/3 HP, up to five marked pits near the player become fire after 1.5 seconds. Standing in the fire deals 950 True Damage each second."
+          }
+        ]
+      },
+      {
+        "tier": "IV",
+        "health": "150,000,000",
+        "damage": "100 (listed mob stat)",
+        "trueDamage": "385 at 100% HP · 575 at 66% · 955 at 33%",
+        "cost": "150,000 Coins",
+        "combatReq": "28,000 Combat XP",
+        "requirement": "Tier III Inferno Demonlord",
+        "slayerXP": "500 XP",
+        "abilities": [
+          {
+            "name": "Demonsplit",
+            "description": "Splits at 2/3 HP (100,000,000) and 1/3 HP (50,000,000)."
+          },
+          {
+            "name": "Hellion Shield",
+            "description": "Continue matching the current attunement on the boss and the demons; correct attunement changes every eight hits."
+          },
+          {
+            "name": "Trail of Fire",
+            "description": "Typhoeus leaves a trail that deals 1,350 True Damage on contact."
+          },
+          {
+            "name": "Fire Pillars",
+            "description": "Begin at 2/3 HP."
+          },
+          {
+            "name": "DDR Apocalypse",
+            "description": "At 1/3 HP, up to five marked fire pits spawn near the player and deal 2,865 True Damage per second."
+          }
+        ]
+      }
+    ],
+    "demonStats": [
+      {
+        "name": "Quazii",
+        "tiers": "T1 500k HP / 2,500 damage · T2 1.75M / 8,000 · T3 5M / 12,000 · T4 10M / 25,000",
+        "ability": "At Tier III+, ROFLcopter spins a beam; contact deals 1,500 True Damage and heals Quazii for 20% of its HP."
+      },
+      {
+        "name": "Typhoeus",
+        "tiers": "T1 500k HP / 2,500 damage · T2 1.75M / 8,000 · T3 5M / 12,000 · T4 10M / 25,000",
+        "ability": "Scorched Anger deals half of its damage as AOE. At Tier IV, Trail of Fire deals 1,350 True Damage on contact."
+      }
+    ],
+    "drops": [
+      {
+        "item": "Derelict Ashe",
+        "amount": "8–16",
+        "chance": "100% (listed base drop)"
+      },
+      {
+        "item": "Flame Dye",
+        "amount": "1",
+        "chance": "0.00004% (1 in 2,500,000 rolls)"
+      }
+    ],
+    "tips": [
+      "Use the dagger whose attunement matches the Hellion Shield; otherwise most damage is reduced by 99%.",
+      "Destroy Fire Pillars quickly. The supplied guide says eight hits within seven seconds prevents the lethal explosion.",
+      "Watch the ground markings for DDR Apocalypse and move off the marked blocks before they ignite.",
+      "Avoid Quazii's rotating beam and Typhoeus's fire trail; both can inflict True Damage.",
+      "The supplied guide recommends preparing a damage-nullification tool such as Spirit Mask or Phoenix Pet in case a pillar is missed."
+    ],
+    "sourceNote": "The supplied guide lists the boss's base damage as 100 and separately details tier-specific True Damage. Those figures are kept separate here rather than combining them."
+  },
+  "vampire": {
+    "id": "vampire",
+    "name": "Riftstalker Bloodfiend",
+    "slayer": "VAMPIRE SLAYER",
+    "symbol": "血",
+    "accent": "pink",
+    "area": "Stillgore Château, The Rift",
+    "unlock": "Defeat Sven Packmaster III and unlock the Vampire Slayer route in the Rift",
+    "mobType": "No mob type listed",
+    "mobLevel": "10",
+    "description": "A Rift-only boss with health-draining Coagulation, timed Mania safe-ring phases, Twinclaws, Clotgoyles, Impel commands and a Killer Spring. Tier V adds Blood Ichor.",
+    "despawn": "The pasted source does not specify a despawn timer.",
+    "baseMechanics": [
+      "When spawned, nearby Vampires are passive toward the player who spawned the boss, except the Bloodfiend itself and its Clotgoyles.",
+      "The boss can enter Spectral Form, becoming a bat and teleporting around before returning to normal.",
+      "Coagulation drains the spawning player's hearts over time. The pasted notes say damage ticks occur every 1.5 seconds, so the tick can be larger than the per-second display.",
+      "Mania makes the boss immune for 26 seconds. Stand in the safe ring; leaving the 13-block circle or choosing the wrong ring at the wrong time causes heavy damage."
+    ],
+    "tiers": [
+      {
+        "tier": "I",
+        "health": "625",
+        "damage": "0.5 hearts / second (Coagulation)",
+        "trueDamage": "Mania failure: 2 hearts · outside 13-block circle: 3 hearts / second",
+        "cost": "2,000 Motes",
+        "combatReq": "Not clearly labelled in the pasted table",
+        "requirement": "Sven Packmaster III",
+        "slayerXP": "10 XP",
+        "abilities": [
+          {
+            "name": "Coagulation",
+            "description": "Drains 0.5 hearts every second from the player who spawned the boss. The pasted notes say the damage is applied every 1.5 seconds (0.75 hearts per tick)."
+          },
+          {
+            "name": "Spectral Form",
+            "description": "Occasionally turns into a bat and teleports around, then returns to its normal form."
+          },
+          {
+            "name": "Mania",
+            "description": "At half health, becomes immune for 26 seconds. A circle with a safe green ring appears; stand in the correct ring and remain within 13 blocks."
+          }
+        ]
+      },
+      {
+        "tier": "II",
+        "health": "1,100",
+        "damage": "1 heart / second (Coagulation)",
+        "trueDamage": "Mania failure: 3 hearts · frontal Twinclaw: 3 hearts",
+        "cost": "4,000 Motes",
+        "combatReq": "Not clearly labelled in the pasted table",
+        "requirement": "Tier I Riftstalker Bloodfiend",
+        "slayerXP": "25 XP",
+        "abilities": [
+          {
+            "name": "Twinclaws",
+            "description": "Every seven seconds, two claws launch: one in front and one behind the boss. The frontal claw deals 3 hearts."
+          },
+          {
+            "name": "Clotting / Clotgoyles",
+            "description": "After Mania, three Clotgoyles can each remove one of your maximum hearts while alive. Killing them turns them into cadavers."
+          },
+          {
+            "name": "Stonewrath",
+            "description": "The boss rises and aims at your location. After a two-second lock-on, move away from the marked target before the explosion."
+          },
+          {
+            "name": "Resurrect",
+            "description": "A few seconds after the explosion, surviving cadavers are resurrected."
+          }
+        ]
+      },
+      {
+        "tier": "III",
+        "health": "1,800",
+        "damage": "1 heart / second (Coagulation)",
+        "trueDamage": "Twinclaws / failed Mania: 5 hearts · missed Impel: 4 hearts in the tier table",
+        "cost": "5,000 Motes",
+        "combatReq": "Not clearly labelled in the pasted table",
+        "requirement": "Tier II Riftstalker Bloodfiend",
+        "slayerXP": "60 XP",
+        "abilities": [
+          {
+            "name": "Mania + Impel",
+            "description": "Mania occurs at 75% and 40% HP. During the phase, the boss gives an order (CLICK UP, CLICK DOWN, JUMP or SNEAK). Complete it within 2.5 seconds or take heavy damage."
+          },
+          {
+            "name": "Twinclaws",
+            "description": "The frontal claw deals 5 hearts."
+          },
+          {
+            "name": "Stonewrath",
+            "description": "After the first Mania phase, Stonewrath follows and can destroy surviving cadavers."
+          },
+          {
+            "name": "Killer Spring",
+            "description": "After the second Mania phase, a candle spring appears. Compact it by alternating left and right click within 15 seconds or it explodes and kills everyone fighting the boss."
+          }
+        ]
+      },
+      {
+        "tier": "IV",
+        "health": "2,400",
+        "damage": "1 heart / second (Coagulation)",
+        "trueDamage": "Twinclaws / failed Mania: 6 hearts · missed Impel: 5 hearts in the tier table",
+        "cost": "7,000 Motes",
+        "combatReq": "Combat XV (15)",
+        "requirement": "Tier III Riftstalker Bloodfiend",
+        "slayerXP": "120 XP",
+        "abilities": [
+          {
+            "name": "Mania + Impel",
+            "description": "Impel orders must now be completed within 2 seconds. Twinclaws can also be used during Mania."
+          },
+          {
+            "name": "Twinclaws",
+            "description": "The frontal claw deals 6 hearts."
+          },
+          {
+            "name": "Mania safe ring",
+            "description": "The penalties for a failed Mania or leaving the 13-block area rise to the Tier IV values in the boss stat table."
+          }
+        ]
+      },
+      {
+        "tier": "V",
+        "health": "3,000",
+        "damage": "1.5 hearts / second (Coagulation)",
+        "trueDamage": "Twinclaws: 8 hearts · failed Mania: 15 hearts · missed Impel: 20 hearts",
+        "cost": "10,000 Motes",
+        "combatReq": "Combat XXV (25)",
+        "requirement": "Tier IV Riftstalker Bloodfiend",
+        "slayerXP": "150 XP",
+        "abilities": [
+          {
+            "name": "Blood Ichor",
+            "description": "Frequently spawns a nearby Ichor. Destroy it within 25 seconds by having the boss throw Twinclaws at it."
+          },
+          {
+            "name": "Twinclaws",
+            "description": "The frontal claw deals 8 hearts."
+          },
+          {
+            "name": "Mania + Impel",
+            "description": "The boss continues its safe-ring and command phases; a failed Mania costs 15 hearts and a missed Impel costs 20 hearts."
+          },
+          {
+            "name": "Coagulation",
+            "description": "Drains 1.5 hearts per second. The pasted notes say a tick happens every 1.5 seconds; with an active Blood Ichor a tick can reach 3 hearts."
+          }
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "item": "Coven Seal",
+        "amount": "4–8",
+        "chance": "100% (listed base drop)"
+      },
+      {
+        "item": "Sangria Dye",
+        "amount": "1",
+        "chance": "0.004% (1 in 25,000 rolls)"
+      }
+    ],
+    "tips": [
+      "The Impel commands CLICK UP and CLICK DOWN can feel unresponsive with high ping; the pasted guide recommends right-clicking.",
+      "For Killer Spring, practise alternating left and right click and finish before the 15-second timer expires.",
+      "During Mania, prioritize reading the ring pattern and staying inside the 13-block area.",
+      "For Tier V, watch for the Blood Ichor and position the boss so its Twinclaws can hit the Ichor before the 25-second timer ends."
+    ],
+    "sourceNote": "This entry is based on the full Riftstalker Bloodfiend text pasted into chat. Its table mixes per-second drain, heart damage and combat requirements; fields that were not clearly labelled are marked rather than guessed."
+  }
+}
