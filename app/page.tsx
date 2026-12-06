@@ -1,6 +1,22 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import slayerDatabase from "../slayer-data.json";
+
+type DetailedAbility = { name: string; description: string };
+type DetailedTier = {
+  tier: string; health: string; damage: string; trueDamage: string;
+  cost: string; combatReq: string; requirement: string; slayerXP: string;
+  bossName?: string; abilities: DetailedAbility[];
+};
+type DetailedBoss = {
+  name: string; slayer: string; area: string; unlock: string; mobType: string;
+  despawn?: string; description: string; baseMechanics: string[];
+  tiers: DetailedTier[]; drops: { item: string; amount: string; chance: string }[];
+  tips: string[]; sourceNote?: string;
+  demonStats?: { name: string; tiers: string; ability: string }[];
+};
+const detailedDatabase = slayerDatabase as unknown as Record<string, DetailedBoss>;
 
 type Slayer = {
   id: string;
@@ -37,6 +53,7 @@ export default function Home() {
   const [player, setPlayer] = useState("");
   const [playerInput, setPlayerInput] = useState("");
   const [selected, setSelected] = useState<Slayer | null>(null);
+  const [selectedTier, setSelectedTier] = useState(0);
 
   useEffect(() => {
     try {
@@ -67,6 +84,8 @@ export default function Home() {
   };
 
   const completion = Math.round((checks.length / starterTasks.length) * 100);
+  const selectedDetails = selected ? detailedDatabase[selected.id] : null;
+  const selectedTierInfo = selectedDetails?.tiers[Math.min(selectedTier, (selectedDetails?.tiers.length || 1) - 1)] || null;
 
   return (
     <div className="app-shell">
@@ -123,7 +142,7 @@ export default function Home() {
             <input className="search-input" aria-label="Search slayers" placeholder="⌕  Search targets..." value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
           <div className="slayer-grid">
-            {filtered.map((s, i) => <button key={s.id} className={`slayer-card ${s.accent}`} onClick={() => setSelected(s)}>
+            {filtered.map((s, i) => <button key={s.id} className={`slayer-card ${s.accent}`} onClick={() => { setSelected(s); setSelectedTier(0); }}>
               <div className="card-top"><span className="card-number">0{i + 1} / TARGET</span><span className="card-arrow">↗</span></div>
               <div className="boss-symbol">{s.symbol}</div>
               <div className="card-meta">{s.subtitle}</div><h3>{s.name}</h3><p>{s.description}</p>
@@ -156,13 +175,40 @@ export default function Home() {
         <footer><span>✦ SLAYER ATLAS</span><span>Unofficial Hypixel SkyBlock companion · Not affiliated with Hypixel Inc.</span></footer>
       </main>
 
-      {selected && <div className="modal-backdrop" role="presentation" onClick={() => setSelected(null)}><section className={`detail-modal ${selected.accent}`} role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={(e) => e.stopPropagation()}>
+      {selected && selectedDetails && selectedTierInfo && <div className="modal-backdrop" role="presentation" onClick={() => setSelected(null)}><section className={`detail-modal expanded-guide ${selected.accent}`} role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={(e) => e.stopPropagation()}>
         <button className="modal-close" onClick={() => setSelected(null)} aria-label="Close guide">×</button>
-        <div className="eyebrow">{selected.subtitle}</div><div className="modal-symbol">{selected.symbol}</div><h2 id="modal-title">{selected.name}</h2><p>{selected.description}</p>
-        <div className="detail-row"><span>HUNTING AREA</span><strong>{selected.arena}</strong></div>
-        <div className="detail-row"><span>PREPARATION FOCUS</span><strong>{selected.focus}</strong></div>
-        <div className="modal-notice">Detailed tier requirements, verified gear recommendations, mechanics and drop tables are being built for this guide.</div>
-        <button className="primary-button modal-button" onClick={() => { setSelected(null); document.getElementById("checklist")?.scrollIntoView({ behavior: "smooth" }); }}>Open my checklist <span>↗</span></button>
+        <div className="eyebrow">{selectedDetails.slayer} · BOSS FIELD GUIDE</div>
+        <div className="expanded-title-row"><div><div className="modal-symbol">{selected.symbol}</div><h2 id="modal-title">{selectedDetails.name}</h2><p>{selectedDetails.description}</p></div><div className="guide-badge">IRONMAN<br /><strong>FIELD GUIDE</strong></div></div>
+        <div className="detail-summary">
+          <span><small>LOCATION</small><strong>{selectedDetails.area}</strong></span>
+          <span><small>UNLOCK</small><strong>{selectedDetails.unlock}</strong></span>
+          <span><small>MOB TYPE</small><strong>{selectedDetails.mobType}</strong></span>
+          <span><small>DESPAWN</small><strong>{selectedDetails.despawn || "Not specified in supplied source"}</strong></span>
+        </div>
+        <div className="detail-section-head"><div><div className="eyebrow">BOSS PROGRESSION</div><h3>Tier breakdown</h3></div><span className="detail-small-note">Select a tier to inspect its stats and mechanics</span></div>
+        <div className="tier-tabs" role="tablist" aria-label="Boss tiers">
+          {selectedDetails.tiers.map((tier, i) => <button key={tier.tier} type="button" className={i === selectedTier ? "tier-tab selected" : "tier-tab"} role="tab" aria-selected={i === selectedTier} onClick={() => setSelectedTier(i)}>TIER {tier.tier}</button>)}
+        </div>
+        <div className="tier-heading"><div><span className="tier-eyebrow">CURRENT ENCOUNTER</span><h3>{selectedTierInfo.bossName || selectedDetails.name} <span>· TIER {selectedTierInfo.tier}</span></h3></div><div className="slayer-xp-badge"><strong>{selectedTierInfo.slayerXP}</strong><small>SLAYER XP</small></div></div>
+        <div className="boss-stats">
+          <div className="boss-stat hp-stat"><small>❤ BOSS HEALTH</small><strong>{selectedTierInfo.health}</strong></div>
+          <div className="boss-stat"><small>⚔ DAMAGE</small><strong>{selectedTierInfo.damage}</strong></div>
+          <div className="boss-stat"><small>✦ TRUE / SPECIAL DAMAGE</small><strong>{selectedTierInfo.trueDamage}</strong></div>
+          <div className="boss-stat"><small>SPAWN COST</small><strong>{selectedTierInfo.cost}</strong></div>
+          <div className="boss-stat"><small>COMBAT XP REQUIREMENT</small><strong>{selectedTierInfo.combatReq}</strong></div>
+          <div className="boss-stat"><small>TIER REQUIREMENT</small><strong>{selectedTierInfo.requirement}</strong></div>
+        </div>
+        <div className="detail-columns">
+          <section className="detail-block"><div className="eyebrow">ENCOUNTER MECHANICS</div><h3>Boss behavior</h3><ul className="detail-list">{selectedDetails.baseMechanics.map((item, i) => <li key={i}>{item}</li>)}</ul></section>
+          <section className="detail-block ability-block"><div className="eyebrow">TIER-SPECIFIC ATTACKS</div><h3>Abilities & special attacks</h3><div className="ability-list">{selectedTierInfo.abilities.map((ability, i) => <article className="ability-card" key={i}><h4>{ability.name}</h4><p>{ability.description}</p></article>)}</div></section>
+        </div>
+        {selectedDetails.demonStats && <section className="detail-block extra-bosses"><div className="eyebrow">SPLIT PHASE</div><h3>Summoned demons</h3><div className="ability-list">{selectedDetails.demonStats.map((demon) => <article className="ability-card" key={demon.name}><h4>{demon.name}</h4><p><strong>Tier stats:</strong> {demon.tiers}</p><p>{demon.ability}</p></article>)}</div></section>}
+        <div className="detail-columns lower-columns">
+          <section className="detail-block"><div className="eyebrow">REWARD TABLE</div><h3>Boss drops</h3><div className="drop-table-wrap"><table className="drop-table"><thead><tr><th>ITEM</th><th>AMOUNT</th><th>CHANCE</th></tr></thead><tbody>{selectedDetails.drops.map((drop) => <tr key={drop.item}><td>{drop.item}</td><td>{drop.amount}</td><td>{drop.chance}</td></tr>)}</tbody></table></div></section>
+          <section className="detail-block"><div className="eyebrow">IRONMAN FIELD NOTES</div><h3>Tips & preparation</h3><ul className="detail-list">{selectedDetails.tips.map((tip, i) => <li key={i}>{tip}</li>)}</ul></section>
+        </div>
+        {selectedDetails.sourceNote && <div className="source-note"><strong>DATA NOTE</strong>{selectedDetails.sourceNote}</div>}
+        <div className="detail-footer"><span>SLAYER ATLAS · FIELD GUIDE</span><button type="button" className="back-to-top" onClick={() => { setSelected(null); document.getElementById("slayers")?.scrollIntoView({ behavior: "smooth" }); }}>BACK TO TARGETS ↑</button></div>
       </section></div>}
     </div>
   );
