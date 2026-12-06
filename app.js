@@ -124,6 +124,7 @@ tools.innerHTML = '<input class="search-input" id="slayer-search" placeholder="S
 root.before(tools);
 
 let SLAYERS = [];
+let LOADOUTS = {};
 let activeSlayer = null;
 let activeTier = 0;
 
@@ -144,6 +145,30 @@ function renderSlayers(query="") {
    card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
  });
 }
+function renderGearItems(items) {
+ if(!items || !items.length) return '<p class="detail-muted">No items listed.</p>';
+ return '<ul class="gear-item-list">'+items.map(item=>'<li><strong>'+escapeHtml(item.name)+'</strong><p>'+escapeHtml(item.why)+'</p>'+(item.requirement?'<small>'+escapeHtml(item.requirement)+'</small>':'')+'</li>').join("")+'</ul>';
+}
+function renderLoadout(data) {
+ if(!data) return '<section class="loadout-section"><p class="detail-muted">Recommended gear is being added for this Slayer.</p></section>';
+ const stages=(data.stages||[]).map((stage,index)=>`
+   <article class="gear-stage">
+     <div class="gear-stage-head"><span>LOADOUT ${index+1}</span><b>${escapeHtml(stage.label)}</b><em>${escapeHtml(stage.tiers)}</em></div>
+     <div class="gear-stage-grid">
+       <div class="gear-group"><h5>ARMOR</h5>${renderGearItems(stage.armor)}</div>
+       <div class="gear-group"><h5>WEAPONS</h5>${renderGearItems(stage.weapons)}</div>
+       <div class="gear-group"><h5>SUPPORT & UTILITY</h5>${renderGearItems(stage.utility)}</div>
+     </div>
+   </article>`).join("");
+ return `
+ <section class="loadout-section">
+   <div class="loadout-heading"><div><div class="eyebrow">WHAT SHOULD I BRING?</div><h3>Recommended armor & weapons</h3><p>${escapeHtml(data.overview)}</p></div><span class="loadout-pill">IRONMAN-AWARE</span></div>
+   <div class="fight-plan"><div><div class="eyebrow">THE FIGHT IN PLAIN ENGLISH</div><h4>How to approach this boss</h4></div>${renderList(data.fightPlan)}</div>
+   <div class="gear-stage-list">${stages}</div>
+   <div class="ironman-note"><strong>IRONMAN NOTE</strong>${escapeHtml(data.ironmanNote||"Prioritize upgrades you can craft or earn yourself. These are recommendations, not strict requirements.")}</div>
+   <div class="gear-source">Gear guidance adapted from current community-maintained Hypixel SkyBlock wiki tutorials. Requirements and balance can change. <a href="${escapeHtml(data.sourceUrl||"https://hypixelskyblock.minecraft.wiki/w/Tutorial%3ASlayer_Guide")}" target="_blank" rel="noopener noreferrer">Check the Slayer guide source ↗</a></div>
+ </section>`;
+}
 function renderList(items, emptyText) {
  if(!items || !items.length) return '<p class="detail-muted">'+escapeHtml(emptyText || "No details supplied.")+'</p>';
  return '<ul class="detail-list">'+items.map(item=>'<li>'+escapeHtml(item)+'</li>').join("")+'</ul>';
@@ -155,12 +180,14 @@ function showDetail(id,tierIndex=activeTier) {
  const abilities=(t.abilities||[]).map(a=>`<article class="ability-card"><h4>${escapeHtml(a.name)}</h4><p>${escapeHtml(a.description)}</p></article>`).join("");
  const drops=(s.drops||[]).map(d=>`<tr><td>${escapeHtml(d.item)}</td><td>${escapeHtml(d.amount)}</td><td>${escapeHtml(d.chance)}</td></tr>`).join("");
  const demonStats=(s.demonStats||[]).map(d=>`<article class="ability-card"><h4>${escapeHtml(d.name)}</h4><p><strong>Tier stats:</strong> ${escapeHtml(d.tiers)}</p><p>${escapeHtml(d.ability)}</p></article>`).join("");
+ const gearGuide=renderLoadout(LOADOUTS[id]);
  details.classList.add("open");
  details.style.borderColor = "var(--"+s.accent+")";
  details.innerHTML = `
  <div class="detail-topline"><div><div class="eyebrow" style="color:var(--${s.accent})">${escapeHtml(s.slayer)} · BOSS FIELD GUIDE</div><h2>${escapeHtml(s.name)}</h2><p class="detail-intro">${escapeHtml(s.description)}</p></div><button class="detail-close" type="button" aria-label="Close guide">×</button></div>
  <div class="detail-summary"><span><small>LOCATION</small><strong>${escapeHtml(s.area)}</strong></span><span><small>UNLOCK</small><strong>${escapeHtml(s.unlock)}</strong></span><span><small>MOB TYPE</small><strong>${escapeHtml(s.mobType)}</strong></span><span><small>DESPAWN</small><strong>${escapeHtml(s.despawn||"Not specified")}</strong></span></div>
  <div class="detail-section-head"><div><span class="eyebrow">BOSS PROGRESSION</span><h3>Tier breakdown</h3></div><span class="detail-small-note">Select a tier to inspect its stats and mechanics</span></div>
+ <p class="tier-explainer">A higher tier is a stronger version of the same boss. Start with the lowest tier you can comfortably defeat, then move up when the fight feels consistent.</p>
  <div class="tier-tabs" role="tablist" aria-label="Boss tiers">${s.tiers.map((x,i)=>`<button type="button" class="tier-tab ${i===activeTier?"selected":""}" data-tier="${i}" role="tab" aria-selected="${i===activeTier}">TIER ${escapeHtml(x.tier)}</button>`).join("")}</div>
  <div class="tier-heading"><div><span class="tier-eyebrow">CURRENT ENCOUNTER</span><h3>${escapeHtml(t.bossName||s.name)} <span>· TIER ${escapeHtml(t.tier)}</span></h3></div><div class="slayer-xp-badge"><strong>${escapeHtml(t.slayerXP)}</strong><small>SLAYER XP</small></div></div>
  <div class="boss-stats">
@@ -171,6 +198,15 @@ function showDetail(id,tierIndex=activeTier) {
    <div class="boss-stat"><small>COMBAT XP REQUIREMENT</small><strong>${escapeHtml(t.combatReq)}</strong></div>
    <div class="boss-stat"><small>TIER REQUIREMENT</small><strong>${escapeHtml(t.requirement)}</strong></div>
  </div>
+ <div class="stat-explainer">
+   <div><strong>Health</strong><span>How much damage the boss can take before it dies.</span></div>
+   <div><strong>Damage</strong><span>The boss's listed normal damage. Some special attacks are shown separately.</span></div>
+   <div><strong>True / special damage</strong><span>Extra damage from special mechanics. True Damage is not reduced by normal Defense.</span></div>
+   <div><strong>Spawn cost</strong><span>The coins or Rift currency you pay to start this boss hunt.</span></div>
+   <div><strong>Combat XP requirement</strong><span>Combat XP you must earn from mobs before the boss can spawn.</span></div>
+   <div><strong>Slayer XP</strong><span>Progress toward levelling up this specific Slayer track.</span></div>
+ </div>
+ ${gearGuide}
  <div class="detail-columns">
    <section class="detail-block"><div class="eyebrow">ENCOUNTER MECHANICS</div><h3>Boss behavior</h3>${renderList(s.baseMechanics)}</section>
    <section class="detail-block ability-block"><div class="eyebrow">TIER-SPECIFIC ATTACKS</div><h3>Abilities & special attacks</h3><div class="ability-list">${abilities}</div></section>
@@ -181,7 +217,7 @@ function showDetail(id,tierIndex=activeTier) {
    <section class="detail-block"><div class="eyebrow">IRONMAN FIELD NOTES</div><h3>Tips & preparation</h3>${renderList(s.tips)}</section>
  </div>
  <div class="source-note"><strong>DATA NOTE</strong> ${escapeHtml(s.sourceNote||"The figures shown here are taken from the supplied source material and have not yet been independently verified in-game.")}</div>
- <div class="detail-footer"><span>SLAYER ATLAS · FIELD GUIDE</span><button type="button" class="back-to-top">BACK TO TARGETS ↑</button></div>
+ <div class="detail-footer"><span>THE BIG HYPIXEL SKYBLOCK GUIDE ATLAS · SLAYER FIELD GUIDE</span><button type="button" class="back-to-top">BACK TO TARGETS ↑</button></div>
  `;
  details.querySelectorAll(".tier-tab").forEach(btn=>btn.addEventListener("click",()=>showDetail(id,Number(btn.dataset.tier))));
  details.querySelector(".detail-close").addEventListener("click",()=>{details.classList.remove("open");});
@@ -206,8 +242,15 @@ document.getElementById("player-form").addEventListener("submit",e=>{
  if(!/^[A-Za-z0-9_]{1,16}$/.test(name)){note.textContent="Enter a valid Minecraft username.";return;}
  note.textContent=name+" · preview only. Live Hypixel profile lookup is not connected yet.";
 });
-fetch("./slayer-data.json").then(response=>{if(!response.ok)throw new Error("Unable to load Slayer database");return response.json();}).then(data=>{
+Promise.all([
+ fetch("./slayer-data.json"),
+ fetch("./slayer-loadouts.json")
+]).then(async responses=>{
+ if(responses.some(response=>!response.ok)) throw new Error("Unable to load guide databases");
+ return Promise.all(responses.map(response=>response.json()));
+}).then(([data,loadouts])=>{
  SLAYERS=Object.values(data);
+ LOADOUTS=loadouts;
  renderSlayers();
 }).catch(error=>{
  root.innerHTML='<div class="empty">The Slayer database could not be loaded. Refresh the page or check the repository files.</div>';
