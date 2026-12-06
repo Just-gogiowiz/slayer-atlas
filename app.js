@@ -43,6 +43,61 @@
   window.addEventListener("pointermove",e=>{if(e.pointerType==="touch"||scheduled)return;scheduled=true;requestAnimationFrame(()=>{document.documentElement.style.setProperty("--pointer-x",e.clientX+"px");document.documentElement.style.setProperty("--pointer-y",e.clientY+"px");scheduled=false;});},{passive:true});
 })();
 
+/* Gentle, transparent snowfall across the atlas. */
+(function initAtlasSnow(){
+  if (typeof window === "undefined" || !document.body) return;
+  const reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduceMotion)return;
+  const canvas=document.createElement("canvas");
+  canvas.id="atlas-snow";
+  canvas.setAttribute("aria-hidden","true");
+  document.body.appendChild(canvas);
+  const ctx=canvas.getContext("2d");
+  if(!ctx)return;
+  let width=0,height=0,frame=0,flakes=[];
+  const rand=(min,max)=>Math.random()*(max-min)+min;
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    width=window.innerWidth;height=window.innerHeight;
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    canvas.style.width=width+"px";canvas.style.height=height+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count=Math.min(118,Math.max(46,Math.round(width*height/14500)));
+    flakes=Array.from({length:count},()=>({
+      x:rand(0,width),y:rand(-height,height),r:rand(.65,2.4),
+      fall:rand(.35,1.35),drift:rand(-.22,.22),phase:rand(0,Math.PI*2),
+      alpha:rand(.18,.62),blur:rand(0,.8)
+    }));
+  }
+  function draw(){
+    ctx.clearRect(0,0,width,height);
+    for(const f of flakes){
+      f.phase+=.009;
+      f.y+=f.fall;
+      f.x+=f.drift+Math.sin(f.phase)*.18;
+      if(f.y>height+5){f.y=-6;f.x=rand(0,width);}
+      if(f.x>width+5)f.x=-5;
+      if(f.x< -5)f.x=width+5;
+      ctx.save();
+      ctx.globalAlpha=f.alpha;
+      ctx.fillStyle="#eef8ff";
+      ctx.shadowColor="rgba(210,235,255,.55)";
+      ctx.shadowBlur=f.blur;
+      ctx.beginPath();
+      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+    frame=requestAnimationFrame(draw);
+  }
+  resize();frame=requestAnimationFrame(draw);
+  window.addEventListener("resize",resize,{passive:true});
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden)cancelAnimationFrame(frame);
+    else{cancelAnimationFrame(frame);frame=requestAnimationFrame(draw);}
+  });
+})();
+
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 
 function initSidebar(){
@@ -133,15 +188,87 @@ function renderLoadout(data){
     <div class="gear-source">Gear guidance is a set of recommendations and may change with balance updates. Check unlocks and current stats in-game. <a href="${escapeHtml(data.sourceUrl||"https://hypixelskyblock.minecraft.wiki/w/Tutorial%3ASlayer_Guide")}" target="_blank" rel="noopener noreferrer">Open guide source ↗</a></div>
   </section>`;
 }
+
+const SLAYER_SCENES={
+  zombie:{
+    title:"The Hub Crypts",
+    region:"Hub Island · beneath the Graveyard",
+    subtitle:"Crypt Ghoul & Golden Ghoul hunting grounds",
+    description:"Head below the Hub Graveyard and farm Crypt Ghouls. They are the classic, reliable route for filling a Zombie Slayer quest.",
+    route:"Hub Crypts — Crypt Ghouls. Golden Ghouls give more Combat XP when you can handle them.",
+    image:"https://wiki.hypixel.net/images/5/5c/SkyBlock_renders_hubcrypts2.png",
+    source:"https://hypixelskyblock.minecraft.wiki/w/Zombie_Slayer"
+  },
+  spider:{
+    title:"Arachne's Burrow",
+    region:"Spider's Den · Arachne's tunnels",
+    subtitle:"Spider Slayer grinding ground",
+    description:"The deeper tunnels hold stronger spiders and are a familiar place to grind Tarantula Broodfather quests. Arachne herself is summoned in the nearby Arachne's Sanctuary.",
+    route:"Spider's Den — Arachne's Burrow / Sanctuary. For high-tier fast spawns, Flaming Spiders in the Burning Desert are another route.",
+    image:"https://wiki.hypixel.net/images/c/c1/SkyBlock_renders_spider_mound.png",
+    source:"https://hypixelskyblock.minecraft.wiki/w/Spider_Slayer"
+  },
+  wolf:{
+    title:"The Howling Cave",
+    region:"The Park · behind the Dark Thicket",
+    subtitle:"Wolf Slayer XP hunting grounds",
+    description:"The Howling Cave and its connected Spirit and Soul caves are excellent for filling the Sven quest bar. Travel to the Ruins or the Mountain pond for the boss if you need more control over the fight.",
+    route:"Howling Cave / Spirit Cave for XP. Mountain pond near the Ruins is a safer boss-fight option for players who struggle to tank Sven.",
+    image:"https://wiki.hypixel.net/images/8/88/SkyBlock_renders_howlingcaves.png",
+    source:"https://hypixelskyblock.minecraft.wiki/w/Wolf_Slayer"
+  },
+  enderman:{
+    title:"Void Sepulture",
+    region:"The End · advanced Enderman zone",
+    subtitle:"Voidling Fanatic & Extremist hunting ground",
+    description:"Void Sepulture contains powerful Endermen that give much more Combat XP than the regular End. It is the dedicated high-level area for Enderman Slayer progression.",
+    route:"Void Sepulture — Voidling Fanatics and Extremists. Higher-tier quests can also bring tougher Slayer minibosses into the grind.",
+    image:"https://hypixel.net/attachments/2584585/",
+    source:"https://hypixelskyblock.minecraft.wiki/w/Enderman_Slayer"
+  },
+  blaze:{
+    title:"The Crimson Isle Stronghold",
+    region:"Crimson Isle · Nether fortress",
+    subtitle:"Blaze Slayer's fiery hunting grounds",
+    description:"The Stronghold is the standard place to hunt Blazes for Inferno Demonlord quests. Once you can safely reach tougher areas, the Smoldering Tomb has higher-XP Blaze mobs.",
+    route:"Stronghold Blazes for the standard route. Smoldering Tomb Blazes give more Combat XP for higher-level players who can handle them.",
+    image:"https://wiki.hypixel.net/images/f/f6/SkyBlock_renders_stronghold.png",
+    source:"https://hypixelskyblock.minecraft.wiki/w/Blaze_Slayer"
+  },
+  vampire:{
+    title:"Stillgore Château",
+    region:"The Rift · Vampire Slayer territory",
+    subtitle:"Thrall, Fledgling & Splatter hunting grounds",
+    description:"Vampire Slayer is Rift-exclusive. Hunt the vampire mobs throughout Stillgore Château to fill the quest bar before facing the Riftstalker Bloodfiend.",
+    route:"Stillgore Château — Thralls, Fledglings and Splatters. Remember that mobs here damage Rift Hearts, not normal SkyBlock health.",
+    image:"https://wiki.hypixel.net/images/0/09/SkyBlock_renders_stillgore_chateau.png",
+    source:"https://hypixelskyblock.minecraft.wiki/w/Vampire_Slayer"
+  }
+};
+
 function renderSlayerDetail(s,loadout){
   const host=document.getElementById("slayer-detail");if(!host)return;
   let activeTier=0;
+  const scene=SLAYER_SCENES[s.id]||{title:s.area,region:"Hypixel SkyBlock",subtitle:"Slayer grinding area",description:s.description,route:"See the field guide below for the recommended route.",image:"",source:""};
+  document.body.dataset.slayerScene=s.id;
+  if(scene.image)document.body.style.setProperty("--slayer-scene-image",`url("${scene.image}")`);
   function paint(){
     const t=s.tiers[activeTier];
     const abilities=(t.abilities||[]).map(a=>`<article class="ability-card"><h4>${escapeHtml(a.name)}</h4><p>${escapeHtml(a.description)}</p></article>`).join("");
     const drops=(s.drops||[]).map(d=>`<tr><td>${escapeHtml(d.item)}</td><td>${escapeHtml(d.amount)}</td><td>${escapeHtml(d.chance)}</td></tr>`).join("");
     const demonStats=(s.demonStats||[]).map(d=>`<article class="ability-card"><h4>${escapeHtml(d.name)}</h4><p><strong>Tier stats:</strong> ${escapeHtml(d.tiers)}</p><p>${escapeHtml(d.ability)}</p></article>`).join("");
     host.innerHTML=`
+      <section class="slayer-scene-hero" style="--scene-image:url('${escapeHtml(scene.image)}')">
+        <div class="scene-shade"></div>
+        <div class="scene-copy">
+          <div class="eyebrow">SLAYER GRINDING LOCATION · ${escapeHtml(scene.region)}</div>
+          <div class="scene-location-title">${escapeHtml(scene.title)}</div>
+          <h1>${escapeHtml(s.name)}</h1>
+          <p>${escapeHtml(scene.description)}</p>
+          <div class="scene-route"><strong>RECOMMENDED GRINDING ROUTE</strong><span>${escapeHtml(scene.route)}</span></div>
+        </div>
+        <span class="scene-stamp">HYPIXEL SKYBLOCK<br>FIELD LOCATION</span>
+      </section>
       <div class="detail-topline"><div><div class="eyebrow" style="color:var(--${escapeHtml(s.accent)})">${escapeHtml(s.slayer)} · BOSS FIELD GUIDE</div><h2>${escapeHtml(s.name)}</h2><p class="detail-intro">${escapeHtml(s.description)}</p></div><a class="detail-close" href="slayers.html" aria-label="Back to Slayer guides">×</a></div>
       <div class="detail-summary"><span><small>LOCATION</small><strong>${escapeHtml(s.area)}</strong></span><span><small>UNLOCK</small><strong>${escapeHtml(s.unlock)}</strong></span><span><small>MOB TYPE</small><strong>${escapeHtml(s.mobType)}</strong></span><span><small>DESPAWN</small><strong>${escapeHtml(s.despawn||"Not specified")}</strong></span></div>
       <div class="detail-section-head"><div><span class="eyebrow">BOSS PROGRESSION</span><h3>Tier breakdown</h3></div><span class="detail-small-note">Select a tier to inspect its stats and mechanics</span></div>
