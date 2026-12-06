@@ -663,3 +663,99 @@ body[data-slayer-scene]::before{
 @media(prefers-reduced-motion:reduce){
   #atlas-snow{display:none!important}
 }
+
+
+/* ── Tier-specific Slayer loadouts ─────────────────────────── */
+.tier-loadout-section{margin:18px 0 20px;padding:22px;border-color:rgba(127,212,204,.32);background:linear-gradient(145deg,rgba(18,38,51,.96),rgba(8,16,27,.98))}
+.tier-loadout-section .loadout-heading{align-items:flex-start}
+.tier-loadout-section .loadout-heading h3{font-size:23px}
+.tier-loadout-section .loadout-heading p{font-size:14px;line-height:1.8}
+.tier-loadout-section .loadout-pill{background:rgba(99,205,192,.12);color:#a1f2e7;border-color:rgba(125,230,218,.42);white-space:nowrap}
+.tier-gear-grid{margin-top:17px}
+.tier-gear-grid .gear-group{padding:14px;border:1px solid rgba(103,149,176,.2);border-radius:8px;background:rgba(6,14,24,.45)}
+.tier-gear-grid .gear-item-list{gap:12px}
+.tier-gear-grid .gear-item-list li{padding-left:11px}
+.tier-gear-grid .gear-item-list strong{font-size:13px}
+.tier-gear-grid .gear-item-list p{font-size:12px;line-height:1.75}
+.tier-gear-grid .gear-item-list small{font-size:10px;line-height:1.6}
+.tier-loadout-section .ironman-note{font-size:12px;line-height:1.8}
+.tier-loadout-section .gear-source{font-size:10px;line-height:1.7}
+
+/* ── Real Slayer progression tracker ───────────────────────── */
+.progress-page{max-width:1120px}
+.progress-intro-card{padding:19px 21px;margin-bottom:18px;border:1px solid rgba(108,158,188,.25);border-radius:10px;background:linear-gradient(125deg,rgba(21,40,59,.85),rgba(11,21,34,.86))}
+.progress-intro-card h2{margin:7px 0 6px;font-size:23px}
+.progress-intro-card p{max-width:850px;margin:0;color:#9eb1c5;font-size:13px;line-height:1.8}
+.progress-planner{display:grid;gap:14px}
+.planner-controls{display:flex;align-items:end;gap:11px;flex-wrap:wrap;padding:16px;border:1px solid rgba(104,151,179,.26);border-radius:9px;background:rgba(12,23,37,.88)}
+.planner-controls label{display:flex;flex-direction:column;gap:6px;min-width:220px;flex:1}
+.planner-controls label>span{font:9px 'DM Mono',monospace;letter-spacing:1.1px;color:#8ca5bc}
+.planner-controls select{width:100%;border:1px solid #344b62;border-radius:6px;background:#0a1421;color:#e5f0f8;padding:11px 12px;font:13px Manrope;outline:none}
+.planner-controls select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(106,223,208,.09)}
+.planner-reset{border:1px solid rgba(228,145,145,.32);border-radius:6px;padding:11px 13px;background:rgba(113,44,52,.16);color:#e5a5a5;font:9px 'DM Mono',monospace;letter-spacing:.7px;cursor:pointer}
+.planner-reset:hover{background:rgba(142,51,60,.27);border-color:rgba(239,151,151,.56)}
+.planner-summary{display:grid;grid-template-columns:1fr minmax(210px,280px);align-items:center;gap:20px;padding:18px 20px;border:1px solid rgba(111,179,174,.3);border-radius:9px;background:linear-gradient(110deg,rgba(18,53,57,.56),rgba(14,29,44,.88))}
+.planner-summary>div:first-child{display:flex;flex-direction:column;gap:5px}
+.planner-summary small{color:#8aa3b9;font:9px 'DM Mono',monospace;letter-spacing:1px}
+.planner-summary>div:first-child strong{font-size:18px;color:#e7f2f7}
+.planner-summary>div:first-child span{font-size:11px;line-height:1.6;color:#9aafc1}
+.planner-completion{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 9px}
+.planner-completion>strong{font:700 22px 'DM Mono',monospace;color:#a6f1e4}
+.planner-completion>small{font-size:8px}
+.planner-completion .progress-track{grid-column:1/-1;margin:7px 0 1px;height:7px}
+.planner-completion .progress-track>div{height:100%;border-radius:7px;background:linear-gradient(90deg,#4baea8,#9af0dc)}
+.planner-completion>b{grid-column:1/-1;text-align:right;font:9px 'DM Mono',monospace;color:#83b9b1}
+.planner-unlock-card{padding:15px 17px;border:1px solid rgba(111,156,185,.24);border-radius:9px;background:rgba(13,25,40,.84)}
+.progress-task{display:flex;align-items:flex-start;gap:12px;padding:12px 10px;border:1px solid transparent;border-radius:7px;color:#d4e0ea;cursor:pointer;transition:background .18s,border-color .18s}
+.progress-task:hover{background:rgba(82,144,157,.08);border-color:rgba(111,181,183,.2)}
+.progress-task input{flex:none;width:17px;height:17px;margin:2px 0 0;accent-color:#78ded0}
+.progress-task>span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.progress-task strong{font-size:12px;line-height:1.55}
+.progress-task em{font-size:11px;line-height:1.65;color:#91a7bb;font-style:normal}
+.progress-task.done>span>strong{text-decoration:line-through;color:#7e9c9b}
+.progress-task.done{background:rgba(67,154,134,.06)}
+.progress-tier-list{display:grid;gap:12px}
+.progress-tier-card{padding:17px;border:1px solid rgba(104,145,175,.25);border-radius:9px;background:linear-gradient(145deg,rgba(17,31,47,.95),rgba(9,17,28,.97));box-shadow:0 9px 26px rgba(0,0,0,.13)}
+.progress-tier-card.tier-complete{border-color:rgba(103,204,176,.42);background:linear-gradient(145deg,rgba(16,49,47,.7),rgba(9,23,30,.96))}
+.progress-tier-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.progress-tier-head h3{margin:5px 0 0;font-size:17px}
+.tier-progress-count{padding:5px 9px;border:1px solid rgba(116,173,179,.3);border-radius:5px;color:#9ce7de;font:10px 'DM Mono',monospace}
+.progress-requirements{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:11px}
+.progress-requirements>div{display:flex;flex-direction:column;gap:6px;padding:10px 11px;border:1px solid rgba(100,136,164,.18);border-radius:6px;background:rgba(5,13,22,.55)}
+.progress-requirements small,.progress-mechanics small{color:#7d99b2;font:8px 'DM Mono',monospace;letter-spacing:.8px}
+.progress-requirements strong{font-size:11px;line-height:1.5;color:#d8e6f0;overflow-wrap:anywhere}
+.progress-mechanics{display:flex;flex-direction:column;gap:5px;padding:10px 12px;margin-bottom:12px;border-left:2px solid rgba(129,206,198,.45);background:rgba(73,132,142,.06)}
+.progress-mechanics span{color:#9db1c3;font-size:11px;line-height:1.65}
+.progress-task-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.progress-task-list .progress-task{align-items:flex-start;padding:11px;background:rgba(6,15,25,.5);border:1px solid rgba(102,136,165,.18)}
+.progress-task-list .progress-task strong{font-size:11px}
+.progress-task-list .progress-task em{font-size:10px;line-height:1.6}
+.progress-tier-tip{padding:10px 12px;margin-top:10px;border-radius:6px;background:rgba(78,56,28,.17);color:#c7b995;font-size:10px;line-height:1.7}
+.progress-tier-tip strong{display:block;color:#e4c990;font:8px 'DM Mono',monospace;letter-spacing:1px;margin-bottom:3px}
+.planner-footnote{padding:12px 14px;border:1px solid rgba(109,147,175,.18);border-radius:7px;color:#8097ad;font-size:10px;line-height:1.7}
+.progress-note{margin-top:17px}
+.progress-note a{font-size:10px}
+@media(max-width:900px){
+ .progress-requirements{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .progress-task-list{grid-template-columns:1fr}
+ .progress-task-list .progress-task{min-height:0}
+}
+@media(max-width:650px){
+ .progress-intro-card{padding:16px}
+ .progress-intro-card h2{font-size:20px}
+ .progress-intro-card p{font-size:12px}
+ .planner-controls{padding:12px}
+ .planner-controls label{min-width:100%;flex-basis:100%}
+ .planner-reset{width:100%}
+ .planner-summary{grid-template-columns:1fr;gap:13px;padding:15px}
+ .planner-completion{grid-template-columns:auto 1fr}
+ .progress-tier-card{padding:13px}
+ .progress-tier-head h3{font-size:15px}
+ .progress-requirements{gap:6px}
+ .progress-requirements>div{padding:9px}
+ .progress-requirements strong{font-size:10px}
+ .tier-loadout-section{padding:15px}
+ .tier-loadout-section .loadout-heading h3{font-size:20px}
+ .tier-gear-grid{grid-template-columns:1fr}
+ .tier-gear-grid .gear-group:last-child{grid-column:auto}
+}
