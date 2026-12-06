@@ -21,11 +21,13 @@ No build step or dependencies are required for the current prototype. Open `inde
 2. Under **Build and deployment**, choose **GitHub Actions** as the source.
 3. The workflow in `.github/workflows/deploy.yml` will publish the site after a push to `main`.
 
-## Important limitations
+## Live profile integration
 
-This is the first front-end version. The username field is only a local preview; it does not fetch a Minecraft or Hypixel profile. Slayer levels, inventory, gear and accessories are not yet imported automatically. Checklist progress is stored only in the current browser.
+The profile page is connected to a server-side API Worker in `worker/`. It resolves a Java Edition username and reads the player's SkyBlock profiles, Slayer XP and boss kill counts from the Hypixel Public API. It does not import inventories or equipment yet.
 
-A future live profile integration must call Hypixel from a server-side route. Never put a Hypixel API key in browser code or commit it to this repository.
+The Worker code is ready, but the live lookup is not active until a Hypixel API application is registered, its key is stored as the encrypted `HYPIXEL_API_KEY` Worker secret, and the deployed Worker URL is configured in `api-config.js`.
+
+See [worker/README.md](worker/README.md) for the one-time setup. Never put a Hypixel API key in browser code or commit it to this repository.
 
 ## Game-data reference
 
