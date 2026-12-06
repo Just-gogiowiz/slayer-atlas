@@ -426,3 +426,71 @@ footer{border-top-color:rgba(112,154,187,.2)}
 @media(max-width:1100px){.guide-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.gear-stage-grid{grid-template-columns:1fr 1fr}.gear-group:last-child{grid-column:1/-1}.stat-explainer{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.guide-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.guide-category{min-height:140px;padding:13px}.guide-category p{font-size:9px}.live-guide-callout{align-items:flex-start;flex-wrap:wrap}.live-guide-callout>b{width:100%;margin-left:56px}.stat-explainer{grid-template-columns:1fr 1fr}.loadout-section{padding:14px}.loadout-heading{flex-direction:column}.fight-plan{grid-template-columns:1fr}.fight-plan .detail-list{grid-template-columns:1fr}.gear-stage-grid{grid-template-columns:1fr}.gear-group:last-child{grid-column:auto}.gear-stage-head>em{margin-left:0}}
+
+/* Multi-page atlas layout and responsive sticky navigation */
+.shell{display:grid;grid-template-columns:244px minmax(0,1fr);align-items:start}
+.sidebar{position:sticky;top:0;align-self:start;width:244px;height:100vh;min-height:100vh;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#314a5d transparent}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:#314a5d;border-radius:8px}
+main{margin-left:0!important;max-width:none;width:100%;min-width:0;padding:0 clamp(22px,4vw,58px)}
+.topbar{position:sticky;top:0;z-index:4}
+.nav.active{background:linear-gradient(90deg,rgba(43,96,103,.42),rgba(21,37,55,.75));color:#e9ffff}
+.nav[aria-current="page"]{box-shadow:inset 2px 0 var(--cyan),0 0 22px rgba(82,205,192,.045)}
+.page-hero{min-height:370px}
+.page-intro{padding:55px 0 24px;border-bottom:1px solid rgba(121,175,199,.18)}
+.page-intro h1{font-size:clamp(34px,4vw,50px);letter-spacing:-1.9px;margin:12px 0 10px}
+.page-intro>p{max-width:760px;color:#9badc1;font-size:13px;line-height:1.8}
+.slayer-page-section{padding-top:27px}
+.slayer-card{display:block;color:inherit;text-decoration:none}
+.slayer-card:focus-visible,.guide-category:focus-visible,.shortcut-card:focus-visible,.nav:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.slayer-index-note,.progress-note,.page-callout{display:flex;flex-direction:column;gap:7px;margin-top:18px;padding:17px 19px;border:1px solid rgba(106,155,183,.22);border-radius:9px;background:rgba(13,25,39,.7);color:#9cafc2;font-size:11px;line-height:1.7}
+.slayer-index-note strong,.progress-note strong,.page-callout strong{color:#dce9f3;font-size:12px}
+.back-link{display:inline-block;margin-bottom:18px;color:#9be7dc;font:10px 'DM Mono',monospace;letter-spacing:.8px}
+.detail-page-panel{display:block;margin:0;padding:clamp(18px,3vw,32px)}
+.detail-loading{padding:25px;color:#9badc1}
+.detail-page-intro{border:0;padding-top:35px}
+.progress-page{max-width:900px}
+.progress-page .check-card{max-width:760px}
+.progress-note a,.page-callout a{color:#8ee4da;font:10px 'DM Mono',monospace;margin-top:3px}
+.reference-page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:28px}
+.reference-page-grid .reference-card{min-height:175px}
+.page-callout{margin:0 0 35px}
+.shortcut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shortcut-card{display:flex;align-items:flex-start;gap:13px;padding:17px;border:1px solid rgba(105,143,177,.26);background:rgba(16,28,44,.84);border-radius:9px;transition:transform .2s,border-color .2s}
+.shortcut-card:hover{transform:translateY(-3px);border-color:rgba(136,240,223,.5)}
+.shortcut-card>span{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:8px;background:rgba(124,230,219,.1);color:var(--cyan);font-size:20px}
+.shortcut-card h3{margin:1px 0 5px;font-size:12px}
+.shortcut-card p{margin:0;color:#90a4b9;font-size:10px;line-height:1.6}
+.shortcut-card>b{margin-left:auto;color:#8ee4da;font:8px 'DM Mono',monospace;white-space:nowrap;align-self:center}
+.home-shortcuts{padding-top:25px}
+.ready-badge{color:#91eadb!important;border-color:rgba(120,226,207,.5)!important;background:rgba(76,184,158,.08)}
+.coming-page{min-height:68vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;max-width:720px;padding:55px 0}
+.coming-emblem{display:grid;place-items:center;width:74px;height:74px;border-radius:20px;border:1px solid rgba(135,226,220,.38);background:rgba(60,150,151,.1);color:#8af0df;font-size:42px;box-shadow:0 0 45px rgba(82,204,194,.13);margin-bottom:28px}
+.coming-page h1{font-size:clamp(36px,5vw,58px);letter-spacing:-2px;margin:12px 0}
+.coming-page p{max-width:560px;color:#9badc1;line-height:1.8;font-size:13px}
+.coming-large-badge{margin:10px 0 15px;padding:8px 11px;border:1px solid rgba(135,226,220,.36);border-radius:5px;color:#94e9de;font:9px 'DM Mono',monospace;letter-spacing:1.5px}
+.coming-page .primary-btn{margin-top:5px}
+@media(max-width:1000px){.shortcut-grid{grid-template-columns:1fr 1fr}.guide-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){
+  .shell{display:block}
+  .sidebar{position:sticky;top:0;z-index:15;width:100%;height:auto;min-height:0;max-height:none;overflow-x:auto;overflow-y:hidden;display:flex;flex-direction:row;align-items:center;gap:5px;padding:10px 12px;background:rgba(7,13,23,.96);border-bottom:1px solid rgba(110,153,190,.25);backdrop-filter:blur(18px)}
+  .sidebar .brand{flex:0 0 auto;margin-right:8px;font-size:9px}
+  .sidebar .brand-mark{width:30px;height:30px;font-size:18px}
+  .sidebar .brand small{font-size:6px;margin-top:4px}
+  .sidebar .side-label,.sidebar .sidebar-bottom{display:none!important}
+  .sidebar .nav{display:inline-flex!important;flex:0 0 auto;gap:6px;padding:9px 10px;margin:0;font-size:10px}
+  .sidebar .nav>span:first-of-type{font-size:10px}
+  main{margin:0!important;padding:0 17px}
+  .topbar{position:relative;height:48px;font-size:8px}
+  .top-right{font-size:8px}
+  .version{font-size:7px}
+  .page-intro{padding:35px 0 18px}
+  .page-intro h1{font-size:34px}
+  .guide-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shortcut-grid{grid-template-columns:1fr}
+  .shortcut-card>b{margin-left:auto}
+  .reference-page-grid{grid-template-columns:1fr}
+  .detail-page-panel{padding:15px}
+  .coming-page{min-height:58vh}
+}
+@media(max-width:420px){.sidebar .nav{padding:8px;font-size:9px}.sidebar .nav>span:first-of-type{font-size:9px}.sidebar .brand{margin-right:2px}}
