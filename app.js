@@ -159,11 +159,11 @@ async function initChecklist(){
     if(!s)return;
     const targetIndex=Math.max(0,s.tiers.findIndex(x=>x.tier===selectedTarget));
     selectedTarget=s.tiers[targetIndex]?.tier||s.tiers[0].tier;
-    const totalTasks=1+(targetIndex+1)*3;
+    const totalTasks=1+(targetIndex+1)*4;
     const taskIds=[selectedSlayer+":unlock"];
     for(let i=0;i<=targetIndex;i++){
       const tier=s.tiers[i];
-      taskIds.push(selectedSlayer+":"+tier.tier+":gear",selectedSlayer+":"+tier.tier+":ready",selectedSlayer+":"+tier.tier+":kill");
+      taskIds.push(selectedSlayer+":"+tier.tier+":gear",selectedSlayer+":"+tier.tier+":ready",selectedSlayer+":"+tier.tier+":mechanics",selectedSlayer+":"+tier.tier+":kill");
     }
     const completed=taskIds.filter(isDone).length;
     const percent=Math.round(completed/totalTasks*100);
@@ -177,8 +177,9 @@ async function initChecklist(){
       const mechanics=abilityNames.length?abilityNames.join(" · "):"No new tier-specific ability listed. Review the base boss behavior.";
       const gearId=selectedSlayer+":"+roman+":gear";
       const readyId=selectedSlayer+":"+roman+":ready";
+      const mechanicsId=selectedSlayer+":"+roman+":mechanics";
       const killId=selectedSlayer+":"+roman+":kill";
-      const doneCount=[gearId,readyId,killId].filter(isDone).length;
+      const doneCount=[gearId,readyId,mechanicsId,killId].filter(isDone).length;
       return `<article class="progress-tier-card ${doneCount===3?"tier-complete":""}">
         <div class="progress-tier-head">
           <div><span class="eyebrow">BOSS CHECKPOINT ${i+1}</span><h3>${escapeHtml(s.name)} · Tier ${escapeHtml(roman)}</h3></div>
@@ -199,6 +200,10 @@ async function initChecklist(){
           <label class="progress-task ${isDone(readyId)?"done":""}">
             <input type="checkbox" data-task="${escapeHtml(readyId)}" ${isDone(readyId)?"checked":""}>
             <span><strong>I have the quest requirements ready</strong><em>Make sure you meet the Combat XP requirement and can pay the quest cost above.</em></span>
+          </label>
+          <label class="progress-task ${isDone(mechanicsId)?"done":""}">
+            <input type="checkbox" data-task="${escapeHtml(mechanicsId)}" ${isDone(mechanicsId)?"checked":""}>
+            <span><strong>I understand the boss mechanics</strong><em>Review ${escapeHtml(mechanics)} and know how you will respond to each phase.</em></span>
           </label>
           <label class="progress-task ${isDone(killId)?"done":""}">
             <input type="checkbox" data-task="${escapeHtml(killId)}" ${isDone(killId)?"checked":""}>
