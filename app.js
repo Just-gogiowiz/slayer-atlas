@@ -1,11 +1,3 @@
-const SLAYERS = [
- {id:"zombie",name:"Zombie",boss:"Revenant Horror",symbol:"✚",color:"#79d8bb",unlock:"Unlocked by default",token:"Revenant Flesh",craft:"Revenant Viscera",about:"The starting Slayer path. Progress through Revenant Horror tiers and build up your early Slayer materials."},
- {id:"spider",name:"Spider",boss:"Tarantula Broodfather",symbol:"⌘",color:"#d39bec",unlock:"Defeat a Tier II Revenant Horror",token:"Tarantula Web",craft:"Tarantula Silk",about:"The Spider path opens after your first Revenant milestone. Its core materials are used in Spider Slayer crafting."},
- {id:"wolf",name:"Wolf",boss:"Sven Packmaster",symbol:"♢",color:"#a8c9f1",unlock:"Defeat a Tier II Tarantula Broodfather",token:"Wolf Tooth",craft:"Golden Tooth",about:"The Wolf path follows Spider Slayer. Prepare for its boss mechanics and keep its crafting materials for later upgrades."},
- {id:"enderman",name:"Enderman",boss:"Voidgloom Seraph",symbol:"◈",color:"#c6a5ff",unlock:"Defeat a Tier IV Sven Packmaster",token:"Null Sphere",craft:"Null Ovoid",about:"Enderman Slayer unlocks deeper progression and requires its own combat preparation. The Voidgloom Seraph is the boss."},
- {id:"vampire",name:"Vampire",boss:"Riftstalker Bloodfiend",symbol:"☽",color:"#f08a9d",unlock:"Secure the Globulate Timecharm in the Rift",token:"Coven Seal",craft:"Bloodbadge",about:"Vampire Slayer takes place in the Stillgore Château in the Rift. It is a separate progression route from the main-island Slayer chain."},
- {id:"blaze",name:"Blaze",boss:"Inferno Demonlord",symbol:"♨",color:"#efad72",unlock:"Defeat a Tier III Voidgloom Seraph",token:"Derelict Ashe",craft:"Molten Powder",about:"Blaze Slayer is the later main-island combat path. Its core materials are Derelict Ashe and Molten Powder."}
-];
 const GOALS = [
  "Unlock and talk to Maddox the Slayer",
  "Complete a Tier I Revenant Horror",
@@ -14,30 +6,87 @@ const GOALS = [
  "Save your Slayer materials instead of voiding them"
 ];
 const root = document.getElementById("slayer-grid");
-const details = document.createElement("div"); details.className="detail-panel"; details.id="slayer-detail"; root.after(details);
-const tools = document.createElement("div"); tools.className="slayer-tools"; tools.innerHTML='<input class="search-input" id="slayer-search" placeholder="Search a Slayer or boss…" aria-label="Search slayers"><span class="filter-label">6 PATHS · IRONMAN GUIDE</span>';
+const details = document.createElement("section");
+details.className = "detail-panel";
+details.id = "slayer-detail";
+details.setAttribute("aria-live","polite");
+root.after(details);
+const tools = document.createElement("div");
+tools.className = "slayer-tools";
+tools.innerHTML = '<input class="search-input" id="slayer-search" placeholder="Search a Slayer or boss…" aria-label="Search slayers"><span class="filter-label">6 PATHS · IRONMAN GUIDE</span>';
 root.before(tools);
-function renderSlayers(query=""){
+
+let SLAYERS = [];
+let activeSlayer = null;
+let activeTier = 0;
+
+const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[ch]));
+
+function renderSlayers(query="") {
  const q=query.toLowerCase();
- const found=SLAYERS.filter(s=>(s.name+" "+s.boss+" "+s.unlock).toLowerCase().includes(q));
- root.innerHTML=found.length?found.map(s=>`<article class="slayer-card" data-id="${s.id}" data-symbol="${s.symbol}" style="--accent:${s.color}" tabindex="0" role="button" aria-label="View ${s.name} Slayer details">
- <div class="card-top"><span class="card-type">SLAYER PATH</span><span class="card-tier">IRONMAN</span></div>
- <h3>${s.name} Slayer</h3><div class="boss-name">${s.boss}</div><div class="card-unlock">UNLOCK · ${s.unlock}</div><span class="card-action">↗</span></article>`).join(""):'<div class="empty">No Slayer matches that search.</div>';
- root.querySelectorAll(".slayer-card").forEach(card=>{const open=()=>showDetail(card.dataset.id);card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}})});
+ const found=SLAYERS.filter(s=>(s.name+" "+s.slayer+" "+s.area+" "+s.unlock).toLowerCase().includes(q));
+ root.innerHTML=found.length?found.map((s,index)=>`<article class="slayer-card" data-id="${s.id}" data-symbol="${escapeHtml(s.symbol)}" style="--accent:var(--${s.accent},#7ce6db)" tabindex="0" role="button" aria-label="Open detailed ${escapeHtml(s.name)} guide">
+ <div class="card-top"><span class="card-type">${escapeHtml(s.slayer)}</span><span class="card-tier">${s.tiers.length} TIERS</span></div>
+ <h3>${escapeHtml(s.name)}</h3><div class="boss-name">${escapeHtml(s.description)}</div>
+ <div class="card-unlock">UNLOCK · ${escapeHtml(s.unlock)}</div><span class="card-action">↗</span></article>`).join(""):'<div class="empty">No Slayer matches that search.</div>';
+ root.querySelectorAll(".slayer-card").forEach(card=>{
+   const open=()=>showDetail(card.dataset.id,0);
+   card.addEventListener("click",open);
+   card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+ });
 }
-function showDetail(id){
+function renderList(items, emptyText) {
+ if(!items || !items.length) return '<p class="detail-muted">'+escapeHtml(emptyText || "No details supplied.")+'</p>';
+ return '<ul class="detail-list">'+items.map(item=>'<li>'+escapeHtml(item)+'</li>').join("")+'</ul>';
+}
+function showDetail(id,tierIndex=activeTier) {
  const s=SLAYERS.find(x=>x.id===id); if(!s)return;
- details.classList.add("open"); details.style.borderColor=s.color+"77";
- details.innerHTML=`<div class="eyebrow" style="color:${s.color}">SLAYER FIELD NOTES</div><h3>${s.name} Slayer <span style="color:${s.color}">·</span> ${s.boss}</h3><p>${s.about}</p><div class="detail-facts"><div class="fact"><small>UNLOCK REQUIREMENT</small><strong>${s.unlock}</strong></div><div class="fact"><small>MAIN TOKEN DROP</small><strong>${s.token}</strong></div><div class="fact"><small>CRAFTING MATERIAL</small><strong>${s.craft}</strong></div></div>`;
+ activeSlayer=s; activeTier=Math.max(0,Math.min(tierIndex,s.tiers.length-1));
+ const t=s.tiers[activeTier];
+ const abilities=(t.abilities||[]).map(a=>`<article class="ability-card"><h4>${escapeHtml(a.name)}</h4><p>${escapeHtml(a.description)}</p></article>`).join("");
+ const drops=(s.drops||[]).map(d=>`<tr><td>${escapeHtml(d.item)}</td><td>${escapeHtml(d.amount)}</td><td>${escapeHtml(d.chance)}</td></tr>`).join("");
+ const demonStats=(s.demonStats||[]).map(d=>`<article class="ability-card"><h4>${escapeHtml(d.name)}</h4><p><strong>Tier stats:</strong> ${escapeHtml(d.tiers)}</p><p>${escapeHtml(d.ability)}</p></article>`).join("");
+ details.classList.add("open");
+ details.style.borderColor = "var(--"+s.accent+")";
+ details.innerHTML = `
+ <div class="detail-topline"><div><div class="eyebrow" style="color:var(--${s.accent})">${escapeHtml(s.slayer)} · BOSS FIELD GUIDE</div><h2>${escapeHtml(s.name)}</h2><p class="detail-intro">${escapeHtml(s.description)}</p></div><button class="detail-close" type="button" aria-label="Close guide">×</button></div>
+ <div class="detail-summary"><span><small>LOCATION</small><strong>${escapeHtml(s.area)}</strong></span><span><small>UNLOCK</small><strong>${escapeHtml(s.unlock)}</strong></span><span><small>MOB TYPE</small><strong>${escapeHtml(s.mobType)}</strong></span><span><small>DESPAWN</small><strong>${escapeHtml(s.despawn||"Not specified")}</strong></span></div>
+ <div class="detail-section-head"><div><span class="eyebrow">BOSS PROGRESSION</span><h3>Tier breakdown</h3></div><span class="detail-small-note">Select a tier to inspect its stats and mechanics</span></div>
+ <div class="tier-tabs" role="tablist" aria-label="Boss tiers">${s.tiers.map((x,i)=>`<button type="button" class="tier-tab ${i===activeTier?"selected":""}" data-tier="${i}" role="tab" aria-selected="${i===activeTier}">TIER ${escapeHtml(x.tier)}</button>`).join("")}</div>
+ <div class="tier-heading"><div><span class="tier-eyebrow">CURRENT ENCOUNTER</span><h3>${escapeHtml(t.bossName||s.name)} <span>· TIER ${escapeHtml(t.tier)}</span></h3></div><div class="slayer-xp-badge"><strong>${escapeHtml(t.slayerXP)}</strong><small>SLAYER XP</small></div></div>
+ <div class="boss-stats">
+   <div class="boss-stat hp-stat"><small>❤ BOSS HEALTH</small><strong>${escapeHtml(t.health)}</strong></div>
+   <div class="boss-stat"><small>⚔ DAMAGE</small><strong>${escapeHtml(t.damage)}</strong></div>
+   <div class="boss-stat"><small>✦ TRUE / SPECIAL DAMAGE</small><strong>${escapeHtml(t.trueDamage)}</strong></div>
+   <div class="boss-stat"><small>SPAWN COST</small><strong>${escapeHtml(t.cost)}</strong></div>
+   <div class="boss-stat"><small>COMBAT XP REQUIREMENT</small><strong>${escapeHtml(t.combatReq)}</strong></div>
+   <div class="boss-stat"><small>TIER REQUIREMENT</small><strong>${escapeHtml(t.requirement)}</strong></div>
+ </div>
+ <div class="detail-columns">
+   <section class="detail-block"><div class="eyebrow">ENCOUNTER MECHANICS</div><h3>Boss behavior</h3>${renderList(s.baseMechanics)}</section>
+   <section class="detail-block ability-block"><div class="eyebrow">TIER-SPECIFIC ATTACKS</div><h3>Abilities & special attacks</h3><div class="ability-list">${abilities}</div></section>
+ </div>
+ ${demonStats?'<section class="detail-block extra-bosses"><div class="eyebrow">SPLIT PHASE</div><h3>Summoned demons</h3><div class="ability-list">'+demonStats+'</div></section>':""}
+ <div class="detail-columns lower-columns">
+   <section class="detail-block"><div class="eyebrow">REWARD TABLE</div><h3>Boss drops</h3><div class="drop-table-wrap"><table class="drop-table"><thead><tr><th>ITEM</th><th>AMOUNT</th><th>CHANCE</th></tr></thead><tbody>${drops}</tbody></table></div></section>
+   <section class="detail-block"><div class="eyebrow">IRONMAN FIELD NOTES</div><h3>Tips & preparation</h3>${renderList(s.tips)}</section>
+ </div>
+ <div class="source-note"><strong>DATA NOTE</strong> ${escapeHtml(s.sourceNote||"The figures shown here are taken from the supplied source material and have not yet been independently verified in-game.")}</div>
+ <div class="detail-footer"><span>SLAYER ATLAS · FIELD GUIDE</span><button type="button" class="back-to-top">BACK TO TARGETS ↑</button></div>
+ `;
+ details.querySelectorAll(".tier-tab").forEach(btn=>btn.addEventListener("click",()=>showDetail(id,Number(btn.dataset.tier))));
+ details.querySelector(".detail-close").addEventListener("click",()=>{details.classList.remove("open");});
+ details.querySelector(".back-to-top").addEventListener("click",()=>root.scrollIntoView({behavior:"smooth",block:"start"}));
  details.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 document.getElementById("slayer-search").addEventListener("input",e=>renderSlayers(e.target.value));
-renderSlayers();
 const checkHost=document.getElementById("check-items");
 const KEY="slayer-atlas-checks-v1";
 let checked={};try{checked=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){checked={}}
 function renderChecks(){
- checkHost.innerHTML=GOALS.map((g,i)=>`<label class="check-item ${checked[i]?"done":""}"><input type="checkbox" data-index="${i}" ${checked[i]?"checked":""}><span>${g}</span></label>`).join("");
+ checkHost.innerHTML=GOALS.map((g,i)=>`<label class="check-item ${checked[i]?"done":""}"><input type="checkbox" data-index="${i}" ${checked[i]?"checked":""}><span>${escapeHtml(g)}</span></label>`).join("");
  const n=GOALS.filter((_,i)=>checked[i]).length;
  document.getElementById("check-count").textContent=`${n} / ${GOALS.length}`;
  document.getElementById("progress-fill").style.width=(n/GOALS.length*100)+"%";
@@ -49,4 +98,11 @@ document.getElementById("player-form").addEventListener("submit",e=>{
  const note=document.getElementById("profile-note");
  if(!/^[A-Za-z0-9_]{1,16}$/.test(name)){note.textContent="Enter a valid Minecraft username.";return;}
  note.textContent=name+" · preview only. Live Hypixel profile lookup is not connected yet.";
+});
+fetch("./slayer-data.json").then(response=>{if(!response.ok)throw new Error("Unable to load Slayer database");return response.json();}).then(data=>{
+ SLAYERS=Object.values(data);
+ renderSlayers();
+}).catch(error=>{
+ root.innerHTML='<div class="empty">The Slayer database could not be loaded. Refresh the page or check the repository files.</div>';
+ console.error(error);
 });
