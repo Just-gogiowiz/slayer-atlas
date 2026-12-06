@@ -4,62 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080c14">
-  <meta name="description" content="An Ironman-friendly guide atlas for every major Hypixel SkyBlock progression path.">
-  <title>The Big Hypixel SkyBlock Guide Atlas</title>
+  <meta name="description" content="The Big Hypixel SkyBlock Guide Atlas — beginner-friendly progression guides, Slayer strategies and loadouts.">
+  <title>Overview · The Big Hypixel SkyBlock Guide Atlas</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
-<body>
+<body data-page="overview">
 <div class="shell">
+
   <aside class="sidebar">
-    <a class="brand" href="#overview"><span class="brand-mark">✦</span><span>THE BIG<br><span class="muted">SKYBLOCK ATLAS</span><small>HYPIXEL SKYBLOCK GUIDE</small></span></a>
-    <div class="side-label">WORKSPACE</div>
-    <a class="nav active" href="#overview">▦ <span>Overview</span></a>
-    <a class="nav" href="#guides">◇ <span>Guide categories</span></a>
-    <a class="nav" href="#slayers">⚔ <span>Slayer guides</span></a>
-    <a class="nav" href="#checklist">☑ <span>Progress checklist</span></a>
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span><span>THE BIG<br><span class="muted">SKYBLOCK ATLAS</span><small>HYPIXEL SKYBLOCK GUIDE</small></span></a>
+    <div class="side-label">MAIN ATLAS</div>
+    <a class="nav" data-nav="overview" href="index.html">▦ <span>Overview</span></a>
+    <a class="nav" data-nav="slayers" href="slayers.html">⚔ <span>Slayer guides</span></a>
+    <a class="nav" data-nav="progress" href="progress.html">☑ <span>Progress checklist</span></a>
     <div class="side-label spaced">REFERENCE</div>
-    <a class="nav" href="#gear">◇ <span>Gear & accessories</span></a>
-    <a class="nav" href="#pets">♧ <span>Pets & utility</span></a>
-    <div class="sidebar-bottom"><span class="status-dot"></span> Guide database <b>v0.1</b><p>Unofficial community project</p></div>
+    <a class="nav" data-nav="gear" href="gear.html">◇ <span>Gear & accessories</span></a>
+    <a class="nav" data-nav="pets" href="pets.html">♧ <span>Pets & utility</span></a>
+    <div class="side-label spaced">OTHER GUIDES</div>
+    <a class="nav" data-nav="coming-soon" href="coming-soon.html?category=Mining">⛏ <span>More guide paths</span></a>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Guide database <b>v0.2</b><p>Unofficial community project</p></div>
   </aside>
   <main>
-    <header class="topbar"><div><span class="crumb">SKYBLOCK /</span> THE BIG HYPIXEL SKYBLOCK GUIDE ATLAS</div><div class="top-right"><span class="live-dot"></span> GUIDE MODE <span class="version">EARLY ACCESS</span></div></header>
-    <section class="hero" id="overview">
-      <div class="hero-copy"><div class="eyebrow"><span></span> YOUR HYPIXEL SKYBLOCK COMPANION</div><h1>One atlas.<br><em>Every path.</em></h1><p>The Big Hypixel SkyBlock Guide Atlas brings your progression into one place. Start with detailed Slayer guides, then explore more skills and game modes as they are added.</p><a class="primary-btn" href="#guides">Explore the atlas <span>↗</span></a></div>
-      <div class="hero-art" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="hero-sigil">✦</div><div class="hero-caption">THE HUNT<br><b>STARTS HERE</b></div></div>
+    <header class="topbar"><div><span class="crumb">HYPIXEL SKYBLOCK /</span> OVERVIEW</div><div class="top-right"><span class="live-dot"></span> GUIDE MODE <span class="version">EARLY ACCESS</span></div></header>
+    <section class="hero page-hero" id="overview">
+      <div class="hero-copy"><div class="eyebrow"><span></span> YOUR HYPIXEL SKYBLOCK COMPANION</div><h1>One atlas.<br><em>Every path.</em></h1><p>One place to understand your profile, plan your upgrades and find the next thing to work toward. The Slayer guides are live; the rest of the atlas is being built.</p><a class="primary-btn" href="slayers.html">Explore Slayer guides <span>↗</span></a></div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="hero-sigil">✦</div><div class="hero-caption">YOUR NEXT<br><b>ADVENTURE</b></div></div>
     </section>
-    <section class="guide-hub section" id="guides">
-      <div class="section-heading"><div><div class="eyebrow">THE SKYBLOCK COMPENDIUM</div><h2>Explore the atlas</h2><p>Choose a progression path. More complete guides will be added here over time.</p></div><span class="section-count">07 <i>GUIDE PATHS</i></span></div>
+    <section class="section guide-hub" id="guides">
+      <div class="section-heading"><div><div class="eyebrow">THE SKYBLOCK COMPENDIUM</div><h2>Explore the atlas</h2><p>Each subject has its own page. Open a guide to see its current status.</p></div><span class="section-count">08 <i>GUIDE PATHS</i></span></div>
       <div class="guide-category-grid">
-        <article class="guide-category" style="--category-accent:#83b9ff"><span class="category-icon">⛏</span><div><h3>Mining</h3><p>Gear, routes, powder and efficient mining progression.</p></div><span class="coming-badge">COMING SOON</span></article>
-        <article class="guide-category" style="--category-accent:#83d6d3"><span class="category-icon">♧</span><div><h3>Foraging</h3><p>Tools, armor, trees, fortune and the path forward.</p></div><span class="coming-badge">COMING SOON</span></article>
-        <article class="guide-category" style="--category-accent:#c0a0f4"><span class="category-icon">⌖</span><div><h3>Hunting</h3><p>Hunting tools, creatures, traps and progression.</p></div><span class="coming-badge">COMING SOON</span></article>
-        <article class="guide-category" style="--category-accent:#8bd5a5"><span class="category-icon">❀</span><div><h3>Farming</h3><p>Farms, tools, equipment, crops and milestones.</p></div><span class="coming-badge">COMING SOON</span></article>
-        <article class="guide-category" style="--category-accent:#e8a878"><span class="category-icon">⚔</span><div><h3>Dungeons</h3><p>Classes, floors, gear progression and boss strategies.</p></div><span class="coming-badge">COMING SOON</span></article>
-        <article class="guide-category" style="--category-accent:#e58d88"><span class="category-icon">✦</span><div><h3>Combat</h3><p>Weapons, armor, pets, accessories and combat progression.</p></div><span class="coming-badge">COMING SOON</span></article>
-        <article class="guide-category" style="--category-accent:#72c6e8"><span class="category-icon">♧</span><div><h3>Fishing</h3><p>Sea creatures, rods, equipment and fishing milestones.</p></div><span class="coming-badge">COMING SOON</span></article>
+        <a class="guide-category" href="slayers.html" style="--category-accent:#83d6d3"><span class="category-icon">⚔</span><div><h3>Slayers</h3><p>Boss mechanics, tier stats, loadouts and Ironman progression.</p></div><span class="coming-badge ready-badge">AVAILABLE NOW</span></a>
+        <a class="guide-category" href="coming-soon.html?category=Mining" style="--category-accent:#83b9ff"><span class="category-icon">⛏</span><div><h3>Mining</h3><p>Gear, routes, powder and efficient mining progression.</p></div><span class="coming-badge">COMING SOON</span></a>
+        <a class="guide-category" href="coming-soon.html?category=Foraging" style="--category-accent:#83d6d3"><span class="category-icon">♧</span><div><h3>Foraging</h3><p>Tools, armor, trees, fortune and the path forward.</p></div><span class="coming-badge">COMING SOON</span></a>
+        <a class="guide-category" href="coming-soon.html?category=Hunting" style="--category-accent:#c0a0f4"><span class="category-icon">⌖</span><div><h3>Hunting</h3><p>Hunting tools, creatures, traps and progression.</p></div><span class="coming-badge">COMING SOON</span></a>
+        <a class="guide-category" href="coming-soon.html?category=Farming" style="--category-accent:#8bd5a5"><span class="category-icon">❀</span><div><h3>Farming</h3><p>Farms, tools, equipment, crops and milestones.</p></div><span class="coming-badge">COMING SOON</span></a>
+        <a class="guide-category" href="coming-soon.html?category=Dungeons" style="--category-accent:#e8a878"><span class="category-icon">⚔</span><div><h3>Dungeons</h3><p>Classes, floors, gear progression and boss strategies.</p></div><span class="coming-badge">COMING SOON</span></a>
+        <a class="guide-category" href="coming-soon.html?category=Combat" style="--category-accent:#e58d88"><span class="category-icon">✦</span><div><h3>Combat</h3><p>Weapons, armor, pets, accessories and combat progression.</p></div><span class="coming-badge">COMING SOON</span></a>
+        <a class="guide-category" href="coming-soon.html?category=Fishing" style="--category-accent:#72c6e8"><span class="category-icon">♧</span><div><h3>Fishing</h3><p>Sea creatures, rods, equipment and fishing milestones.</p></div><span class="coming-badge">COMING SOON</span></a>
       </div>
-      <a class="live-guide-callout" href="#slayers"><span class="live-guide-icon">✦</span><span><small>AVAILABLE NOW</small><strong>Slayer field guides</strong><em>Six boss paths with tier stats, beginner explanations and recommended loadouts.</em></span><b>OPEN GUIDE ↗</b></a>
     </section>
-    <section class="profile-panel">
-      <div class="profile-icon">✧</div><div class="profile-text"><strong>Player profile</strong><span>Enter a name to preview the profile field. Live lookup is not connected.</span></div>
-      <form id="player-form"><input id="player-name" placeholder="Minecraft username" maxlength="16" autocomplete="off" aria-label="Minecraft username"><button type="submit">Preview player</button></form>
-      <div class="profile-note" id="profile-note">Preview only · No live lookup</div>
+    <section class="section home-shortcuts">
+      <div class="section-heading"><div><div class="eyebrow">YOUR ATLAS TOOLS</div><h2>Plan your next upgrade</h2><p>These reference pages are separate from the boss guides, so you can find them quickly.</p></div></div>
+      <div class="shortcut-grid">
+        <a class="shortcut-card" href="gear.html"><span>◇</span><div><h3>Gear & accessories</h3><p>Armor, weapons, reforges, enchants and accessory powers.</p></div><b>OPEN ↗</b></a>
+        <a class="shortcut-card" href="pets.html"><span>♧</span><div><h3>Pets & utility</h3><p>Pets, pet items, healing, power orbs and useful tools.</p></div><b>OPEN ↗</b></a>
+        <a class="shortcut-card" href="progress.html"><span>☑</span><div><h3>Progress checklist</h3><p>Save personal goals and keep track of your next steps.</p></div><b>OPEN ↗</b></a>
+      </div>
     </section>
-    <section class="section" id="slayers">
-      <div class="section-heading"><div><div class="eyebrow">COMBAT · SLAYER PROGRESSION</div><h2>Slayer field guides</h2><p>Six bosses, explained tier by tier. Learn how each fight works, what to bring and what to upgrade next.</p></div><span class="section-count">06 <i>SLAYERS</i></span></div>
-      <div class="slayer-grid" id="slayer-grid"></div>
-    </section>
-    <section class="section split" id="checklist">
-      <div><div class="eyebrow">YOUR NEXT STEPS</div><h2>Progress checklist</h2><p>Keep personal goals in one place. Your checks are saved in this browser.</p></div>
-      <div class="check-card"><div class="check-head"><strong>Ironman starter goals</strong><span id="check-count">0 / 5</span></div><div class="progress-track"><div id="progress-fill"></div></div><div id="check-items"></div></div>
-    </section>
-    <section class="section reference-grid">
-      <article class="reference-card" id="gear"><div class="eyebrow">LOADOUT PLANNING</div><h3>Gear & accessories</h3><p>Plan your weapon, armor, healing, accessory power and enchantment upgrades for the boss you are preparing to fight.</p><span class="tag">GUIDE SECTION · IN DEVELOPMENT</span></article>
-      <article class="reference-card" id="pets"><div class="eyebrow">SUPPORT YOUR HUNT</div><h3>Pets & utility</h3><p>Compare pet roles, pet items, healing tools, power orbs and utility items that can make a Slayer fight more manageable.</p><span class="tag">GUIDE SECTION · IN DEVELOPMENT</span></article>
-    </section>
-    <footer><span>✦ THE BIG HYPIXEL SKYBLOCK GUIDE ATLAS</span><span>Not affiliated with Hypixel. Verify in-game requirements before relying on a guide entry.</span></footer>
+<footer><span>✦ THE BIG HYPIXEL SKYBLOCK GUIDE ATLAS</span><span>Not affiliated with Hypixel. Verify in-game requirements before relying on a guide entry.</span></footer>
   </main>
 </div>
 </body>
