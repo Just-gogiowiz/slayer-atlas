@@ -759,3 +759,6 @@ body[data-slayer-scene]::before{
  .tier-gear-grid{grid-template-columns:1fr}
  .tier-gear-grid .gear-group:last-child{grid-column:auto}
 }
+
+.loadout-level-note{margin-top:13px;padding:10px 12px;border:1px solid rgba(119,171,187,.2);border-radius:6px;background:rgba(7,15,25,.48);color:#92aabd;font-size:11px;line-height:1.7}
+@media(max-width:650px){.loadout-level-note{font-size:10px;line-height:1.65}}
