@@ -749,7 +749,7 @@
     "symbol": "血",
     "accent": "pink",
     "area": "Stillgore Château, The Rift",
-    "unlock": "Secure the Globulate Timecharm after reaching the Riftstalker Bloodfiend route; the current wiki lists Sven Packmaster Tier II for Tier I",
+    "unlock": "Defeat Sven Packmaster III and unlock the Vampire Slayer route in the Rift",
     "mobType": "No mob type listed",
     "mobLevel": "10",
     "description": "A Rift-only boss with health-draining Coagulation, timed Mania safe-ring phases, Twinclaws, Clotgoyles, Impel commands and a Killer Spring. Tier V adds Blood Ichor.",
@@ -768,7 +768,7 @@
         "trueDamage": "Mania failure: 2 hearts · outside 13-block circle: 3 hearts / second",
         "cost": "2,000 Motes",
         "combatReq": "360 Combat XP",
-        "requirement": "Sven Packmaster Tier II",
+        "requirement": "Sven Packmaster II (listed in the current boss spawning table; the page summary also mentions Sven III)",
         "slayerXP": "10 XP",
         "abilities": [
           {
@@ -912,6 +912,6 @@
       "During Mania, prioritize reading the ring pattern and staying inside the 13-block area.",
       "For Tier V, watch for the Blood Ichor and position the boss so its Twinclaws can hit the Ichor before the 25-second timer ends."
     ],
-    "sourceNote": "This entry is based on the full Riftstalker Bloodfiend text pasted into chat. Its table mixes per-second drain, heart damage and combat requirements; fields that were not clearly labelled are marked rather than guessed."
+    "sourceNote": "The current wiki spawning table lists Tier I at 360 Combat XP and a Sven Packmaster Tier II requirement, while the same page summary mentions Sven Packmaster III for access. Check Maddox in-game if these appear inconsistent. Combat XP requirements for all five tiers are taken from the current Riftstalker Bloodfiend page."
   }
 }
