@@ -726,7 +726,7 @@ body[data-slayer-scene]::before{
 .progress-requirements strong{font-size:11px;line-height:1.5;color:#d8e6f0;overflow-wrap:anywhere}
 .progress-mechanics{display:flex;flex-direction:column;gap:5px;padding:10px 12px;margin-bottom:12px;border-left:2px solid rgba(129,206,198,.45);background:rgba(73,132,142,.06)}
 .progress-mechanics span{color:#9db1c3;font-size:11px;line-height:1.65}
-.progress-task-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.progress-task-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .progress-task-list .progress-task{align-items:flex-start;padding:11px;background:rgba(6,15,25,.5);border:1px solid rgba(102,136,165,.18)}
 .progress-task-list .progress-task strong{font-size:11px}
 .progress-task-list .progress-task em{font-size:10px;line-height:1.6}
