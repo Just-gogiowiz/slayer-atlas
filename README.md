@@ -1,13 +1,14 @@
 # Slayer Atlas
 
-A dark, beginner-friendly Slayer guide and progression companion for Hypixel SkyBlock, with an Ironman-first approach. Built to make the Slayer grind easier to understand and help friends find their next goal.
+A dark, beginner-friendly Hypixel SkyBlock Guide Atlas with an Ironman-first approach. It combines detailed Slayer field guides with progression roadmaps for Mining, Foraging, Hunting, Farming, Dungeons, Combat and Fishing.
 
 ## Current features
 
 - Overview of all six current Slayer paths: Zombie, Spider, Wolf, Enderman, Vampire and Blaze.
-- Search by Slayer name, boss or unlock requirement.
-- Select a Slayer to view its boss, unlock requirement and core crafting materials.
-- Starter progression checklist with progress saved in the browser using local storage.
+- Seven expanded guide paths: Mining, Foraging, Hunting, Farming, Dungeons, Combat and Fishing.
+- Three-stage progression roadmaps, core mechanics, upgrade priorities, Ironman notes and common mistakes for each guide path.
+- Dedicated Slayer boss pages with tier-by-tier stats, mechanics, gear recommendations and drops.
+- Personal Slayer progression checklist saved in the browser using local storage.
 - Responsive layout for desktop and mobile.
 - Automatic GitHub Pages deployment workflow.
 
@@ -40,6 +41,6 @@ Unofficial community project. Not affiliated with Hypixel.
 
 ## The Big Hypixel SkyBlock Guide Atlas
 
-The GitHub Pages site currently features six detailed Slayer field guides with tier-by-tier boss information, beginner explanations, and recommended armor, weapons, and support items. The guide hub also lists Mining, Foraging, Hunting, Farming, Dungeons, Combat, and Fishing as upcoming sections.
+The GitHub Pages site features six detailed Slayer field guides and seven dedicated progression guides: Mining, Foraging, Hunting, Farming, Dungeons, Combat, and Fishing. Each progression guide includes a staged roadmap, key mechanics, upgrade priorities, Ironman advice, common mistakes and community reference links. Guide content is stored in `guide-data.json` and rendered through `guide.html`.
 
 Slayer loadout recommendations live in `slayer-loadouts.json`; boss statistics and mechanics live in `slayer-data.json`. These community-guide recommendations can change with game updates, so verify important requirements in-game before committing to a long Ironman grind.
