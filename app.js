@@ -450,6 +450,104 @@ async function loadSlayerDetail(){
 }
 loadSlayerDetail();
 
+
+const GUIDE_PATHS=[
+  {id:"mining",name:"Mining",icon:"⛏"},
+  {id:"combat",name:"Combat",icon:"✦"},
+  {id:"dungeons",name:"Dungeons",icon:"⚔"},
+  {id:"farming",name:"Farming",icon:"❀"},
+  {id:"fishing",name:"Fishing",icon:"♧"},
+  {id:"foraging",name:"Foraging",icon:"♧"},
+  {id:"hunting",name:"Hunting",icon:"⌖"}
+];
+
+async function initGuidePage(){
+  if(document.body.dataset.page!=="guide")return;
+  const host=document.getElementById("guide-view");
+  const title=document.getElementById("guide-page-title");
+  const subtitle=document.getElementById("guide-page-subtitle");
+  if(!host||!title||!subtitle)return;
+  const id=new URLSearchParams(location.search).get("id")||"mining";
+  host.innerHTML='<div class="detail-loading">Loading your guide…</div>';
+  try{
+    const response=await fetch("./guide-data.json");
+    if(!response.ok)throw new Error("Guide database request failed ("+response.status+").");
+    const guides=await response.json();
+    const guide=guides[id];
+    if(!guide){
+      host.innerHTML='<div class="empty guide-load-error">This guide path was not found. <a href="index.html#guides">Return to all guide paths.</a></div>';
+      title.textContent="Guide not found";
+      subtitle.textContent="Choose one of the available Atlas guide paths.";
+      return;
+    }
+    const nav=GUIDE_PATHS.map(item=>'<a class="guide-switch-card '+(item.id===id?"is-current":"")+'" href="guide.html?id='+encodeURIComponent(item.id)+'"><span>'+item.icon+'</span><strong>'+escapeHtml(item.name)+'</strong><b>'+(item.id===id?"CURRENT GUIDE":"OPEN ↗")+'</b></a>').join("");
+    const quick=guide.essentials.map(item=>'<article class="guide-quick-card"><small>'+escapeHtml(item.label)+'</small><strong>'+escapeHtml(item.value)+'</strong><p>'+escapeHtml(item.detail)+'</p></article>').join("");
+    const stages=guide.stages.map((stage,index)=>'<article class="guide-stage-card"><div class="guide-stage-top"><span>STAGE '+(index+1)+'</span><b>'+escapeHtml(stage.tag)+'</b></div><h3>'+escapeHtml(stage.title)+'</h3><p>'+escapeHtml(stage.summary)+'</p><ol>'+stage.steps.map(step=>'<li>'+escapeHtml(step)+'</li>').join("")+'</ol></article>').join("");
+    const mechanics=guide.mechanics.map(item=>'<article class="guide-info-card"><h4>'+escapeHtml(item.name)+'</h4><p>'+escapeHtml(item.detail)+'</p></article>').join("");
+    const priorities=guide.priorities.map(item=>'<article class="guide-priority-card"><small>'+escapeHtml(item.area)+'</small><strong>'+escapeHtml(item.path)+'</strong><p>'+escapeHtml(item.why)+'</p></article>').join("");
+    const ironman=guide.ironman.map(item=>'<li>'+escapeHtml(item)+'</li>').join("");
+    const mistakes=guide.mistakes.map(item=>'<li>'+escapeHtml(item)+'</li>').join("");
+    const links=guide.links.map(item=>{
+      const external=/^https:\/\//i.test(item.url);
+      return '<a class="guide-resource-link" href="'+escapeHtml(item.url)+'" '+(external?'target="_blank" rel="noopener noreferrer"':'')+'><span>'+escapeHtml(item.label)+'</span><b>↗</b></a>';
+    }).join("");
+    title.textContent=guide.name+" guide";
+    subtitle.textContent=guide.subtitle;
+    document.title=guide.name+" Guide · The Big Hypixel SkyBlock Guide Atlas";
+    document.body.style.setProperty("--guide-accent",guide.accent||"#83d6d3");
+    document.querySelectorAll("[data-guide-nav]").forEach(link=>{
+      const active=link.dataset.guideNav===id;
+      link.classList.toggle("active",active);
+      if(active)link.setAttribute("aria-current","page");
+      else link.removeAttribute("aria-current");
+    });
+    host.innerHTML=`
+      <section class="guide-overview-card">
+        <div class="guide-overview-copy">
+          <div class="eyebrow"><span></span> ${escapeHtml(guide.name.toUpperCase())} · PROGRESSION FIELD GUIDE</div>
+          <div class="guide-overview-title"><span>${guide.icon}</span><h2>${escapeHtml(guide.name)}</h2></div>
+          <p>${escapeHtml(guide.intro)}</p>
+          <div class="guide-goal"><small>YOUR MAIN GOAL</small><span>${escapeHtml(guide.goal)}</span></div>
+        </div>
+        <div class="guide-overview-mark">${guide.icon}</div>
+      </section>
+      <section class="guide-content-section">
+        <div class="guide-section-heading"><div><div class="eyebrow">KNOW THE BASICS</div><h2>What matters most</h2><p>Understand these systems before spending heavily on upgrades.</p></div></div>
+        <div class="guide-quick-grid">${quick}</div>
+      </section>
+      <section class="guide-content-section" id="guide-progression">
+        <div class="guide-section-heading"><div><div class="eyebrow">YOUR ROUTE FORWARD</div><h2>Progression roadmap</h2><p>Follow the stages in order, but move on when your profile is ready. These are milestones, not strict requirements.</p></div></div>
+        <div class="guide-stage-grid">${stages}</div>
+      </section>
+      <section class="guide-content-section">
+        <div class="guide-section-heading"><div><div class="eyebrow">UNDERSTAND THE SYSTEM</div><h2>Important mechanics</h2><p>These are the mechanics that make the biggest difference to your results.</p></div></div>
+        <div class="guide-info-grid">${mechanics}</div>
+      </section>
+      <section class="guide-content-section">
+        <div class="guide-section-heading"><div><div class="eyebrow">UPGRADE PATH</div><h2>What to upgrade first</h2><p>Use this as a priority order, not a shopping list. Check requirements before crafting or buying.</p></div></div>
+        <div class="guide-priority-grid">${priorities}</div>
+      </section>
+      <section class="guide-dual-grid">
+        <article class="guide-note-panel ironman-panel"><div class="eyebrow">IRONMAN ROUTE</div><h2>Progress without the Bazaar</h2><p>These priorities help you turn collections and drops into steady account progression.</p><ul>${ironman}</ul></article>
+        <article class="guide-note-panel mistakes-panel"><div class="eyebrow">AVOID THESE TRAPS</div><h2>Common mistakes</h2><p>Save time and resources by avoiding these habits.</p><ul>${mistakes}</ul></article>
+      </section>
+      <section class="guide-content-section">
+        <div class="guide-section-heading"><div><div class="eyebrow">KEEP LEARNING</div><h2>Reference resources</h2><p>Community wiki pages for detailed item stats, requirements and mechanics.</p></div></div>
+        <div class="guide-resource-grid">${links}</div>
+        ${guide.note?'<div class="guide-source-note"><strong>DATA & PATCH NOTE</strong><span>'+escapeHtml(guide.note)+'</span></div>':""}
+      </section>
+      <section class="guide-content-section guide-switch-section">
+        <div class="guide-section-heading"><div><div class="eyebrow">THE REST OF THE ATLAS</div><h2>Explore another path</h2><p>Every section has its own progression roadmap.</p></div></div>
+        <div class="guide-switch-grid">${nav}</div>
+      </section>
+      <div class="guide-bottom-link"><a href="index.html#guides">← BACK TO THE ATLAS OVERVIEW</a><a href="slayers.html">OPEN SLAYER GUIDES ↗</a></div>`;
+  }catch(error){
+    host.innerHTML='<div class="empty guide-load-error">The guide library could not be loaded. Refresh the page and try again.</div>';
+    console.error("Atlas guide load failed:",error);
+  }
+}
+initGuidePage();
+
 function initComingSoon(){
   if(document.body.dataset.page!=="coming-soon")return;
   const category=new URLSearchParams(location.search).get("category")||"This guide";
