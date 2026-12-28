@@ -1,0 +1,1060 @@
+{
+  "mining": {
+    "id": "mining",
+    "name": "Mining",
+    "icon": "⛏",
+    "accent": "#83b9ff",
+    "subtitle": "From your first pickaxe to gemstone and Glacite mining",
+    "intro": "Mining is a long progression system built around access, commissions, Heart of the Mountain perks, powder, and specialised tools. Do not judge your progress by Mining level alone: Heart of the Mountain and the upgrades attached to it are central to most serious mining methods.",
+    "goal": "Build enough Mining Speed and Breaking Power to mine the blocks you want, then add Mining Fortune and Pristine for better drops. Work on one method at a time instead of buying endgame gear before you can use it.",
+    "essentials": [
+      {
+        "label": "Core progression",
+        "value": "Heart of the Mountain",
+        "detail": "Commissions and HotM levels unlock perks, mining areas and stronger tools."
+      },
+      {
+        "label": "Two key stats",
+        "value": "Mining Speed + Mining Fortune",
+        "detail": "Speed reaches faster block-break thresholds; Fortune improves the amount of drops."
+      },
+      {
+        "label": "Gemstone stat",
+        "value": "Pristine",
+        "detail": "Important for gemstone mining, but not a substitute for enough Speed and Fortune."
+      },
+      {
+        "label": "Important unlock",
+        "value": "HotM VII",
+        "detail": "A major milestone for advanced mining routes and access to the Glacite Mines."
+      }
+    ],
+    "stages": [
+      {
+        "title": "Early game · Learn the mines",
+        "tag": "MINING I–XII",
+        "summary": "Get comfortable with collections and unlock the Dwarven Mines before investing in expensive equipment.",
+        "steps": [
+          "Use the normal mines to raise Mining and collect basic ores. Keep a pickaxe with enough Breaking Power for the blocks you are targeting.",
+          "Work toward Mining XII, then complete Rhys's access quest in the Deep Caverns. Check the current NPC requirement in-game before gathering materials.",
+          "In the Dwarven Mines, talk to the key NPCs, unlock commissions and start your Heart of the Mountain.",
+          "Complete commissions consistently. They give HotM progress and are a more useful early target than chasing a high Mining level alone.",
+          "Use the best affordable Mithril/Titanium pickaxe available to your current HotM tier; upgrade when the next tool is actually usable."
+        ]
+      },
+      {
+        "title": "Mid game · Build HotM and powder",
+        "tag": "HOTM III–VII",
+        "summary": "This is the foundation of a mining account. Commissions, HotM perks and powder unlock better routes.",
+        "steps": [
+          "Push Heart of the Mountain toward VII through commissions and available progression tasks.",
+          "Spend tokens on perks that help the activity you are doing. Mining Speed and Mining Fortune are broadly useful; other perks are method-specific.",
+          "Collect Mithril Powder and Gemstone Powder. Do not copy a maxed powder preset before you understand which perks your method needs.",
+          "Unlock the Crystal Hollows and learn its basic navigation, crystal objectives, commissions and gemstone locations.",
+          "Build a practical tool for the resource you mine most often. A Gemstone Gauntlet can be a strong value option in some stages; drills are not automatically the best purchase."
+        ]
+      },
+      {
+        "title": "Late game · Specialise your method",
+        "tag": "HOTM VII–X",
+        "summary": "Choose between gemstone, Dwarven Mines, Mithril, or Glacite Mineshaft progression and optimise for that route.",
+        "steps": [
+          "For gemstone mining, work toward suitable Divan gear, a gemstone-capable tool, good Mining Speed, Mining Fortune and Pristine.",
+          "For Glacite Mineshafts, prioritise Cold Resistance and the correct Breaking Power. A mineshaft is not automatically worth mining; check the resource and layout first.",
+          "For Mithril or other specialised routes, use a dedicated HotM setup rather than assuming a gemstone preset is universal.",
+          "Improve equipment, accessories, pet and tool upgrades only after checking how they affect your chosen route.",
+          "Track your own drops per hour and compare them after one upgrade at a time. This is more reliable than copying another player's expensive setup."
+        ]
+      }
+    ],
+    "mechanics": [
+      {
+        "name": "Breaking Power",
+        "detail": "A tool must have enough Breaking Power for a block. High Mining Speed does not let you mine a block your tool cannot break."
+      },
+      {
+        "name": "Mining Speed thresholds",
+        "detail": "Block breaking happens in tick intervals. A small Speed upgrade can matter a lot when it crosses a faster break threshold."
+      },
+      {
+        "name": "Mining Fortune",
+        "detail": "Improves the quantity of eligible drops. It does not make an unmineable block break faster."
+      },
+      {
+        "name": "Powder and HotM",
+        "detail": "Powder fuels Heart of the Mountain perk upgrades. Different mining methods value different perk combinations."
+      },
+      {
+        "name": "Pristine",
+        "detail": "A gemstone-focused stat that affects flawed-to-fine gemstone conversions. Build it alongside the Speed and Fortune needed by the route."
+      },
+      {
+        "name": "Mineshaft Cold",
+        "detail": "Glacite Mineshafts use Cold Resistance as a key survival/uptime stat. Prepare before entering rather than treating it like a normal cave."
+      }
+    ],
+    "priorities": [
+      {
+        "area": "Access",
+        "path": "Mining XII → Dwarven Mines → commissions → HotM progression",
+        "why": "Unlocking the systems matters more than a premature high-cost drill."
+      },
+      {
+        "area": "Tools",
+        "path": "Upgrade pickaxes/drills by HotM and Breaking Power",
+        "why": "Choose for the blocks and activity you actually mine."
+      },
+      {
+        "area": "Armor",
+        "path": "Early mining set → situational Flamebreaker/Yog → Sorrow/Divan goals",
+        "why": "Armor recommendations depend on mining area, HotM and budget."
+      },
+      {
+        "area": "Pets",
+        "path": "Use a Mining pet suited to the activity",
+        "why": "Pet bonuses vary between XP, fortune, speed and mineshaft utility."
+      },
+      {
+        "area": "Powder",
+        "path": "Build a method-specific HotM tree",
+        "why": "A single universal powder distribution is not optimal for every method."
+      }
+    ],
+    "ironman": [
+      "Prioritise commissions and collection unlocks; they provide a natural progression path without Bazaar purchases.",
+      "Plan Divan's Armor and drill materials as long-term projects. Gather parts and gemstones while progressing, instead of expecting to craft the full set immediately.",
+      "Use a cost-effective intermediate tool for a long time if it mines your target efficiently.",
+      "Keep a list of materials that are account-locked or require special areas, and work on those while doing commissions."
+    ],
+    "mistakes": [
+      "Buying a high-end drill before having the HotM, powder or stats to make it worthwhile.",
+      "Mixing up Breaking Power, Mining Speed and Mining Fortune.",
+      "Using the same HotM tree for every mining method.",
+      "Copying exact powder totals from an old guide without checking the current perk tree.",
+      "Entering a Glacite Mineshaft without enough Cold Resistance or the right tool."
+    ],
+    "links": [
+      {
+        "label": "Community Mining Guide",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Tutorial:Mining_Guide"
+      },
+      {
+        "label": "Heart of the Mountain",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/HotM"
+      },
+      {
+        "label": "Mining skill",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Mining"
+      }
+    ],
+    "note": "The community Mining Guide currently warns that parts of its content are outdated and that newer Heart of the Mountain perks and gemstone strategies need reworking. Treat exact powder presets and top-end method requirements as provisional; confirm them in-game."
+  },
+  "foraging": {
+    "id": "foraging",
+    "name": "Foraging",
+    "icon": "♧",
+    "accent": "#83d6d3",
+    "subtitle": "Axes, Sweep, tree routes, Galatea and the Heart of the Forest",
+    "intro": "Foraging is no longer just chopping trees in The Park. The newer Galatea content adds tree gifts, the Heart of the Forest, Starlyn Contests and a deeper axe progression. Build the basic Park foundation first, then move into Galatea when you can use its systems.",
+    "goal": "Your main targets are Foraging Wisdom for XP, Sweep for faster tree clearing, and Foraging Fortune for more logs. The best axe and route depend on the island and tree type.",
+    "essentials": [
+      {
+        "label": "Core stats",
+        "value": "Sweep · Foraging Fortune · Wisdom",
+        "detail": "Sweep helps clear trees, Fortune improves log drops, and Wisdom increases Foraging XP."
+      },
+      {
+        "label": "Starter location",
+        "value": "The Park",
+        "detail": "Learn the wood types, complete the local quests and build your first axe."
+      },
+      {
+        "label": "New progression area",
+        "value": "Galatea",
+        "detail": "Moonglade Marsh introduces the Heart of the Forest, Tree Gifts, Starlyn Contests and Hunting."
+      },
+      {
+        "label": "Long-term tools",
+        "value": "Fig Hew → Figstone Splitter → Helix Chopper",
+        "detail": "Galatea axe progression is tied to Foraging levels and chopping milestones."
+      }
+    ],
+    "stages": [
+      {
+        "title": "Early game · The Park",
+        "tag": "FORAGING I–XI",
+        "summary": "Start with simple axes and learn the five Park wood areas.",
+        "steps": [
+          "Talk to the Lumber Jack and complete the introductory Foraging quest. Get a Foraging Sack so logs do not fill your inventory.",
+          "Work through The Park's wood areas and collect each wood type. Complete their local quests and build the Park Armor set as a useful starter option.",
+          "Craft a Spruce Axe when you have the collection. Its Sweep mechanic is an important step up from a basic axe.",
+          "Chop Jungle Wood for steady early experience and work toward Foraging XII.",
+          "Use an Ocelot Pet when available for Foraging Wisdom, and improve your axe rather than spending early coins on unrelated combat gear."
+        ]
+      },
+      {
+        "title": "Mid game · Enter Galatea",
+        "tag": "FORAGING XII–XIX",
+        "summary": "Unlock the new island systems and start building your Galatea axe.",
+        "steps": [
+          "At Foraging XII, enter Moonglade Marsh and complete the introduction. Pay attention to Auryon, the Heart of the Forest and the Starlyn Sisters.",
+          "Obtain the Fig Hew when you can. Its long-term Sweep progression makes it an important Galatea axe.",
+          "At Foraging XV, work toward Fig Armor and the Figstone Splitter upgrade when its materials are realistic for your profile.",
+          "Participate in Starlyn Contests while doing normal Foraging. Tree Gifts and contest rewards add progress beyond raw log collection.",
+          "Unlock useful Heart of the Forest perks gradually. Balance Foraging Wisdom and Fortune with the Sweep needed for your chosen trees."
+        ]
+      },
+      {
+        "title": "Late game · Optimise Galatea",
+        "tag": "FORAGING XX+",
+        "summary": "Push into the harder Galatea areas and improve your axe, Forest perks and contest rewards.",
+        "steps": [
+          "Continue the Figstone Splitter line toward the Helix Chopper as you unlock its level and collection requirements.",
+          "Explore Torrhus Canyon when your Foraging progression allows it. Its trees, resources and contest rewards add another layer to the grind.",
+          "Invest Forest Essence into useful Heart of the Forest perks instead of maxing every perk without a goal.",
+          "Tune your axe, pet, equipment and Attribute Shards for either XP, logs or Starlyn Contest points.",
+          "Compare routes by actual Foraging XP and logs per hour. Tree type and Sweep thresholds can change which area is best."
+        ]
+      }
+    ],
+    "mechanics": [
+      {
+        "name": "Sweep",
+        "detail": "Increases the amount of wood affected by each chop and helps speed up clearing. Tree Toughness can reduce its effectiveness."
+      },
+      {
+        "name": "Foraging Fortune",
+        "detail": "Increases the chance to receive additional logs. It affects drops, not the number of blocks your axe can break."
+      },
+      {
+        "name": "Foraging Wisdom",
+        "detail": "Increases Foraging XP gained. It is the stat to prioritise when your goal is levelling the skill."
+      },
+      {
+        "name": "Tree Gifts",
+        "detail": "Galatea rewards players for contributing enough work to a tree. The community guide describes higher rewards at higher contribution thresholds, so avoid barely tagging a tree."
+      },
+      {
+        "name": "Starlyn Contests",
+        "detail": "These contests reward activity across Galatea, including tree gifts, chopping, hunting, fishing and combat. They cycle on SkyBlock time."
+      },
+      {
+        "name": "Heart of the Forest",
+        "detail": "Use Forest Essence and tokens to unlock perks that support your current goal. The best allocation depends on whether you want XP, logs or contest points."
+      }
+    ],
+    "priorities": [
+      {
+        "area": "Axe",
+        "path": "Promising Axe → Spruce Axe → Treecapitator / Fig Hew line",
+        "why": "Treecapitator remains useful in The Park; Galatea axes provide a separate progression route."
+      },
+      {
+        "area": "Armor",
+        "path": "Park Armor → Fig Armor",
+        "why": "Treat armor as a progression aid, not a reason to delay chopping."
+      },
+      {
+        "area": "Pet",
+        "path": "Ocelot for Foraging Wisdom; compare other pets for Fortune/Sweep",
+        "why": "Use a pet that matches whether you are levelling or collecting logs."
+      },
+      {
+        "area": "Heart of the Forest",
+        "path": "Prioritise useful Sweep, Fortune and Wisdom perks",
+        "why": "Perks are specialised; read each effect before spending scarce resources."
+      },
+      {
+        "area": "Accessories & shards",
+        "path": "Add Foraging and Starlyn bonuses as you unlock them",
+        "why": "Small bonuses compound over a long grind."
+      }
+    ],
+    "ironman": [
+      "Use each tree's collection to craft the next tool instead of relying on the Bazaar.",
+      "Keep chopping the wood needed for your next axe while also collecting the materials required by Heart of the Forest upgrades.",
+      "Do Starlyn Contests as part of normal progression; they can provide rewards that would otherwise be a separate grind.",
+      "Avoid sinking all Forest Essence into one perk until you know whether your current bottleneck is Sweep, XP or Fortune."
+    ],
+    "mistakes": [
+      "Staying in The Park after Galatea is available without comparing the newer axe and tree systems.",
+      "Confusing Foraging Fortune with Foraging Wisdom.",
+      "Using one pet or axe for every island and goal.",
+      "Ignoring Tree Gifts and Starlyn Contests.",
+      "Spending all Forest Essence on perks that do not help your current route."
+    ],
+    "links": [
+      {
+        "label": "Community Foraging Guide",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Tutorial:Foraging_Guide"
+      },
+      {
+        "label": "Foraging skill",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Foraging"
+      },
+      {
+        "label": "Galatea",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Galatea"
+      }
+    ],
+    "note": "Foraging and Galatea have newer systems, and community guide pages can be revised as balance changes land. Check current axe requirements and Heart of the Forest perk descriptions in-game."
+  },
+  "hunting": {
+    "id": "hunting",
+    "name": "Hunting",
+    "icon": "⌖",
+    "accent": "#c0a0f4",
+    "subtitle": "Attribute Shards, creature tracking and Galatea tools",
+    "intro": "Hunting is a support skill that rewards Attribute Shards. Those shards can provide useful attributes across many activities, so Hunting is not just a side quest for Foraging players. Different creatures require different tools and capture methods.",
+    "goal": "Learn which tool matches each shard type, then build Hunting Fortune and Charm Chance. Keep track of missing shards and hunt them in the correct region instead of repeatedly using the wrong tool.",
+    "essentials": [
+      {
+        "label": "Main reward",
+        "value": "Attribute Shards",
+        "detail": "Shards provide attributes and bonuses that can support many parts of SkyBlock."
+      },
+      {
+        "label": "Key stats",
+        "value": "Hunting Fortune · Charm Chance",
+        "detail": "Fortune can add extra shard drops; Charm Chance helps with charming creatures."
+      },
+      {
+        "label": "Capture tools",
+        "value": "Lasso · Fishing Net · Huntaxe · Huntrap",
+        "detail": "The tool depends on the creature and the type of shard you are trying to obtain."
+      },
+      {
+        "label": "Main starting area",
+        "value": "Moonglade Marsh",
+        "detail": "The Galatea introduction teaches the first hunting systems and tools."
+      }
+    ],
+    "stages": [
+      {
+        "title": "Early game · Learn the tools",
+        "tag": "FIRST HUNTS",
+        "summary": "Complete the Galatea introduction and understand how each capture method works.",
+        "steps": [
+          "Enter Moonglade Marsh and complete the Hunting introduction with the local NPCs.",
+          "Obtain the starting Lasso and Fishing Net. Use the Lasso on the forest creatures it targets and the Net on water creatures.",
+          "Practice the Lasso timing: keep looking at the creature, wait for the correct stamina prompt, then reel. Reeling too early or losing focus can break the catch.",
+          "Use your Huntaxe on combat-hunt targets in conjunction with its required capture system; it is not a normal weapon for killing mobs.",
+          "Place Huntraps in appropriate shard locations when you want passive progress. You can have a limited number active at once."
+        ]
+      },
+      {
+        "title": "Mid game · Build shard coverage",
+        "tag": "COLLECTIONS & UPGRADES",
+        "summary": "Upgrade tools through their collections and start filling out useful Attribute Shards.",
+        "steps": [
+          "Upgrade Lasso through the Vinesap collection and Fishing Net through the Sea Lumies collection as your materials allow.",
+          "Improve Huntraps through Tender Wood collection upgrades to shorten their capture time.",
+          "Use the appropriate Huntaxe and Blackhole setup for combat shards. The Huntaxe's damage is capped and is not meant to replace your regular weapon.",
+          "Keep a shard checklist: record the creature, region, tool and attribute you still need.",
+          "Focus on useful shards for your current activities first. You do not need to max every attribute before progressing elsewhere."
+        ]
+      },
+      {
+        "title": "Late game · Optimise hunting",
+        "tag": "ATTRIBUTE COLLECTION",
+        "summary": "Build a flexible shard collection and optimise for rare drops, difficult creatures and contest goals.",
+        "steps": [
+          "Continue upgrading each tool toward its higher collection tiers, including stronger Lasso, Net and Huntrap versions.",
+          "Build Hunting Fortune when your goal is extra shard quantity and Charm Chance when you are targeting charming outcomes.",
+          "Use Respiration and Pressure Resistance for underwater hunts in deeper Galatea areas.",
+          "Check each region's available creatures before choosing a route. Some hunts are water-based, some forest-based and others combat-based.",
+          "Use hunting as a parallel activity: place traps, then work on Foraging, Fishing or other goals while they run."
+        ]
+      }
+    ],
+    "mechanics": [
+      {
+        "name": "Lasso",
+        "detail": "Attach to eligible forest creatures, manage the stamina layers and reel when prompted. Looking away or reeling too early can release the creature."
+      },
+      {
+        "name": "Fishing Net",
+        "detail": "Catches eligible water creatures. Some have health and need multiple throws; stronger Nets add range and Pull."
+      },
+      {
+        "name": "Huntaxe",
+        "detail": "Used on regular enemies for combat hunts. It cannot kill them like a normal weapon and works with the related Blackhole capture system."
+      },
+      {
+        "name": "Huntraps",
+        "detail": "Passive traps can be placed where Attribute Shards are available. Better versions reduce the time required to catch a shard."
+      },
+      {
+        "name": "Hunting Fortune",
+        "detail": "Increases the chance of additional shard drops. It is especially relevant when farming a shard repeatedly."
+      },
+      {
+        "name": "Underwater stats",
+        "detail": "Respiration extends underwater time and Pressure Resistance slows pressure buildup in deep-water areas."
+      }
+    ],
+    "priorities": [
+      {
+        "area": "Lasso",
+        "path": "Abysmal Lasso → collection upgrades",
+        "why": "Improves hunting speed and Hunting Fortune for forest creatures."
+      },
+      {
+        "area": "Net",
+        "path": "Basic Fishing Net → Sea Lumies upgrades",
+        "why": "More range and Pull open up stronger water hunts."
+      },
+      {
+        "area": "Huntraps",
+        "path": "Upgrade through Tender Wood collection",
+        "why": "Shorter passive capture times make traps easier to maintain."
+      },
+      {
+        "area": "Huntaxe",
+        "path": "Upgrade with its collection line",
+        "why": "Useful for combat shards; choose the weapon placed in the related device to fit the target."
+      },
+      {
+        "area": "Shards",
+        "path": "Prioritise attributes that support your active build",
+        "why": "A smaller set of useful shards is better than an unfocused grind."
+      }
+    ],
+    "ironman": [
+      "Attribute Shards are a natural Ironman progression system: hunt the creature and craft or upgrade tools from the relevant collections.",
+      "Place Huntraps before starting a long session elsewhere, then collect them when ready.",
+      "Keep a list of shards that are guaranteed from a specific hunt versus those that rely on drop chance.",
+      "Use a strong normal weapon for your combat needs; do not expect a Huntaxe to function as your main damage weapon."
+    ],
+    "mistakes": [
+      "Using a Lasso on a water creature or a Net on a creature that requires another method.",
+      "Reeling too early and causing the Lasso to detach.",
+      "Treating a Huntaxe as a regular kill weapon.",
+      "Forgetting passive Huntraps while doing other activities.",
+      "Chasing rare shards before upgrading the tool that makes the hunt practical."
+    ],
+    "links": [
+      {
+        "label": "Community Hunting Guide",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Tutorial:Hunting_Guide"
+      },
+      {
+        "label": "Attribute Shards",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Attribute_Shards"
+      },
+      {
+        "label": "Galatea",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Galatea"
+      }
+    ],
+    "note": "The community Hunting Guide currently describes itself as a work in progress. This page focuses on the core tools and stats; some creature routes, shard tables and advanced setups may change."
+  },
+  "farming": {
+    "id": "farming",
+    "name": "Farming",
+    "icon": "❀",
+    "accent": "#8bd5a5",
+    "subtitle": "The Garden, crop tools, contests, pests and Greenhouse",
+    "intro": "Most serious Farming progression happens on your own Garden. Start with the unlock and crop plots, then build a crop-specific tool, serve visitors, raise milestones and improve permanent Garden bonuses. Dedicated Pest and Greenhouse optimisation is a later layer, not a first-week requirement.",
+    "goal": "Improve Farming Fortune and the relevant Crop Fortune for the crop you are harvesting. Keep Farming XP, normal crop yield, pest rewards and Greenhouse output as separate goals because they use different bonuses.",
+    "essentials": [
+      {
+        "label": "Main area",
+        "value": "The Garden",
+        "detail": "Your central farming island for plots, visitors, crop upgrades and later systems."
+      },
+      {
+        "label": "Main stat",
+        "value": "Farming Fortune",
+        "detail": "Improves ordinary crop drops. Crop Fortune is specialised to its matching crop."
+      },
+      {
+        "label": "Tools",
+        "value": "Specialised Farming Tools",
+        "detail": "Choose the tool for the crop you actually intend to farm and level it by harvesting."
+      },
+      {
+        "label": "Long-term systems",
+        "value": "Visitors · Pests · Greenhouse",
+        "detail": "These provide permanent progression, specialised rewards and offline crop growth."
+      }
+    ],
+    "stages": [
+      {
+        "title": "Early game · Unlock the Garden",
+        "tag": "FARMING I–XIX",
+        "summary": "Get off the public farms and establish your own Garden progression.",
+        "steps": [
+          "Farm public-island crops for the first levels and collections. Cheap Rookie tools are fine at this point.",
+          "At SkyBlock Level 5, speak to Sam to unlock The Garden.",
+          "Clear and unlock plots, follow the Garden introduction and start serving visitors when their requests are manageable.",
+          "Use basic Garden tools temporarily, then save for the specialised tool for the crop you plan to farm most.",
+          "Raise Crop Milestones and upgrade your Garden crop unlocks instead of only repeating one field."
+        ]
+      },
+      {
+        "title": "Mid game · Build a crop setup",
+        "tag": "FARMING XX–XXXIX",
+        "summary": "Make your main crop tool stronger and build the permanent bonuses that improve every harvest.",
+        "steps": [
+          "Use the matching specialised tool for each crop you farm. Tool levels, enchants, reforges and slots contribute to its output.",
+          "Add useful enchants such as Harvesting, Cultivating, Turbo-Crop, Dedication and Replenish where appropriate for the tool and crop.",
+          "Keep completing Jacob's Farming Contests. Unique Gold placements help raise the Farming level cap through Anita's upgrades.",
+          "Serve visitors regularly. Brass and visitor milestones contribute to important long-term Garden progression.",
+          "Work toward Garden upgrades, crop milestones, equipment, pets and accessory improvements in manageable steps."
+        ]
+      },
+      {
+        "title": "Late game · Pests and Greenhouse",
+        "tag": "FARMING XL+",
+        "summary": "Once the basic farm is strong, invest into pest farming, Garden Chips and Greenhouse mutations.",
+        "steps": [
+          "Start dedicated Pest progression when your Farming level and gear make it efficient. Build Pest Bestiary and Pesthunter upgrades.",
+          "Separate your normal crop-farming setup from your Pest-spawning and Pest-killing setups; they often want different pets and stats.",
+          "Unlock the Greenhouse through Garden progression and the required visitor/blueprint steps.",
+          "Progress Beth's quest and the Crop Analyzer to analyse mutations. Ethereal Vines help unlock extra crop slots and additional Greenhouse capacity.",
+          "Spend Sowdust on Garden Chips that support the activity you are currently doing: normal harvests, pests, XP or Greenhouse output."
+        ]
+      }
+    ],
+    "mechanics": [
+      {
+        "name": "Farming Fortune vs Crop Fortune",
+        "detail": "Farming Fortune improves ordinary crop drops generally. Crop Fortune is tied to a specific crop tool and should not be treated as a universal bonus."
+      },
+      {
+        "name": "Jacob's Contests",
+        "detail": "Compete in the current crop contest and use Anita's upgrades to raise your Farming level cap through unique Gold results."
+      },
+      {
+        "name": "Visitors",
+        "detail": "Visitor offers provide Brass and visitor progression. Serve them consistently when the requested items are reasonable for your profile."
+      },
+      {
+        "name": "Pests",
+        "detail": "Pests have their own spawn, capture/kill and Bestiary systems. Bonus Pest Chance and Pest-related attributes serve a different goal from ordinary crop yield."
+      },
+      {
+        "name": "Greenhouse",
+        "detail": "Crops inside continue growing while you are offline. Mutations, the Crop Analyzer, Ethereal Vines and Garden Chips create a separate late-game progression loop."
+      },
+      {
+        "name": "Replenish and Delicate",
+        "detail": "Replenish helps replant harvested crops where supported. Delicate protects stems and immature crops from being broken."
+      }
+    ],
+    "priorities": [
+      {
+        "area": "Tool",
+        "path": "Basic Garden tool → crop-specific Specialized Farming Tool",
+        "why": "A specialised tool is the foundation for strong crop-specific output."
+      },
+      {
+        "area": "Enchants",
+        "path": "Harvesting, Cultivating, Turbo-Crop, Dedication, Replenish",
+        "why": "Apply the enchants that fit the crop and tool rather than copying one list blindly."
+      },
+      {
+        "area": "Garden",
+        "path": "Plots → crop milestones → visitors → permanent upgrades",
+        "why": "Permanent Garden progression compounds over time."
+      },
+      {
+        "area": "Pets",
+        "path": "Choose separately for harvesting, pest spawning and pest kills",
+        "why": "One pet rarely optimises every part of Farming."
+      },
+      {
+        "area": "Late-game systems",
+        "path": "Pest Bestiary, Sowdust chips and Greenhouse mutations",
+        "why": "These are meaningful long-term upgrades once the main farm is established."
+      }
+    ],
+    "ironman": [
+      "Use crop collections to craft tools and upgrades; do not plan around buying every specialised tool from other players.",
+      "Serve visitors when their requests fit your current collections. Save rare crops if they are needed for more important crafts.",
+      "Prioritise one main crop tool first, then expand to other crops as their collections and materials become available.",
+      "Hunt or lasso Pest-related shards yourself and keep track of the specific creatures needed for your Garden bonuses."
+    ],
+    "mistakes": [
+      "Trying to optimise pests before having a good basic crop tool.",
+      "Confusing Crop Fortune with Farming Fortune.",
+      "Ignoring visitors and Garden milestones for too long.",
+      "Spending all Garden Chips on one activity when your current goal is different.",
+      "Copying old Greenhouse mutation-profit charts after balance changes."
+    ],
+    "links": [
+      {
+        "label": "Community Farming Guide",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Tutorial:Farming_Guide"
+      },
+      {
+        "label": "The Garden",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Garden"
+      },
+      {
+        "label": "Farming skill",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Farming"
+      }
+    ],
+    "note": "The Farming community guide includes systems that have been rebalanced, including Greenhouse mutations and Pest bonuses. Treat exact profit comparisons and highly optimised pet/chip combinations as patch-sensitive."
+  },
+  "dungeons": {
+    "id": "dungeons",
+    "name": "Dungeons",
+    "icon": "⚔",
+    "accent": "#e8a878",
+    "subtitle": "Catacombs progression, classes, secrets, floors and boss rooms",
+    "intro": "Dungeons are not just a gear check. Catacombs runs combine room clearing, puzzles, secrets, teamwork, score management and a floor-specific boss. Learning routes and mechanics is often more valuable than buying one more weapon.",
+    "goal": "Build a stable class setup, learn the floor you are entering, clear rooms efficiently and understand how your team earns score. Move up when you can survive and contribute consistently, not just because you meet the entry requirement.",
+    "essentials": [
+      {
+        "label": "Dungeon system",
+        "value": "Catacombs",
+        "detail": "The main Dungeon progression with Entrance, normal floors and Master Mode."
+      },
+      {
+        "label": "Choose a role",
+        "value": "Berserk · Archer · Mage · Tank · Healer",
+        "detail": "Each class has a different job. Teams benefit from complementary roles."
+      },
+      {
+        "label": "Skill that scales gear",
+        "value": "Catacombs level",
+        "detail": "Catacombs XP improves the power of Dungeon items inside Dungeons."
+      },
+      {
+        "label": "Run quality",
+        "value": "Clear · secrets · puzzles · boss",
+        "detail": "A clean run needs both combat and map knowledge."
+      }
+    ],
+    "stages": [
+      {
+        "title": "Early game · Learn the Catacombs",
+        "tag": "ENTRANCE → FLOOR II",
+        "summary": "Start with survivability, a class you understand and inexpensive Dungeon gear.",
+        "steps": [
+          "Build a basic combat foundation before entering: a sensible weapon, healing, mobility and useful accessory power matter.",
+          "Pick one class to learn first. Do not constantly change class while still learning what your abilities do.",
+          "Complete Entrance and early floors while learning room names, puzzle rules, blood room flow and how to identify secrets.",
+          "Try a practical starter setup rather than buying an expensive weapon before you understand the floor.",
+          "Learn how Dungeonised gear and Catacombs scaling work. Normal outside gear can fall behind quickly as floors get harder."
+        ]
+      },
+      {
+        "title": "Mid game · Improve runs and gear",
+        "tag": "FLOOR III → FLOOR V",
+        "summary": "Build consistency: survive, clear correctly, collect secrets and improve your class gear.",
+        "steps": [
+          "Learn the mechanics of each floor's minibosses and final boss. Know when to move, dodge, heal or focus a target.",
+          "Use gear that is dungeonised and meets its Catacombs requirement. Check the item's floor and level requirements before committing coins.",
+          "Improve your class setup with floor-appropriate weapons, armor, pet and utility items.",
+          "Learn puzzles, trap rooms and secrets instead of relying on teammates to complete them.",
+          "Aim for reliable high-score runs. A 300+ score is the commonly listed S+ target, and higher floors add tougher requirements."
+        ]
+      },
+      {
+        "title": "Late game · F6/F7 and Master Mode",
+        "tag": "FLOOR VI → MASTER MODE",
+        "summary": "Late floors demand team coordination, fast room execution and precise boss mechanics.",
+        "steps": [
+          "Prepare specifically for each floor. A setup that works in F6 may not be safe or useful in F7.",
+          "Learn the boss phases and team responsibilities before joining fast parties. In F7, understand terminals, devices, crystals and the phase transitions.",
+          "Improve secrets per run, room clearing and map knowledge. Efficient routes are part of endgame progression.",
+          "Use class-specific upgrades and class XP to keep your role effective as Catacombs level rises.",
+          "Enter Master Mode only after normal floors are consistent and you understand the mechanics; enemy damage and health are significantly more punishing."
+        ]
+      }
+    ],
+    "mechanics": [
+      {
+        "name": "Class roles",
+        "detail": "Berserk handles close-range damage, Archer specialises in ranged damage, Mage uses ability damage, Tank protects the team and Healer provides sustain/support."
+      },
+      {
+        "name": "Dungeonised gear",
+        "detail": "Dungeon items gain power from Catacombs progression. Check item requirements and whether an item is dungeonised before using it as a long-term upgrade."
+      },
+      {
+        "name": "Secrets and score",
+        "detail": "Secrets, completed rooms, puzzles and deaths all affect run quality and score. Learn common routes instead of rushing straight to the boss."
+      },
+      {
+        "name": "Puzzles and traps",
+        "detail": "Know the puzzle mechanics and communicate mistakes. A failed puzzle or skipped room can cost score and time."
+      },
+      {
+        "name": "Boss mechanics",
+        "detail": "Each floor has a different final encounter. Learn the phases and your role before attempting to speed-run it."
+      },
+      {
+        "name": "S+ and chests",
+        "detail": "The community guide lists 300+ score for S+ and the Bedrock chest on applicable floors. Check the current scoring rules for the floor you run."
+      }
+    ],
+    "priorities": [
+      {
+        "area": "Class",
+        "path": "Choose one class and build around its role",
+        "why": "A focused setup is easier to improve than spreading coins across five classes."
+      },
+      {
+        "area": "Weapon",
+        "path": "Use a floor-appropriate Dungeon weapon",
+        "why": "Starter options are different from mid- and late-floor weapons; requirements and class matter."
+      },
+      {
+        "area": "Armor",
+        "path": "Early survivability → class-appropriate Dungeon sets",
+        "why": "Dungeonised gear becomes increasingly important beyond the first floors."
+      },
+      {
+        "area": "Utility",
+        "path": "Healing, mobility, Dungeonbreaker, Spirit Leap and puzzle tools",
+        "why": "Utility saves runs and helps your team recover from mistakes."
+      },
+      {
+        "area": "Knowledge",
+        "path": "Secrets, routes, puzzles, boss phases",
+        "why": "Knowledge improves every future run without spending coins."
+      }
+    ],
+    "ironman": [
+      "Treat floor drops and essence as planned crafting goals. Do not assume you can buy a missing item from the Auction House.",
+      "Run floors for the materials you need and check the chest cost before opening a chest that could drain your coins.",
+      "Build class gear with dungeon drops and essence as you progress; keep a usable fallback set while crafting the next one.",
+      "Learn secrets and puzzles early. This is one of the most valuable permanent upgrades on an Ironman profile."
+    ],
+    "mistakes": [
+      "Entering a floor only because the Combat requirement is met, without enough gear or survivability.",
+      "Using non-dungeonised gear past the point where Dungeon scaling makes it ineffective.",
+      "Ignoring secrets, puzzles and score until the end of the run.",
+      "Playing a class without knowing its job or how its gear requirements work.",
+      "Attempting F7 or Master Mode without learning the boss phases and team responsibilities."
+    ],
+    "links": [
+      {
+        "label": "Community Catacombs Guide",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Tutorial:Catacombs_Guide"
+      },
+      {
+        "label": "Dungeon classes",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Dungeon_Classes"
+      },
+      {
+        "label": "Catacombs",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Catacombs"
+      }
+    ],
+    "note": "Dungeon gear and party expectations change with balance patches and player progression. Treat the item examples in community pages as starting points, not universal requirements. This guide focuses on the repeatable fundamentals."
+  },
+  "combat": {
+    "id": "combat",
+    "name": "Combat",
+    "icon": "✦",
+    "accent": "#e58d88",
+    "subtitle": "Combat levels, weapon choices, stats, Bestiary and PvE progression",
+    "intro": "Combat is a core skill, but strong combat progression is broader than simply finding the highest-damage sword. Your weapon, armor, pet, accessory power, stats, healing and enemy-specific bonuses all matter. Build one reliable general setup, then specialise for Slayer, Dungeons and late-game islands.",
+    "goal": "Raise Combat through enemies you can kill efficiently, complete Bestiary milestones and improve your damage and survivability together. Use a weapon that fits the activity instead of chasing one universal best-in-slot item.",
+    "essentials": [
+      {
+        "label": "Skill progression",
+        "value": "Combat up to level 60",
+        "detail": "Combat XP comes primarily from defeating mobs, with additional sources such as Bestiary milestones and minions."
+      },
+      {
+        "label": "Core damage stats",
+        "value": "Strength · Crit Damage · Crit Chance",
+        "detail": "Balance your stats; a large number in one stat does not guarantee the best damage."
+      },
+      {
+        "label": "Build foundation",
+        "value": "Weapon + armor + pet + accessories",
+        "detail": "These systems work together. Accessory Power and the right Maxwell Power can make a noticeable difference."
+      },
+      {
+        "label": "Progression system",
+        "value": "Bestiary + Slayer + Dungeons",
+        "detail": "Combat connects to several important account-wide unlocks."
+      }
+    ],
+    "stages": [
+      {
+        "title": "Early game · Build a foundation",
+        "tag": "COMBAT I–XVII",
+        "summary": "Get a useful starter weapon, basic armor, healing and easy accessories before chasing rare drops.",
+        "steps": [
+          "Use a starter weapon with a clear upgrade path. A Void Sword is a strong early option for players progressing into The End; Aspect of the End is also useful for mobility.",
+          "Get armor that balances Health, Defense and damage. Do not sacrifice all survivability for a slightly larger damage number.",
+          "Talk to Maxwell and select an accessory power that improves the stats you are missing. Add easy accessories from merchants, collections and quests.",
+          "Fight mobs you can defeat quickly and safely. Crypt Ghouls and early island mobs are common routes for early Combat XP.",
+          "Collect Bestiary milestones and claim their rewards. Put coins in the Bank before risky grinds if you are likely to die."
+        ]
+      },
+      {
+        "title": "Mid game · Specialise your damage",
+        "tag": "COMBAT XVIII–XXIX",
+        "summary": "Use stronger weapons and start building around the content you want to unlock.",
+        "steps": [
+          "Choose a main activity: general combat, Slayer, Dungeons or Crimson Isle progression. Each has different gear demands.",
+          "Compare melee, ranged and ability-damage weapons. A weapon that is excellent for one class or mob can be inefficient against another.",
+          "Upgrade armor and equipment to suit the chosen activity, while checking requirements and dungeonisation where relevant.",
+          "Raise accessory Power and tune your Maxwell Power. Revisit it when your weapon, armor or base stats change.",
+          "Progress pets that provide useful damage, survivability or utility. Pet choice should match the task rather than rarity alone."
+        ]
+      },
+      {
+        "title": "Late game · Optimise for content",
+        "tag": "COMBAT XXX+",
+        "summary": "Improve consistency, specialisation and account-wide bonuses for the hardest PvE activities.",
+        "steps": [
+          "Build separate loadouts for Slayer bosses, Dungeons, Crimson Isle, Kuudra or other specialised content.",
+          "Optimise accessory Power, tuning points, reforges, equipment and pet items around the activity's actual damage formula and mechanics.",
+          "Complete Bestiary milestones and useful Slayer unlocks for permanent SkyBlock progression.",
+          "Improve healing and defensive options as enemy damage rises. A setup that kills quickly but dies often is not efficient.",
+          "Use test fights and damage comparisons to measure one upgrade at a time. Check current community tests before spending on expensive marginal upgrades."
+        ]
+      }
+    ],
+    "mechanics": [
+      {
+        "name": "Combat XP",
+        "detail": "Most Combat XP comes from killing mobs. The community wiki also lists Bestiary milestones and claiming Combat Minion drops as sources; private-island mob kills do not give ordinary Combat XP."
+      },
+      {
+        "name": "Combat Wisdom",
+        "detail": "Increases Combat XP gained. Useful when your goal is levelling the Combat skill rather than maximising damage."
+      },
+      {
+        "name": "Damage balance",
+        "detail": "Strength, Crit Damage, Crit Chance and weapon stats interact. Keep Crit Chance reliable and compare the actual hit, not one stat in isolation."
+      },
+      {
+        "name": "Accessory Power",
+        "detail": "Maxwell lets you select an accessory Power. Accessories contribute Power and stats, so collecting them is a major part of progression."
+      },
+      {
+        "name": "Bestiary",
+        "detail": "Killing different mob types contributes to Bestiary milestones and can reward Combat XP and SkyBlock progression."
+      },
+      {
+        "name": "Activity-specific damage",
+        "detail": "Slayer bosses, Dungeon enemies and specialised island mobs have different mechanics and resistances. Swap weapons and utility when necessary."
+      }
+    ],
+    "priorities": [
+      {
+        "area": "Weapon",
+        "path": "Starter weapon → activity-specific mid-game weapon → specialised endgame weapon",
+        "why": "There is no single weapon that is best for every type of content."
+      },
+      {
+        "area": "Armor",
+        "path": "Affordable balanced set → stronger damage or defensive set",
+        "why": "Survivability and damage should rise together."
+      },
+      {
+        "area": "Accessories",
+        "path": "Collect accessories → raise Power → tune stats",
+        "why": "Accessory Power is a permanent and flexible source of stats."
+      },
+      {
+        "area": "Pet",
+        "path": "Choose damage, XP or survivability pet for the activity",
+        "why": "A pet can make a bigger difference than a small weapon upgrade."
+      },
+      {
+        "area": "Progression",
+        "path": "Bestiary → Slayers → Dungeons → specialised islands",
+        "why": "These systems open gear, recipes and further content."
+      }
+    ],
+    "ironman": [
+      "Use mob drops and collections to build weapon upgrades instead of planning around Auction House purchases.",
+      "Complete Bestiary milestones while farming other materials so Combat XP progress overlaps with collection progress.",
+      "Work on healing items and Slayer recipes early; utility often matters more than a small weapon damage upgrade.",
+      "Keep fallback gear for different damage types and activities. A single set is rarely optimal everywhere."
+    ],
+    "mistakes": [
+      "Optimising only Strength or Crit Damage while neglecting Crit Chance, accessories or survivability.",
+      "Assuming one weapon is best for every enemy and activity.",
+      "Ignoring Bestiary and accessory Power.",
+      "Farming mobs that are too difficult when an easier route gives better kills per minute.",
+      "Buying an endgame weapon without checking the skill, Slayer or Dungeon requirements."
+    ],
+    "links": [
+      {
+        "label": "Combat skill",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Combat"
+      },
+      {
+        "label": "Community Ultimate Progression Guide",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Tutorial:Ultimate_Guide"
+      },
+      {
+        "label": "Accessory Power",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Accessory_Power"
+      },
+      {
+        "label": "Slayer guides in this Atlas",
+        "url": "slayers.html"
+      }
+    ],
+    "note": "Weapon and armor balance changes over time. The Atlas intentionally gives progression logic and examples rather than claiming one fixed meta loadout for every profile."
+  },
+  "fishing": {
+    "id": "fishing",
+    "name": "Fishing",
+    "icon": "♧",
+    "accent": "#72c6e8",
+    "subtitle": "Water fishing, lava fishing, sea creatures and Trophy Fish",
+    "intro": "Fishing has several different goals: level the Fishing skill, catch Sea Creatures, obtain materials, complete Trophy Fish and explore newer Galatea water systems. Your rod, bait, armor and stats should match the water type and activity.",
+    "goal": "Build Fishing Speed up to the cap of the area, then improve Sea Creature Chance, Trophy Chance and survivability. Do not assume the highest Fishing Speed number is always useful once the area's cap is reached.",
+    "essentials": [
+      {
+        "label": "Main stats",
+        "value": "Fishing Speed · Sea Creature Chance",
+        "detail": "Speed reduces the time to a catch up to the area's cap; Sea Creature Chance affects creature spawns."
+      },
+      {
+        "label": "Other stats",
+        "value": "Trophy Chance · Treasure Chance · Double Hook",
+        "detail": "These become more important for specialised fishing goals."
+      },
+      {
+        "label": "Two environments",
+        "value": "Water and lava",
+        "detail": "They use different rods and have different creature pools and progression."
+      },
+      {
+        "label": "Long-term goals",
+        "value": "Magma Rod · Trophy Fish · Fishing equipment",
+        "detail": "The mid- and late-game grind changes substantially once you unlock lava fishing."
+      }
+    ],
+    "stages": [
+      {
+        "title": "Early game · Water fishing",
+        "tag": "FISHING I–XIX",
+        "summary": "Start with a basic rod and move into the early fishing islands as you unlock better tools.",
+        "steps": [
+          "Use a basic Fishing Rod to begin and complete early Fishing collections. Angler Armor is a cheap starter set from the Fishing Merchant.",
+          "At Fishing V, upgrade to a Challenging Rod when you can craft or obtain it. Add rod parts and bait that match the area.",
+          "Use Backwater Bayou and other early fishing areas as your gear and survivability allow. Different islands have different creature pools.",
+          "Upgrade into Backwater Armor and later fishing sets when their materials and level requirements are available.",
+          "At Fishing X, talk to Odger for the Starter Lava Rod. Keep it as a utility rod; it does not upgrade into the Magma Rod."
+        ]
+      },
+      {
+        "title": "Mid game · Unlock lava fishing",
+        "tag": "FISHING XX–XXIX",
+        "summary": "Lava fishing adds a different group of Sea Creatures and begins the main progression into higher Fishing XP.",
+        "steps": [
+          "Continue improving your water rod and equipment while working toward Fishing XXVII and the Magmafish collection requirement.",
+          "The Topaz Rod can be a temporary option for players who meet its requirements but are not yet ready to craft the Magma Rod.",
+          "Craft the Magma Rod when its Fishing level and Magmafish collection requirements are met. This is a major upgrade for lava fishing.",
+          "Use the appropriate bait for the location and activity. Some bait choices prioritise Fishing Speed, while others help with Sea Creature Chance or other drops.",
+          "Improve your ability to kill the Sea Creatures you spawn. Fishing XP is not efficient if each creature takes too long to defeat."
+        ]
+      },
+      {
+        "title": "Late game · Trophy and specialised fishing",
+        "tag": "FISHING XXX+",
+        "summary": "Work toward stronger lava rods, Trophy Fish completion and activity-specific equipment.",
+        "steps": [
+          "Upgrade from Magma Rod toward Inferno Rod and Hellfire Rod as the Fishing and Magmafish requirements become available.",
+          "Start Trophy Fishing when you can use the appropriate gear and comfortably handle the target Sea Creatures. Trophy Fish have Bronze, Silver, Gold and Diamond tiers.",
+          "Use Trophy Hunter armor and Trophy Chance bonuses for dedicated Trophy runs; ordinary Fishing XP gear is not automatically best for Trophy completion.",
+          "Explore Galatea fishing and underwater hunts when available. They add separate creatures and hunting attributes such as Pressure Resistance.",
+          "Check the local Fishing Speed cap before investing in more Speed. Use remaining upgrades for Sea Creature Chance, Trophy Chance or other relevant stats."
+        ]
+      }
+    ],
+    "mechanics": [
+      {
+        "name": "Fishing Speed",
+        "detail": "Reduces the wait before a catch, but has an area-specific cap. The wiki lists 200 Speed for Backwater Bayou and 350 for Crimson Isle."
+      },
+      {
+        "name": "Sea Creature Chance",
+        "detail": "Determines the chance to hook a Sea Creature. These creatures provide drops and can be a major source of Fishing XP."
+      },
+      {
+        "name": "Water vs lava rods",
+        "detail": "Water and lava have different rod progression and catch pools. Do not expect a water rod to work as a lava rod."
+      },
+      {
+        "name": "Trophy Fish",
+        "detail": "Crimson Isle lava fishing can produce 18 unique Trophy Fish, each with Bronze, Silver, Gold and Diamond tiers. Trophy gear and strategy are different from ordinary fishing."
+      },
+      {
+        "name": "Bait and rod parts",
+        "detail": "Bait and rod parts are situational. Choose them for the island's cap and the result you want rather than equipping the same setup everywhere."
+      },
+      {
+        "name": "Creature combat",
+        "detail": "Your weapon and survivability matter because many fishing methods require you to kill the Sea Creatures you catch."
+      }
+    ],
+    "priorities": [
+      {
+        "area": "Water rod",
+        "path": "Fishing Rod → Challenging Rod → stronger water rods",
+        "why": "Improve Fishing Speed and Sea Creature Chance while progressing through collections."
+      },
+      {
+        "area": "Lava rod",
+        "path": "Starter Lava Rod → optional Topaz Rod → Magma → Inferno → Hellfire",
+        "why": "The later lava rods are gated by Fishing levels and Magmafish collections."
+      },
+      {
+        "area": "Armor",
+        "path": "Angler → Backwater → Salmon/Sponge and specialised fishing sets",
+        "why": "Use the set that matches your current water/lava and Trophy goal."
+      },
+      {
+        "area": "Bait & parts",
+        "path": "Match bait and rod parts to the area and target",
+        "why": "Fishing Speed beyond the island cap may be wasted."
+      },
+      {
+        "area": "Trophy setup",
+        "path": "Trophy Hunter armor and Trophy Chance upgrades",
+        "why": "Use a dedicated setup when completing Trophy Fish."
+      }
+    ],
+    "ironman": [
+      "Collect Magmafish and rod materials yourself while progressing through lava fishing; the Magma Rod is a meaningful long-term milestone.",
+      "Do not spend heavily upgrading the Starter Lava Rod because it does not become the Magma Rod.",
+      "Keep an unenchanted Starter Lava Rod if you need the special Vanille Trophy Fish condition.",
+      "Work on Trophy Fish as a separate goal and save required drops rather than selling or consuming them accidentally."
+    ],
+    "mistakes": [
+      "Using a water rod in lava or expecting the Starter Lava Rod to upgrade into the Magma Rod.",
+      "Stacking Fishing Speed after reaching the local cap while ignoring Sea Creature or Trophy Chance.",
+      "Using a normal Fishing XP setup for every Trophy Fish target.",
+      "Catching difficult Sea Creatures that take too long to kill for your current weapon.",
+      "Starting late-game Trophy progression without checking the specific rod and armor requirements."
+    ],
+    "links": [
+      {
+        "label": "Community Fishing Guide",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Tutorial:Fishing_Guide"
+      },
+      {
+        "label": "Fishing skill",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Fishing"
+      },
+      {
+        "label": "Trophy Fish",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Trophy_Fish"
+      },
+      {
+        "label": "Odger",
+        "url": "https://hypixelskyblock.minecraft.wiki/w/Odger"
+      }
+    ],
+    "note": "Fishing rods, trophy conditions and area-specific stat caps are detailed and can change. Check the current wiki entry and Odger's in-game menu before committing rare materials."
+  }
+}
